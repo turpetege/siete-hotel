@@ -439,6 +439,8 @@ body.adult .agegate{display:none}
 @media (max-width:900px){.kmp-grid{grid-template-columns:1fr}}
 .kmp-pl li{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .kmp-pl small{color:var(--muted);font-size:12.5px}
+.kmp-grid.two{grid-template-columns:repeat(2,1fr);max-width:860px;margin:0 auto}
+@media (max-width:900px){.kmp-grid.two{grid-template-columns:1fr}}
 
 /* menü sayfası (sietehotel.com/menu) */
 .menu-only main>*:not(.gastro){display:none!important}
@@ -463,7 +465,7 @@ body.adult .agegate{display:none}
 </header>
 <div class="drawer" id="drawer" hidden>
   <nav class="drawer-in" aria-label="Ana menü">
-    <a href="#kampanyalar" data-en="Offers">Kampanyalar</a><a href="#otel">Otel</a><a href="#odalar">Odalar ve Süitler</a><a href="#gastronomi">Gastronomi</a><a href="#galeri">Galeri</a><a href="#bilgiler">Konaklama bilgileri</a><a href="#iletisim">Konum ve İletişim</a>
+    <a href="#kampanyalar" data-en="Offers" data-until="2027-02-28T21:00:00Z">Kampanyalar</a><a href="#otel">Otel</a><a href="#odalar">Odalar ve Süitler</a><a href="#gastronomi">Gastronomi</a><a href="#galeri">Galeri</a><a href="#bilgiler">Konaklama bilgileri</a><a href="#iletisim">Konum ve İletişim</a>
     <div class="drawer-foot"><span>Şirinyalı Mah. Lara Cad. No:189, Muratpaşa / Antalya</span><span>+90 242 323 42 42 · WhatsApp 0 (541) 325 42 42 · info@sietehotel.com</span></div>
   </nav>
 </div>
@@ -502,7 +504,7 @@ body.adult .agegate{display:none}
     </div>
   </section>
 
-  <section class="kmp" id="kampanyalar" aria-labelledby="kmp-h">
+  <section class="kmp" id="kampanyalar" data-until="2027-02-28T21:00:00Z" aria-labelledby="kmp-h">
 <div class="wrap">
 <header class="sec-h"><p class="label" data-en="Offers">Kampanyalar</p><h2 id="kmp-h"><span data-en="This winter">Bu kış</span> <em data-en="at Siete">Siete'de</em></h2></header>
 <div class="kmp-grid">
@@ -518,7 +520,7 @@ body.adult .agegate{display:none}
 <p data-en="Cheeses, hot dishes, freshly baked pastries and unlimited tea.">Peynir çeşitleri, sıcak lezzetler, taze çıkmış hamur işleri ve sınırsız çay.</p>
 <p class="kmp-fn" data-en="By reservation only, maximum 12 guests.">Yalnızca rezervasyonla, en fazla 12 kişi kabul edilir.</p>
 <a class="btn btn-line" href="https://wa.me/905413254242?text=Merhaba%2C%20Siete%20Hotel%20Lara%20serpme%20kahvalt%C4%B1%20i%C3%A7in%20rezervasyon%20yapmak%20istiyorum." target="_blank" rel="noopener" data-en="Book breakfast">Kahvaltı rezervasyonu</a></article>
-<article class="kmp-card"><span class="kmp-tag" data-en="31 December">31 Aralık</span>
+<article class="kmp-card" data-until="2027-01-01T09:00:00Z"><span class="kmp-tag" data-en="31 December">31 Aralık</span>
 <h3><span data-en="Welcome the New Year">Yeni yıla</span> <em data-en="at Siete">Siete'de merhaba</em></h3>
 <ul class="kmp-pl"><li><span data-en="Promo Room">Promo Oda</span><b>4.500 ₺</b></li><li><span data-en="Standard Room">Standart Oda</span><b>5.100 ₺</b></li><li><span data-en="Sea View">Deniz Manzaralı</span><b>6.000 ₺</b></li><li><span><span data-en="Junior Suite">Junior Suit</span> <small data-en="2 guests">2 kişi</small></span><b>7.500 ₺</b></li><li><span><span data-en="Junior Suite">Junior Suit</span> <small data-en="4 guests">4 kişi</small></span><b>10.000 ₺</b></li></ul>
 <p class="kmp-fn" data-en="Room rates for the night of 31 December. Breakfast, 2 drinks and treats included in all rooms. Limited availability.">31 Aralık gecesi oda fiyatlarıdır. Tüm odalarda kahvaltı, 2 içecek ve ikramlar dahildir. Yerler sınırlıdır.</p>
@@ -841,9 +843,15 @@ body.adult .agegate{display:none}
 <div class="rzp" id="rzp" role="dialog" aria-labelledby="rzp-t" aria-hidden="true">
 <button type="button" class="rzp-x" id="rzp-x" aria-label="Kapat">×</button>
 <h3 id="rzp-t" data-en="Stay at Siete Hotel Lara">Siete Hotel Lara'da konaklayın</h3>
-<p data-en="Winter offer: stay 3 nights, pay for 2.">Kış kampanyası: 3 gece kal, 2 gece öde.</p>
+<p data-en="Winter offer: stay 3 nights, pay for 2." data-until="2027-02-28T21:00:00Z">Kış kampanyası: 3 gece kal, 2 gece öde.</p><p data-en="Check availability for your dates in a minute." data-after="2027-02-28T21:00:00Z" hidden>Tarihleriniz için müsaitliği bir dakikada sorun.</p>
 <a class="rzp-go" id="rzp-go" href="#rezervasyon" data-en="Book now">Rezervasyon yap</a>
 </div>
+<script>/* süresi dolan kampanyaları kendiliğinden kaldırır */
+(function(){var n=Date.now();
+ Array.prototype.forEach.call(document.querySelectorAll('[data-until]'),function(e){if(n>=Date.parse(e.getAttribute('data-until')))e.hidden=true});
+ Array.prototype.forEach.call(document.querySelectorAll('[data-after]'),function(e){if(n>=Date.parse(e.getAttribute('data-after')))e.hidden=false});
+ var g=document.querySelector('.kmp-grid');if(g&&g.querySelectorAll('.kmp-card:not([hidden])').length===2)g.classList.add('two');
+})();</script>
 <button type="button" class="ank-tab" id="ank-tab" hidden data-en="Rate your stay">Konaklamanızı değerlendirin</button>
 <div class="anket" id="anket" role="dialog" aria-modal="true" aria-labelledby="ank-t" hidden>
 <div class="ank-box">
