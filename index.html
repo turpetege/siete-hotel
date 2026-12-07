@@ -407,6 +407,16 @@ body.adult .agegate{display:none}
 .ank-later{display:block;margin:12px auto 0;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:14px}
 .ank-tab{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:40;background:var(--dark);color:#fff;border:0;border-radius:999px;padding:8px 14px;font-size:12.5px;letter-spacing:.04em;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.2);opacity:.92}
 @media (max-width:760px){.ank-tab{bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 58px)}}
+
+/* rezervasyon hatırlatma kutusu */
+.rzp{position:fixed;left:50%;top:50%;z-index:45;width:min(340px,calc(100vw - 48px));transform:translate(-50%,-46%) scale(.96);opacity:0;pointer-events:none;background:var(--paper);border:1px solid var(--line);box-shadow:0 18px 50px rgba(20,18,15,.28);padding:30px 26px 26px;text-align:center;transition:opacity .35s,transform .35s}
+.rzp.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+.rzp h3{font-family:var(--serif);font-weight:600;font-size:24px;line-height:1.2;margin:0 0 8px}
+.rzp p{color:var(--muted);font-size:14.5px;line-height:1.5;margin:0 0 18px}
+.rzp .rzp-go{display:block;width:100%;background:var(--dark);color:#fff;border:0;cursor:pointer;padding:15px 16px;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+.rzp .rzp-x{position:absolute;top:6px;right:6px;width:40px;height:40px;background:none;border:0;cursor:pointer;font-size:22px;line-height:1;color:var(--muted)}
+.menu-only .rzp{display:none!important}
+@media (prefers-reduced-motion:reduce){.rzp{transition:none}}
 </style>
 </head>
 <body>
@@ -775,6 +785,12 @@ body.adult .agegate{display:none}
 <a class="m-book" href="https://wa.me/905413254242?text=Merhaba%2C%20Siete%20Hotel%20Lara%20i%C3%A7in%20rezervasyon%20yapmak%20istiyorum." target="_blank" rel="noopener">WhatsApp ile rezervasyon</a>
 <div class="lb" id="lb" hidden><button type="button" class="lb-x" id="lb-x">Kapat</button><img id="lb-img" alt=""></div>
 
+<div class="rzp" id="rzp" role="dialog" aria-labelledby="rzp-t" aria-hidden="true">
+<button type="button" class="rzp-x" id="rzp-x" aria-label="Kapat">×</button>
+<h3 id="rzp-t" data-en="Stay at Siete Hotel Lara">Siete Hotel Lara'da konaklayın</h3>
+<p data-en="Check availability for your dates in a minute.">Tarihleriniz için müsaitliği bir dakikada sorun.</p>
+<a class="rzp-go" id="rzp-go" href="#rezervasyon" data-en="Book now">Rezervasyon yap</a>
+</div>
 <button type="button" class="ank-tab" id="ank-tab" hidden data-en="Rate your stay">Konaklamanızı değerlendirin</button>
 <div class="anket" id="anket" role="dialog" aria-modal="true" aria-labelledby="ank-t" hidden>
 <div class="ank-box">
@@ -1075,6 +1091,27 @@ body.adult .agegate{display:none}
  window.addEventListener('scroll',upd,{passive:true});upd();
  b.addEventListener('click',function(){var r=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:r?'auto':'smooth'});});
  var d=document.querySelector('.hero-down');if(d)d.addEventListener('click',function(){if(en())d.setAttribute('aria-label','Scroll down')});})();
+</script>
+<script>
+(function(){var p=document.getElementById('rzp');if(!p||document.body.classList.contains('menu-only'))return;
+ var GAP=15000,t=null,done=false,x=document.getElementById('rzp-x'),go=document.getElementById('rzp-go'),form=document.getElementById('rezervasyon');
+ function vis(el){return el&&!el.hidden&&el.offsetParent!==null}
+ function busy(){ /* başka pencere açıkken ya da form ekrandayken çıkmasın */
+  if(vis(document.getElementById('anket'))||vis(document.querySelector('.lb'))||vis(document.querySelector('.kvkk'))||vis(document.querySelector('.drawer')))return true;
+  var a=document.activeElement;if(a&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))return true;
+  if(form){var r=form.getBoundingClientRect();if(r.bottom>0&&r.top<window.innerHeight)return true}
+  return false}
+ function show(){t=null;if(done)return;var d=document.getElementById('b-done');if(d&&!d.hidden){done=true;return}
+  if(window.scrollY<500||busy()){plan(3000);return}
+  x.setAttribute('aria-label',document.documentElement.lang==='en'?'Close':'Kapat');
+  p.classList.add('on');p.setAttribute('aria-hidden','false')}
+ function hide(){p.classList.remove('on');p.setAttribute('aria-hidden','true')}
+ function plan(ms){if(t)clearTimeout(t);t=setTimeout(show,ms)}
+ x.addEventListener('click',function(){hide();plan(GAP)});
+ go.addEventListener('click',function(){hide();plan(GAP)});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&p.classList.contains('on')){hide();plan(GAP)}});
+ plan(GAP);
+})();
 </script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c283fa2f8aa14ff694dad106f7b92e10"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
