@@ -17,6 +17,7 @@ rep("<title>Siete Hotel Lara | Antalya Lara&#x27;da Butik Otel</title>", '<title
 rep('<link rel="canonical" href="https://www.sietehotel.com/">', '<link rel="canonical" href="https://www.sietehotel.com/menu/">')
 rep('<meta property="og:url" content="https://www.sietehotel.com/">', '<meta property="og:url" content="https://www.sietehotel.com/menu/">')
 rep("document.title=en?'Siete Hotel Lara · Boutique hotel in Lara, Antalya':tTR;", "document.title=en?'Menu · Siete Hotel Lara':tTR;")
+rep("if(ru)document.title='Siete Hotel Lara · Бутик-отель в Ларе, Анталья';", "if(ru)document.title='Меню · Siete Hotel Lara';")
 # yalnız menü görünsün
 rep('<body>', '<body class="menu-only">')
 rep('id="menu" hidden', 'id="menu"')
