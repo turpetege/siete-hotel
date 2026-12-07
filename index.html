@@ -417,6 +417,25 @@ body.adult .agegate{display:none}
 .rzp .rzp-x{position:absolute;top:6px;right:6px;width:40px;height:40px;background:none;border:0;cursor:pointer;font-size:22px;line-height:1;color:var(--muted)}
 .menu-only .rzp{display:none!important}
 @media (prefers-reduced-motion:reduce){.rzp{transition:none}}
+
+/* kampanyalar */
+.kmp{padding:clamp(56px,8vw,104px) 0;background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kmp .sec-h{margin-bottom:clamp(32px,5vw,56px)}
+.kmp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.kmp-card{background:var(--ivory);border:1px solid var(--line);padding:30px 26px 26px;display:flex;flex-direction:column;min-width:0}
+.kmp-card.main{border-color:var(--accent);box-shadow:inset 0 3px 0 var(--accent)}
+.kmp-tag{font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--accent-ink)}
+.kmp-card h3{font-size:30px;line-height:1.12;margin:12px 0 10px}
+.kmp-card h3 em{color:var(--accent-ink)}
+.kmp-card p{color:var(--muted);font-size:15px;line-height:1.6;margin:0 0 14px}
+.kmp-card ul{list-style:none;padding:0;margin:0 0 16px;font-size:15px;line-height:1.5}
+.kmp-card li{padding:8px 0;border-top:1px solid var(--line)}
+.kmp-card li b{font-weight:600;color:var(--ink)}
+.kmp-price{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1;margin:2px 0 14px}
+.kmp-price small{font-family:var(--sans);font-size:13px;font-weight:400;color:var(--muted);letter-spacing:.06em;margin-left:8px}
+.kmp-fn{font-size:12.5px!important;line-height:1.5!important;margin-top:auto!important}
+.kmp-card .btn{margin-top:14px;text-align:center;display:block;text-decoration:none}
+@media (max-width:900px){.kmp-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -433,7 +452,7 @@ body.adult .agegate{display:none}
 </header>
 <div class="drawer" id="drawer" hidden>
   <nav class="drawer-in" aria-label="Ana menü">
-    <a href="#otel">Otel</a><a href="#odalar">Odalar ve Süitler</a><a href="#gastronomi">Gastronomi</a><a href="#galeri">Galeri</a><a href="#bilgiler">Konaklama bilgileri</a><a href="#iletisim">Konum ve İletişim</a>
+    <a href="#kampanyalar" data-en="Offers">Kampanyalar</a><a href="#otel">Otel</a><a href="#odalar">Odalar ve Süitler</a><a href="#gastronomi">Gastronomi</a><a href="#galeri">Galeri</a><a href="#bilgiler">Konaklama bilgileri</a><a href="#iletisim">Konum ve İletişim</a>
     <div class="drawer-foot"><span>Şirinyalı Mah. Lara Cad. No:189, Muratpaşa / Antalya</span><span>+90 242 323 42 42 · WhatsApp 0 (541) 325 42 42 · info@sietehotel.com</span></div>
   </nav>
 </div>
@@ -471,6 +490,29 @@ body.adult .agegate{display:none}
       <ul class="rates-list"><li><span class="r-score">8,8<small>/10</small></span><span class="r-name" lang="en">Hotels.com</span></li><li><span class="r-score">8,4<small>/10</small></span><span class="r-name" lang="en">Booking.com</span></li><li><span class="r-score">4,5<small>/5</small></span><span class="r-name" lang="en">Google</span></li><li><span class="r-score">4,3<small>/5</small></span><span class="r-name" lang="en">Tripadvisor</span></li></ul>
     </div>
   </section>
+
+  <section class="kmp" id="kampanyalar" aria-labelledby="kmp-h">
+<div class="wrap">
+<header class="sec-h"><p class="label" data-en="Offers">Kampanyalar</p><h2 id="kmp-h"><span data-en="This winter">Bu kış</span> <em data-en="at Siete">Siete'de</em></h2></header>
+<div class="kmp-grid">
+<article class="kmp-card main"><span class="kmp-tag" data-en="Winter offer · December – February">Kış kampanyası · Aralık – Şubat</span>
+<h3><span data-en="Stay 3 nights,">3 gece kal,</span> <em data-en="pay for 2.">2 gece öde.</em></h3>
+<p data-en="Breakfast included. During your stay you also get:">Kahvaltı dahil. Konaklamanız boyunca ayrıca:</p>
+<ul><li><b data-en="25% off">%25 indirim</b> <span data-en="at our restaurant">restoranımızda</span></li><li><b data-en="Free car wash">Ücretsiz araç yıkama</b> <span data-en="inside and out">iç ve dış</span></li><li><b data-en="10% off diesel">Motorinde %10 indirim</b> <span data-en="at Kadoil Gazi Bulvarı">Kadoil Gazi Bulvarı'nda</span></li></ul>
+<p class="kmp-fn" data-en="Valid December–February for stays of 3 nights or more. New Year's Eve (31 December) is excluded.">Aralık–Şubat döneminde 3 gece ve üzeri konaklamalarda geçerlidir. 31 Aralık gecesi hariçtir.</p>
+<a class="btn btn-dark" href="https://wa.me/905413254242?text=Merhaba%2C%20Siete%20Hotel%20Lara%20k%C4%B1%C5%9F%20kampanyas%C4%B1%20%283%20gece%20kal%202%20gece%20%C3%B6de%29%20i%C3%A7in%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" data-en="Ask on WhatsApp">WhatsApp'tan sor</a></article>
+<article class="kmp-card"><span class="kmp-tag" data-en="Open to outside guests">Dışarıdan misafirlere de açık</span>
+<h3><span data-en="Turkish breakfast">Serpme kahvaltı</span> <em data-en="by the pool">havuz başında</em></h3>
+<div class="kmp-price">899 ₺<small data-en="per person">kişi başı</small></div>
+<p data-en="Cheeses, hot dishes, freshly baked pastries and unlimited tea.">Peynir çeşitleri, sıcak lezzetler, taze çıkmış hamur işleri ve sınırsız çay.</p>
+<p class="kmp-fn" data-en="By reservation only, maximum 12 guests.">Yalnızca rezervasyonla, en fazla 12 kişi kabul edilir.</p>
+<a class="btn btn-line" href="https://wa.me/905413254242?text=Merhaba%2C%20Siete%20Hotel%20Lara%20serpme%20kahvalt%C4%B1%20i%C3%A7in%20rezervasyon%20yapmak%20istiyorum." target="_blank" rel="noopener" data-en="Book breakfast">Kahvaltı rezervasyonu</a></article>
+<article class="kmp-card"><span class="kmp-tag" data-en="31 December">31 Aralık</span>
+<h3><span data-en="Welcome the New Year">Yeni yıla</span> <em data-en="at Siete">Siete'de merhaba</em></h3>
+<p data-en="Special room offers for New Year's Eve, with welcome treats. Limited availability.">31 Aralık gecesine özel oda fırsatları ve hoş geldin ikramları. Yerler sınırlıdır.</p>
+<p class="kmp-fn" data-en="Ask us for room types and prices.">Oda tipleri ve fiyatlar için bize yazın.</p>
+<a class="btn btn-line" href="https://wa.me/905413254242?text=Merhaba%2C%20Siete%20Hotel%20Lara%20y%C4%B1lba%C5%9F%C4%B1%20gecesi%20%2831%20Aral%C4%B1k%29%20oda%20fiyatlar%C4%B1n%C4%B1%20%C3%B6%C4%9Frenmek%20istiyorum." target="_blank" rel="noopener" data-en="Ask for prices">Fiyat sor</a></article>
+</div></div></section>
 
   <section class="intro" id="otel">
     <div class="wrap intro-grid">
@@ -788,7 +830,7 @@ body.adult .agegate{display:none}
 <div class="rzp" id="rzp" role="dialog" aria-labelledby="rzp-t" aria-hidden="true">
 <button type="button" class="rzp-x" id="rzp-x" aria-label="Kapat">×</button>
 <h3 id="rzp-t" data-en="Stay at Siete Hotel Lara">Siete Hotel Lara'da konaklayın</h3>
-<p data-en="Check availability for your dates in a minute.">Tarihleriniz için müsaitliği bir dakikada sorun.</p>
+<p data-en="Winter offer: stay 3 nights, pay for 2.">Kış kampanyası: 3 gece kal, 2 gece öde.</p>
 <a class="rzp-go" id="rzp-go" href="#rezervasyon" data-en="Book now">Rezervasyon yap</a>
 </div>
 <button type="button" class="ank-tab" id="ank-tab" hidden data-en="Rate your stay">Konaklamanızı değerlendirin</button>
