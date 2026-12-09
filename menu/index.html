@@ -423,6 +423,12 @@ body.adult .agegate{display:none}
 .rzp h3{font-family:var(--serif);font-weight:600;font-size:24px;line-height:1.2;margin:0 0 8px}
 .rzp p{color:var(--muted);font-size:14.5px;line-height:1.5;margin:0 0 18px}
 .rzp .rzp-go{display:block;width:100%;background:var(--dark);color:#fff;border:0;cursor:pointer;padding:15px 16px;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+.rzk{position:fixed;left:50%;top:50%;z-index:45;width:min(380px,calc(100vw - 40px),calc((100svh - 150px)*.5625));transform:translate(-50%,-46%) scale(.96);opacity:0;pointer-events:none;background:var(--paper);box-shadow:0 18px 50px rgba(20,18,15,.35);transition:opacity .35s,transform .35s}
+.rzk.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+.rzk img{display:block;width:100%;height:auto;aspect-ratio:9/16}
+.rzk .rzp-go{display:block;background:var(--dark);color:#fff;padding:15px 12px;text-align:center;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
+.rzk .rzp-x{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);border:0;cursor:pointer;font-size:22px;line-height:1;color:#333}
+.menu-only .rzk{display:none}
 .rzp .rzp-x{position:absolute;top:6px;right:6px;width:40px;height:40px;background:none;border:0;cursor:pointer;font-size:22px;line-height:1;color:var(--muted)}
 .menu-only .rzp{display:none!important}
 @media (prefers-reduced-motion:reduce){.rzp{transition:none}}
@@ -867,6 +873,11 @@ body.adult .agegate{display:none}
 <a class="m-book" href="https://wa.me/905413254242?text=Merhaba%2C%20Siete%20Hotel%20Lara%20i%C3%A7in%20rezervasyon%20yapmak%20istiyorum." target="_blank" rel="noopener">WhatsApp ile rezervasyon</a>
 <div class="lb" id="lb" hidden><button type="button" class="lb-x" id="lb-x">Kapat</button><img id="lb-img" alt=""></div>
 
+<div class="rzk" id="rzk" role="dialog" aria-label="Kampanya" aria-hidden="true" data-until="2027-02-28T21:00:00Z">
+<button type="button" class="rzp-x" aria-label="Kapat">×</button>
+<img src="img/kampanya-kadoil-siete.jpg" width="720" height="1280" loading="lazy" alt="Yolculuğunuz Kadoil'de başlar, Siete'de dinlenir. Siete'de 3 gece kal, 2 gece öde, kahvaltı dahil. Konaklama boyunca Kadoil Gazi Bulvarı'nda motorinde %10 indirim. Aralık–Şubat, 3 gece ve üzeri konaklamalarda, 31 Aralık gecesi hariç.">
+<a class="rzp-go" href="https://wa.me/905413254242?text=Merhaba%2C%20Kadoil%20%E2%80%93%20Siete%20kampanyas%C4%B1%20%283%20gece%20kal%202%20gece%20%C3%B6de%2C%20motorinde%20%2510%20indirim%29%20i%C3%A7in%20rezervasyon%20yapmak%20istiyorum." target="_blank" rel="noopener">WhatsApp'tan rezervasyon</a>
+</div>
 <div class="rzp" id="rzp" role="dialog" aria-labelledby="rzp-t" aria-hidden="true">
 <button type="button" class="rzp-x" id="rzp-x" aria-label="Kapat">×</button>
 <h3 id="rzp-t" data-en="Stay at Siete Hotel Lara">Siete Hotel Lara'da konaklayın</h3>
@@ -1127,7 +1138,7 @@ body.adult .agegate{display:none}
   
   /* gösterim: QR ile gelene 5 sn, diğerlerine 25 sn sonra; daha önce cevapladıysa veya 'daha sonra' dediyse gösterme */
   var st=get(),snoozed=st&&st.indexOf('later:')===0&&Date.now()-(+st.slice(6))<3*864e5;
-  if(st!=='done'&&st!=='no'&&!snoozed)setTimeout(function(){if(A.hidden&&document.getElementById('kvkk').hidden)open(1)},fromQR?5000:25000);
+  if(st!=='done'&&st!=='no'&&!snoozed)setTimeout(function tryA(){if(document.querySelector('.rzk.on,.rzp.on')){setTimeout(tryA,8000);return}if(A.hidden&&document.getElementById('kvkk').hidden)open(1)},fromQR?5000:25000);
   tabB.hidden=st==='done';
   tabB.addEventListener('click',function(){open(2)});
   document.getElementById('ank-evet').addEventListener('click',function(){open(2)});
@@ -1182,23 +1193,27 @@ body.adult .agegate{display:none}
  var d=document.querySelector('.hero-down');if(d)d.addEventListener('click',function(){if(en())d.setAttribute('aria-label','Scroll down')});})();
 </script>
 <script>
-(function(){var p=document.getElementById('rzp');if(!p||document.body.classList.contains('menu-only'))return;
- var GAP=15000,t=null,done=false,x=document.getElementById('rzp-x'),go=document.getElementById('rzp-go'),form=document.getElementById('rezervasyon');
+(function(){if(document.body.classList.contains('menu-only'))return;
+ /* Kampanya görseli ve rezervasyon kutusu sırayla, 15 sn arayla */
+ var P=[document.getElementById('rzk'),document.getElementById('rzp')].filter(Boolean);if(!P.length)return;
+ var GAP=15000,t=null,k=0,cur=null,form=document.getElementById('rezervasyon');
  function vis(el){return el&&!el.hidden&&el.offsetParent!==null}
  function busy(){ /* başka pencere açıkken ya da form ekrandayken çıkmasın */
   if(vis(document.getElementById('anket'))||vis(document.querySelector('.lb'))||vis(document.querySelector('.kvkk'))||vis(document.querySelector('.drawer')))return true;
   var a=document.activeElement;if(a&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))return true;
   if(form){var r=form.getBoundingClientRect();if(r.bottom>0&&r.top<window.innerHeight)return true}
   return false}
- function show(){t=null;if(done)return;var d=document.getElementById('b-done');if(d&&!d.hidden){done=true;return}
+ function ok(p){if(p.hidden)return false;if(p.id==='rzk'&&document.documentElement.lang!=='tr')return false;return true}
+ function pick(){for(var n=0;n<P.length;n++){var c=P[(k+n)%P.length];if(ok(c)){k=(k+n)%P.length;return c}}return null}
+ function show(){t=null;var d=document.getElementById('b-done');if(d&&!d.hidden)return;
   if(window.scrollY<500||busy()){plan(3000);return}
-  x.setAttribute('aria-label',document.documentElement.lang!=='tr'?'Close':'Kapat');
-  p.classList.add('on');p.setAttribute('aria-hidden','false')}
- function hide(){p.classList.remove('on');p.setAttribute('aria-hidden','true')}
+  cur=pick();if(!cur)return;
+  cur.querySelector('.rzp-x').setAttribute('aria-label',document.documentElement.lang!=='tr'?'Close':'Kapat');
+  cur.classList.add('on');cur.setAttribute('aria-hidden','false')}
+ function hide(){if(!cur)return;cur.classList.remove('on');cur.setAttribute('aria-hidden','true');cur=null;k=(k+1)%P.length;plan(GAP)}
  function plan(ms){if(t)clearTimeout(t);t=setTimeout(show,ms)}
- x.addEventListener('click',function(){hide();plan(GAP)});
- go.addEventListener('click',function(){hide();plan(GAP)});
- document.addEventListener('keydown',function(e){if(e.key==='Escape'&&p.classList.contains('on')){hide();plan(GAP)}});
+ P.forEach(function(p){p.querySelector('.rzp-x').addEventListener('click',hide);p.querySelector('.rzp-go').addEventListener('click',hide)});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&cur)hide()});
  plan(GAP);
 })();
 </script>
