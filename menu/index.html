@@ -435,7 +435,7 @@ body.adult .agegate{display:none}
 
 /* kampanyalar */
 /* Kampanya bantları (ince kaydırıcı) ve detay penceresi */
-.kc{padding:clamp(28px,4vw,52px) 0;background:var(--ivory)}
+.kc{padding:0 0 clamp(28px,4vw,52px);background:var(--ivory)}
 .kc-view{position:relative}
 .kc-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
 .kc-track::-webkit-scrollbar{display:none}
@@ -631,6 +631,87 @@ body.kc-lock{overflow:hidden}
     </div>
     <ul class="wrap amen"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18c2 0 2-1.4 4.5-1.4S10 18 12 18s2-1.4 4.5-1.4S19 18 21 18"/><path d="M7 15V5a2 2 0 0 1 4 0"/><path d="M13 15V5a2 2 0 0 1 4 0"/><path d="M7 9h6"/></svg><span>Açık havuz</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10.5h1.5a2.5 2.5 0 0 1 0 5H16.5"/><path d="M8 3.5v2.5M12 3.5v2.5"/></svg><span>Açık büfe kahvaltı</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v8"/><path d="M4.5 3v5a2.5 2.5 0 0 0 5 0V3"/><path d="M7 11v10"/><path d="M17 21V3c-2 1.5-3 4.5-3 8h3"/></svg><span>Restoran ve bar</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5a11 11 0 0 1 16 0"/><path d="M7.5 15a6 6 0 0 1 9 0"/><circle cx="12" cy="18.5" r="1"/></svg><span>Ücretsiz Wi-Fi</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="8" rx="1.5"/><path d="M7 10h10"/><path d="M8 16v3M12 16v4M16 16v3"/></svg><span>Klimalı odalar</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Lara merkezde</span></li></ul>
   </section>
+
+  <section class="kc" id="firsatlar" aria-label="Kampanyalar">
+<div class="wrap">
+<div class="kc-view"><div class="kc-track" id="kc-track">
+<button type="button" class="kb" data-i="0" data-until="2027-02-28T21:00:00Z" aria-haspopup="dialog">
+<img class="kb-img" src="img/kampanya-subat.jpg" alt="" loading="lazy" style="object-position:70% 40%">
+<span class="kb-txt">
+<img class="kb-logo" src="img/siete-lara-b430.png" width="251" height="149" alt="" loading="lazy">
+<span class="kb-tag" data-en="February early booking" data-ru="Раннее бронирование">Şubat erken rezervasyon</span>
+<span class="kb-h"><span data-en="This February," data-ru="Февраль —">Bu şubatta</span> <em data-en="you're at Siete." data-ru="в Siete.">Siete'desin.</em></span>
+<span class="kb-big"><b>%40</b> <span data-en="off your stay" data-ru="скидка">indirim</span></span>
+<span class="kb-more"><span data-en="See details" data-ru="Подробнее">Detayları gör</span> &#8594;</span>
+</span>
+</button>
+<button type="button" class="kb" data-i="1" data-until="2027-02-28T21:00:00Z" aria-haspopup="dialog">
+<img class="kb-img" src="img/kampanya-kadoil-foto.jpg" alt="" loading="lazy" style="object-position:60% 45%">
+<span class="kb-txt">
+<img class="kb-logo" src="img/siete-lara-b430.png" width="251" height="149" alt="" loading="lazy">
+<span class="kb-tag" data-en="Kadoil × Siete · Dec – Feb" data-ru="Kadoil × Siete">Kadoil × Siete · Aralık – Şubat</span>
+<span class="kb-h"><span data-en="Stay 3 nights," data-ru="3 ночи">3 gece kal,</span> <em data-en="pay for 2." data-ru="по цене 2.">2 gece öde.</em></span>
+<span class="kb-big"><b>%10</b> <span data-en="off diesel" data-ru="на дизель">motorinde</span></span>
+<span class="kb-more"><span data-en="See details" data-ru="Подробнее">Detayları gör</span> &#8594;</span>
+</span>
+</button>
+<button type="button" class="kb" data-i="2" data-until="2027-03-14T21:00:00Z" aria-haspopup="dialog">
+<img class="kb-img" src="img/kampanya-ramazan.jpg" alt="" loading="lazy" style="object-position:40% 55%">
+<span class="kb-txt">
+<img class="kb-logo" src="img/siete-lara-b430.png" width="251" height="149" alt="" loading="lazy">
+<span class="kb-tag" data-en="Eid al-Fitr · 8–14 March" data-ru="Ураза-байрам · 8–14 марта">Ramazan Bayramı · 8–14 Mart</span>
+<span class="kb-h"><span data-en="Stay 7 nights," data-ru="7 ночей">7 gece kal,</span> <em data-en="pay for 5." data-ru="по цене 5.">5 gece öde.</em></span>
+<span class="kb-big"><b>8–14</b> <span data-en="March" data-ru="марта">Mart</span></span>
+<span class="kb-more"><span data-en="See details" data-ru="Подробнее">Detayları gör</span> &#8594;</span>
+</span>
+</button>
+</div>
+<button type="button" class="kc-nav kc-prev" aria-label="Önceki">&#8592;</button><button type="button" class="kc-nav kc-next" aria-label="Sonraki">&#8594;</button>
+</div>
+<div class="kc-dots" id="kc-dots"></div>
+</div>
+<div class="kc-modal" id="kc-modal" role="dialog" aria-modal="true" aria-label="Kampanya" hidden>
+<div class="kc-box">
+<button type="button" class="kc-close" aria-label="Kapat">&#215;</button>
+<article class="kc-slide" data-until="2027-02-28T21:00:00Z">
+<div class="kc-img"><img src="img/kampanya-subat.jpg" width="945" height="600" alt="Siete Hotel Lara balkonunda kadeh kaldıran çift" loading="lazy"></div>
+<div class="kc-txt">
+<img class="kc-logo" src="img/siete-lara-b430.png" width="251" height="149" alt="Siete Lara" loading="lazy">
+<p class="kc-tag" data-en="February early booking" data-ru="Раннее бронирование на февраль">Şubat erken rezervasyon</p>
+<h3><span data-en="This February," data-ru="Этим февралём —">Bu şubatta</span> <em data-en="you&#x27;re at Siete." data-ru="вы в Siete.">Siete'desin.</em></h3>
+<p class="kc-big"><b>%40</b> <span data-en="off your stay" data-ru="скидка на проживание">indirimli konakla</span></p>
+<ul class="kc-feat"><li><span data-en="Valid on selected rooms" data-ru="Действует для выбранных номеров">Seçili odalarda geçerli</span></li><li><span data-en="Limited availability" data-ru="Количество мест ограничено">Sınırlı kontenjan</span></li><li><span data-en="Exclusive to February" data-ru="Только в феврале">Şubat ayına özel</span></li></ul>
+<a class="kc-go" href="https://wa.me/905413254242?text=Merhaba%2C%20%C5%9Eubat%20erken%20rezervasyon%20kampanyas%C4%B1%20%28%2540%20indirim%29%20i%C3%A7in%20rezervasyon%20yapmak%20istiyorum." target="_blank" rel="noopener" data-en="Book on WhatsApp" data-ru="Забронировать">Hemen rezervasyon yap</a>
+<p class="kc-fine" data-en="*Valid for stays in February, on selected room types and subject to availability. Cannot be combined with other offers." data-ru="*Действует при проживании в феврале, для выбранных типов номеров и при наличии мест. Не суммируется с другими акциями.">*Kampanya, şubat ayında yapılacak konaklamalarda, seçili oda tiplerinde ve sınırlı kontenjanla geçerlidir. Başka kampanyalarla birleştirilemez.</p>
+</div>
+</article>
+<article class="kc-slide" data-until="2027-02-28T21:00:00Z">
+<div class="kc-img"><img src="img/kampanya-kadoil-foto.jpg" width="945" height="831" alt="Kadoil istasyonundan Siete odasına yürüyen misafir" loading="lazy"></div>
+<div class="kc-txt">
+<img class="kc-logo" src="img/siete-lara-b430.png" width="251" height="149" alt="Siete Lara" loading="lazy">
+<p class="kc-tag" data-en="Kadoil × Siete · December – February" data-ru="Kadoil × Siete · декабрь – февраль">Kadoil × Siete · Aralık – Şubat</p>
+<h3><span data-en="Your journey starts at Kadoil," data-ru="Путешествие начинается в Kadoil,">Yolculuğunuz Kadoil'de başlar,</span> <em data-en="and rests at Siete." data-ru="а отдых — в Siete.">Siete'de dinlenir.</em></h3>
+<p class="kc-big kc-big-s"><b data-en="3 nights" data-ru="3 ночи">3 gece kal</b> <span data-en="pay for 2" data-ru="оплата за 2">2 gece öde</span></p>
+<ul class="kc-feat"><li><span data-en="Breakfast included" data-ru="Завтрак включён">Kahvaltı dahil</span></li><li><span data-en="10% off diesel at Kadoil Gazi Bulvarı" data-ru="Скидка 10% на дизель на Kadoil Gazi Bulvarı">Kadoil Gazi Bulvarı'nda motorinde %10 indirim</span></li><li><span data-en="Valid throughout your stay" data-ru="Действует всё время проживания">Konaklama boyunca geçerli</span></li></ul>
+<a class="kc-go" href="https://wa.me/905413254242?text=Merhaba%2C%20Kadoil%20%E2%80%93%20Siete%20kampanyas%C4%B1%20%283%20gece%20kal%202%20gece%20%C3%B6de%2C%20motorinde%20%2510%20indirim%29%20i%C3%A7in%20rezervasyon%20yapmak%20istiyorum." target="_blank" rel="noopener" data-en="Book on WhatsApp" data-ru="Забронировать">Hemen rezervasyon yap</a>
+<p class="kc-fine" data-en="*Valid for stays of 3 nights or more from December to February. Excludes the night of 31 December." data-ru="*Действует при проживании от 3 ночей с декабря по февраль. Кроме ночи 31 декабря.">*Aralık – şubat döneminde 3 gece ve üzeri konaklamalarda geçerlidir. 31 Aralık gecesi hariçtir.</p>
+</div>
+</article>
+<article class="kc-slide" data-until="2027-03-14T21:00:00Z">
+<div class="kc-img"><img src="img/kampanya-ramazan.jpg" width="950" height="724" alt="Siete Hotel Lara çift kişilik oda" loading="lazy"></div>
+<div class="kc-txt">
+<img class="kc-logo" src="img/siete-lara-b430.png" width="251" height="149" alt="Siete Lara" loading="lazy">
+<p class="kc-tag" data-en="Eid al-Fitr · 8–14 March" data-ru="Ураза-байрам · 8–14 марта">Ramazan Bayramı · 8–14 Mart</p>
+<h3><span data-en="Spend the holiday" data-ru="Проведите праздник">Bayramı</span> <em data-en="at Siete." data-ru="в Siete.">Siete'de geçirin.</em></h3>
+<p class="kc-big kc-big-s"><b data-en="7 nights" data-ru="7 ночей">7 gece kal</b> <span data-en="pay for 5" data-ru="оплата за 5">5 gece öde</span></p>
+<ul class="kc-feat"><li><span data-en="Valid for stays from 8 to 14 March" data-ru="Действует при проживании с 8 по 14 марта">8–14 Mart konaklamalarında geçerli</span></li><li><span data-en="Breakfast included" data-ru="Завтрак включён">Kahvaltı dahil</span></li><li><span data-en="Book early, don&#x27;t miss out" data-ru="Бронируйте заранее">Erken rezervasyon fırsatını kaçırmayın</span></li></ul>
+<a class="kc-go" href="https://wa.me/905413254242?text=Merhaba%2C%20Ramazan%20Bayram%C4%B1%20kampanyas%C4%B1%20%288%E2%80%9314%20Mart%2C%207%20gece%20kal%205%20gece%20%C3%B6de%29%20i%C3%A7in%20rezervasyon%20yapmak%20istiyorum." target="_blank" rel="noopener" data-en="Book on WhatsApp" data-ru="Забронировать">Hemen rezervasyon yap</a>
+<p class="kc-fine" data-en="*Valid for Eid al-Fitr stays between 8 and 14 March 2027." data-ru="*Действует при проживании в праздник Ураза-байрам с 8 по 14 марта 2027 г.">*8–14 Mart 2027 Ramazan Bayramı konaklamalarında geçerlidir.</p>
+</div>
+</article>
+</div>
+</div>
+</section>
 
   <section class="rooms-sec" id="odalar">
     <div class="wrap">
@@ -882,87 +963,6 @@ body.kc-lock{overflow:hidden}
       <div class="gal-grid"><button type="button" class="gi g-a" data-full="img/siete-hotel-lara-havuz-gunduz.jpg" aria-label="Havuz, gündüz fotoğrafını büyüt"><img src="img/siete-hotel-lara-havuz-gunduz.jpg" alt="Havuz, gündüz" loading="lazy"></button><button type="button" class="gi g-b" data-full="img/siete-hotel-lara-bambu-golgelikli-lounge.jpg" aria-label="Bambu gölgelikli lounge fotoğrafını büyüt"><img src="img/siete-hotel-lara-bambu-golgelikli-lounge.jpg" alt="Bambu gölgelikli lounge" loading="lazy"></button><button type="button" class="gi g-c" data-full="img/siete-hotel-lara-havuz-ve-selale-gece.jpg" aria-label="Havuz ve şelale, gece fotoğrafını büyüt"><img src="img/siete-hotel-lara-havuz-ve-selale-gece.jpg" alt="Havuz ve şelale, gece" loading="lazy"></button><button type="button" class="gi g-d" data-full="img/siete-hotel-lara-restoran-terasi-gece.jpg" aria-label="Restoran terası, gece fotoğrafını büyüt"><img src="img/siete-hotel-lara-restoran-terasi-gece.jpg" alt="Restoran terası, gece" loading="lazy"></button><button type="button" class="gi g-e" data-full="img/siete-hotel-lara-terastan-deniz-ve-beydaglari.jpg" aria-label="Terastan deniz ve Beydağları fotoğrafını büyüt"><img src="img/siete-hotel-lara-terastan-deniz-ve-beydaglari.jpg" alt="Terastan deniz ve Beydağları" loading="lazy"></button><button type="button" class="gi g-f g-wide" data-full="img/siete-hotel-lara-oda-balkonu.jpg" aria-label="Oda balkonu fotoğrafını büyüt"><img src="img/siete-hotel-lara-oda-balkonu.jpg" alt="Oda balkonu" loading="lazy"></button><button type="button" class="gi g-g" data-full="img/siete-lara-hotel-neon-yazili-kemer-ve-dinlenme-alani.jpg" aria-label="Siete Lara Hotel neon yazılı kemer fotoğrafını büyüt"><img src="img/siete-lara-hotel-neon-yazili-kemer-ve-dinlenme-alani.jpg" alt="Siete Lara Hotel neon yazılı kemer ve dinlenme alanı" loading="lazy"></button><button type="button" class="gi g-wide" data-full="img/siete-hotel-lara-lobi-oturma-alani-ve-kafe.jpg" aria-label="Lobi ve kafe fotoğrafını büyüt"><img src="img/siete-hotel-lara-lobi-oturma-alani-ve-kafe.jpg" alt="Lobi, oturma alanı ve kafe" loading="lazy"></button></div>
     </div>
   </section>
-
-  <section class="kc" id="firsatlar" aria-label="Kampanyalar">
-<div class="wrap">
-<div class="kc-view"><div class="kc-track" id="kc-track">
-<button type="button" class="kb" data-i="0" data-until="2027-02-28T21:00:00Z" aria-haspopup="dialog">
-<img class="kb-img" src="img/kampanya-subat.jpg" alt="" loading="lazy" style="object-position:70% 40%">
-<span class="kb-txt">
-<img class="kb-logo" src="img/siete-lara-b430.png" width="251" height="149" alt="" loading="lazy">
-<span class="kb-tag" data-en="February early booking" data-ru="Раннее бронирование">Şubat erken rezervasyon</span>
-<span class="kb-h"><span data-en="This February," data-ru="Февраль —">Bu şubatta</span> <em data-en="you're at Siete." data-ru="в Siete.">Siete'desin.</em></span>
-<span class="kb-big"><b>%40</b> <span data-en="off your stay" data-ru="скидка">indirim</span></span>
-<span class="kb-more"><span data-en="See details" data-ru="Подробнее">Detayları gör</span> &#8594;</span>
-</span>
-</button>
-<button type="button" class="kb" data-i="1" data-until="2027-02-28T21:00:00Z" aria-haspopup="dialog">
-<img class="kb-img" src="img/kampanya-kadoil-foto.jpg" alt="" loading="lazy" style="object-position:60% 45%">
-<span class="kb-txt">
-<img class="kb-logo" src="img/siete-lara-b430.png" width="251" height="149" alt="" loading="lazy">
-<span class="kb-tag" data-en="Kadoil × Siete · Dec – Feb" data-ru="Kadoil × Siete">Kadoil × Siete · Aralık – Şubat</span>
-<span class="kb-h"><span data-en="Stay 3 nights," data-ru="3 ночи">3 gece kal,</span> <em data-en="pay for 2." data-ru="по цене 2.">2 gece öde.</em></span>
-<span class="kb-big"><b>%10</b> <span data-en="off diesel" data-ru="на дизель">motorinde</span></span>
-<span class="kb-more"><span data-en="See details" data-ru="Подробнее">Detayları gör</span> &#8594;</span>
-</span>
-</button>
-<button type="button" class="kb" data-i="2" data-until="2027-03-14T21:00:00Z" aria-haspopup="dialog">
-<img class="kb-img" src="img/kampanya-ramazan.jpg" alt="" loading="lazy" style="object-position:40% 55%">
-<span class="kb-txt">
-<img class="kb-logo" src="img/siete-lara-b430.png" width="251" height="149" alt="" loading="lazy">
-<span class="kb-tag" data-en="Eid al-Fitr · 8–14 March" data-ru="Ураза-байрам · 8–14 марта">Ramazan Bayramı · 8–14 Mart</span>
-<span class="kb-h"><span data-en="Stay 7 nights," data-ru="7 ночей">7 gece kal,</span> <em data-en="pay for 5." data-ru="по цене 5.">5 gece öde.</em></span>
-<span class="kb-big"><b>8–14</b> <span data-en="March" data-ru="марта">Mart</span></span>
-<span class="kb-more"><span data-en="See details" data-ru="Подробнее">Detayları gör</span> &#8594;</span>
-</span>
-</button>
-</div>
-<button type="button" class="kc-nav kc-prev" aria-label="Önceki">&#8592;</button><button type="button" class="kc-nav kc-next" aria-label="Sonraki">&#8594;</button>
-</div>
-<div class="kc-dots" id="kc-dots"></div>
-</div>
-<div class="kc-modal" id="kc-modal" role="dialog" aria-modal="true" aria-label="Kampanya" hidden>
-<div class="kc-box">
-<button type="button" class="kc-close" aria-label="Kapat">&#215;</button>
-<article class="kc-slide" data-until="2027-02-28T21:00:00Z">
-<div class="kc-img"><img src="img/kampanya-subat.jpg" width="945" height="600" alt="Siete Hotel Lara balkonunda kadeh kaldıran çift" loading="lazy"></div>
-<div class="kc-txt">
-<img class="kc-logo" src="img/siete-lara-b430.png" width="251" height="149" alt="Siete Lara" loading="lazy">
-<p class="kc-tag" data-en="February early booking" data-ru="Раннее бронирование на февраль">Şubat erken rezervasyon</p>
-<h3><span data-en="This February," data-ru="Этим февралём —">Bu şubatta</span> <em data-en="you&#x27;re at Siete." data-ru="вы в Siete.">Siete'desin.</em></h3>
-<p class="kc-big"><b>%40</b> <span data-en="off your stay" data-ru="скидка на проживание">indirimli konakla</span></p>
-<ul class="kc-feat"><li><span data-en="Valid on selected rooms" data-ru="Действует для выбранных номеров">Seçili odalarda geçerli</span></li><li><span data-en="Limited availability" data-ru="Количество мест ограничено">Sınırlı kontenjan</span></li><li><span data-en="Exclusive to February" data-ru="Только в феврале">Şubat ayına özel</span></li></ul>
-<a class="kc-go" href="https://wa.me/905413254242?text=Merhaba%2C%20%C5%9Eubat%20erken%20rezervasyon%20kampanyas%C4%B1%20%28%2540%20indirim%29%20i%C3%A7in%20rezervasyon%20yapmak%20istiyorum." target="_blank" rel="noopener" data-en="Book on WhatsApp" data-ru="Забронировать">Hemen rezervasyon yap</a>
-<p class="kc-fine" data-en="*Valid for stays in February, on selected room types and subject to availability. Cannot be combined with other offers." data-ru="*Действует при проживании в феврале, для выбранных типов номеров и при наличии мест. Не суммируется с другими акциями.">*Kampanya, şubat ayında yapılacak konaklamalarda, seçili oda tiplerinde ve sınırlı kontenjanla geçerlidir. Başka kampanyalarla birleştirilemez.</p>
-</div>
-</article>
-<article class="kc-slide" data-until="2027-02-28T21:00:00Z">
-<div class="kc-img"><img src="img/kampanya-kadoil-foto.jpg" width="945" height="831" alt="Kadoil istasyonundan Siete odasına yürüyen misafir" loading="lazy"></div>
-<div class="kc-txt">
-<img class="kc-logo" src="img/siete-lara-b430.png" width="251" height="149" alt="Siete Lara" loading="lazy">
-<p class="kc-tag" data-en="Kadoil × Siete · December – February" data-ru="Kadoil × Siete · декабрь – февраль">Kadoil × Siete · Aralık – Şubat</p>
-<h3><span data-en="Your journey starts at Kadoil," data-ru="Путешествие начинается в Kadoil,">Yolculuğunuz Kadoil'de başlar,</span> <em data-en="and rests at Siete." data-ru="а отдых — в Siete.">Siete'de dinlenir.</em></h3>
-<p class="kc-big kc-big-s"><b data-en="3 nights" data-ru="3 ночи">3 gece kal</b> <span data-en="pay for 2" data-ru="оплата за 2">2 gece öde</span></p>
-<ul class="kc-feat"><li><span data-en="Breakfast included" data-ru="Завтрак включён">Kahvaltı dahil</span></li><li><span data-en="10% off diesel at Kadoil Gazi Bulvarı" data-ru="Скидка 10% на дизель на Kadoil Gazi Bulvarı">Kadoil Gazi Bulvarı'nda motorinde %10 indirim</span></li><li><span data-en="Valid throughout your stay" data-ru="Действует всё время проживания">Konaklama boyunca geçerli</span></li></ul>
-<a class="kc-go" href="https://wa.me/905413254242?text=Merhaba%2C%20Kadoil%20%E2%80%93%20Siete%20kampanyas%C4%B1%20%283%20gece%20kal%202%20gece%20%C3%B6de%2C%20motorinde%20%2510%20indirim%29%20i%C3%A7in%20rezervasyon%20yapmak%20istiyorum." target="_blank" rel="noopener" data-en="Book on WhatsApp" data-ru="Забронировать">Hemen rezervasyon yap</a>
-<p class="kc-fine" data-en="*Valid for stays of 3 nights or more from December to February. Excludes the night of 31 December." data-ru="*Действует при проживании от 3 ночей с декабря по февраль. Кроме ночи 31 декабря.">*Aralık – şubat döneminde 3 gece ve üzeri konaklamalarda geçerlidir. 31 Aralık gecesi hariçtir.</p>
-</div>
-</article>
-<article class="kc-slide" data-until="2027-03-14T21:00:00Z">
-<div class="kc-img"><img src="img/kampanya-ramazan.jpg" width="950" height="724" alt="Siete Hotel Lara çift kişilik oda" loading="lazy"></div>
-<div class="kc-txt">
-<img class="kc-logo" src="img/siete-lara-b430.png" width="251" height="149" alt="Siete Lara" loading="lazy">
-<p class="kc-tag" data-en="Eid al-Fitr · 8–14 March" data-ru="Ураза-байрам · 8–14 марта">Ramazan Bayramı · 8–14 Mart</p>
-<h3><span data-en="Spend the holiday" data-ru="Проведите праздник">Bayramı</span> <em data-en="at Siete." data-ru="в Siete.">Siete'de geçirin.</em></h3>
-<p class="kc-big kc-big-s"><b data-en="7 nights" data-ru="7 ночей">7 gece kal</b> <span data-en="pay for 5" data-ru="оплата за 5">5 gece öde</span></p>
-<ul class="kc-feat"><li><span data-en="Valid for stays from 8 to 14 March" data-ru="Действует при проживании с 8 по 14 марта">8–14 Mart konaklamalarında geçerli</span></li><li><span data-en="Breakfast included" data-ru="Завтрак включён">Kahvaltı dahil</span></li><li><span data-en="Book early, don&#x27;t miss out" data-ru="Бронируйте заранее">Erken rezervasyon fırsatını kaçırmayın</span></li></ul>
-<a class="kc-go" href="https://wa.me/905413254242?text=Merhaba%2C%20Ramazan%20Bayram%C4%B1%20kampanyas%C4%B1%20%288%E2%80%9314%20Mart%2C%207%20gece%20kal%205%20gece%20%C3%B6de%29%20i%C3%A7in%20rezervasyon%20yapmak%20istiyorum." target="_blank" rel="noopener" data-en="Book on WhatsApp" data-ru="Забронировать">Hemen rezervasyon yap</a>
-<p class="kc-fine" data-en="*Valid for Eid al-Fitr stays between 8 and 14 March 2027." data-ru="*Действует при проживании в праздник Ураза-байрам с 8 по 14 марта 2027 г.">*8–14 Mart 2027 Ramazan Bayramı konaklamalarında geçerlidir.</p>
-</div>
-</article>
-</div>
-</div>
-</section>
 
   <section class="yorumlar" id="yorumlar" aria-labelledby="yr-h">
 <div class="wrap">
