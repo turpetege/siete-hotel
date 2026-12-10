@@ -448,6 +448,10 @@ body.adult .agegate{display:none}
 .kb::after{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--accent);z-index:2}
 .kb-txt{position:absolute;z-index:2;left:0;top:0;bottom:0;width:44%;padding:clamp(18px,2.6vw,34px) clamp(22px,3.4vw,48px) clamp(18px,2.6vw,34px) max(clamp(22px,6vw,104px),calc(env(safe-area-inset-left,0px) + 18px));display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(4px,.7vw,8px)}
 .kb-logo{width:clamp(54px,5.4vw,74px);height:auto;margin-bottom:2px}
+.kb-logos,.kc-logos{display:flex;align-items:center;gap:clamp(6px,.8vw,12px)}
+.kb-logos .kb-logo{margin-bottom:2px}.kb-logo-c{width:clamp(30px,3.2vw,46px)!important;height:auto;border-radius:50%}
+.kc-logos{margin-bottom:14px}.kc-logos .kc-logo{margin-bottom:0}.kc-logos .kb-logo-c{width:54px!important}
+.kb-x{color:var(--accent);font-size:clamp(14px,1.3vw,20px);line-height:1}
 .kb-tag{font-size:clamp(9.5px,.95vw,11.5px);font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
 .kb-h{font-family:var(--serif);font-weight:600;font-size:clamp(22px,3.4vw,54px);line-height:1.02;color:#fff}
 .kb-h em{font-style:italic;font-weight:500;color:var(--accent)}
@@ -497,6 +501,7 @@ body.kc-lock{overflow:hidden}
  .kb[data-i="0"] .kb-img{object-position:0% 40%!important}
  .kb::before{background:linear-gradient(90deg,rgba(38,36,33,.86) 0,rgba(38,36,33,.66) 22%,rgba(38,36,33,.44) 38%,rgba(38,36,33,.18) 48%,rgba(38,36,33,0) 56%)}
  .kb-logo{display:none}
+ .kb-logos{display:none}
  .kc-nav{display:none}
  .kc-slide{grid-template-columns:1fr}
  .kc-img{order:0;min-height:0;aspect-ratio:16/10}
@@ -661,6 +666,17 @@ body.kc-lock{overflow:hidden}
 <span class="kb-more"><span data-en="See details" data-ru="Подробнее">Detayları gör</span> &#8594;</span>
 </span>
 </button>
+<button type="button" class="kb" data-i="4" data-until="2027-02-28T21:00:00Z" aria-haspopup="dialog">
+<img class="kb-bg" src="img/kampanya-balikci-irfan.jpg" alt="" aria-hidden="true" loading="lazy">
+<img class="kb-img" src="img/kampanya-balikci-irfan.jpg" alt="" loading="lazy" style="object-position:75% 60%">
+<span class="kb-txt">
+<span class="kb-logos"><img class="kb-logo" src="img/siete-lara-b430.png" width="251" height="149" alt="" loading="lazy"><span class="kb-x">&#215;</span><img class="kb-logo kb-logo-c" src="img/balikci-irfan-logo.png" width="206" height="206" alt="Balıkçı İrfan" loading="lazy"></span>
+<span class="kb-tag" data-en="All February · Siete × Balıkçı İrfan" data-ru="Весь февраль · Siete × Balıkçı İrfan">Şubat ayı boyunca · 2 gece konaklamada</span>
+<span class="kb-h"><span data-en="Stay at Siete," data-ru="Живите в Siete,">Siete'de konakla,</span> <em data-en="dine at Balıkçı İrfan." data-ru="ужинайте в Balıkçı İrfan.">Balıkçı İrfan'da ye.</em></span>
+<span class="kb-big"><b>%25</b> <span data-en="off" data-ru="скидка">indirim</span></span>
+<span class="kb-more"><span data-en="See details" data-ru="Подробнее">Detayları gör</span> &#8594;</span>
+</span>
+</button>
 <button type="button" class="kb" data-i="1" data-until="2027-02-28T21:00:00Z" aria-haspopup="dialog">
 <img class="kb-bg" src="img/kampanya-kadoil-foto.jpg" alt="" aria-hidden="true" loading="lazy">
 <img class="kb-img" src="img/kampanya-kadoil-foto.jpg" alt="" loading="lazy" style="object-position:60% 45%">
@@ -713,6 +729,18 @@ body.kc-lock{overflow:hidden}
 <ul class="kc-feat"><li><span data-en="Valid on selected rooms" data-ru="Действует для выбранных номеров">Seçili odalarda geçerli</span></li><li><span data-en="Limited availability" data-ru="Количество мест ограничено">Sınırlı kontenjan</span></li><li><span data-en="Exclusive to February" data-ru="Только в феврале">Şubat ayına özel</span></li></ul>
 <a class="kc-go" href="https://wa.me/905413254242?text=Merhaba%2C%20%C5%9Eubat%20erken%20rezervasyon%20kampanyas%C4%B1%20%28%2540%20indirim%29%20i%C3%A7in%20rezervasyon%20yapmak%20istiyorum." target="_blank" rel="noopener" data-en="Book on WhatsApp" data-ru="Забронировать">Hemen rezervasyon yap</a>
 <p class="kc-fine" data-en="*Valid for stays in February, on selected room types and subject to availability. Cannot be combined with other offers." data-ru="*Действует при проживании в феврале, для выбранных типов номеров и при наличии мест. Не суммируется с другими акциями.">*Kampanya, şubat ayında yapılacak konaklamalarda, seçili oda tiplerinde ve sınırlı kontenjanla geçerlidir. Başka kampanyalarla birleştirilemez.</p>
+</div>
+</article>
+<article class="kc-slide" data-i="4" data-until="2027-02-28T21:00:00Z">
+<div class="kc-img"><img src="img/kampanya-balikci-irfan.jpg" width="1200" height="640" alt="Balıkçı İrfan meze ve balık" loading="lazy" style="object-position:82% 65%"></div>
+<div class="kc-txt">
+<span class="kc-logos"><img class="kc-logo" src="img/siete-lara-b430.png" width="251" height="149" alt="Siete Lara" loading="lazy"><span class="kb-x">&#215;</span><img class="kc-logo kb-logo-c" src="img/balikci-irfan-logo.png" width="206" height="206" alt="Balıkçı İrfan" loading="lazy"></span>
+<p class="kc-tag" data-en="All February · Siete × Balıkçı İrfan" data-ru="Весь февраль · Siete × Balıkçı İrfan">Şubat ayı boyunca · Siete × Balıkçı İrfan</p>
+<h3><span data-en="Stay 2 nights," data-ru="2 ночи у нас —">2 gece konaklayın,</span> <em data-en="enjoy dinner by the sea." data-ru="ужин со скидкой.">akşam yemeği indirimli.</em></h3>
+<p class="kc-big"><b>%25</b> <span data-en="off at Balıkçı İrfan" data-ru="скидка в Balıkçı İrfan">Balıkçı İrfan'da indirim</span></p>
+<ul class="kc-feat"><li><span data-en="For stays of 2 nights or more" data-ru="При проживании от 2 ночей">2 gece ve üzeri konaklamalarda</span></li><li><span data-en="25% off at Balıkçı İrfan meze &amp; fish restaurant" data-ru="Скидка 25% в ресторане Balıkçı İrfan">Balıkçı İrfan meze &amp; balık restoranında %25 indirim</span></li><li><span data-en="Valid throughout February" data-ru="Действует весь февраль">Şubat ayı boyunca geçerli</span></li></ul>
+<a class="kc-go" href="https://wa.me/905413254242?text=Merhaba%2C%20Siete%20%C3%97%20Bal%C4%B1k%C3%A7%C4%B1%20%C4%B0rfan%20kampanyas%C4%B1%20%282%20gece%20konaklamada%20%2525%20indirim%29%20i%C3%A7in%20rezervasyon%20yapmak%20istiyorum." target="_blank" rel="noopener" data-en="Book on WhatsApp" data-ru="Забронировать">Hemen rezervasyon yap</a>
+<p class="kc-fine" data-en="*Valid at Balıkçı İrfan for guests staying at least 2 nights in February 2027." data-ru="*Действует в Balıkçı İrfan для гостей, проживающих не менее 2 ночей в феврале 2027 г.">*Şubat 2027'de en az 2 gece konaklayan misafirlerimiz için Balıkçı İrfan'da geçerlidir.</p>
 </div>
 </article>
 <article class="kc-slide" data-i="1" data-until="2027-02-28T21:00:00Z">
