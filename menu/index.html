@@ -441,12 +441,14 @@ body.adult .agegate{display:none}
 .kc-track{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
 .kc-track::-webkit-scrollbar{display:none}
 .kb{flex:0 0 100%;scroll-snap-align:start;position:relative;display:block;aspect-ratio:3.1/1;border:0;padding:0;border-radius:0;overflow:hidden;background:var(--dark);cursor:pointer;text-align:left;color:#f4efe6;font:inherit}
-.kb-img{position:absolute;inset:0 0 0 42%;width:58%;height:100%;object-fit:cover}
-.kb::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(120% 90% at 0 100%,rgba(232,154,60,.22),rgba(232,154,60,0) 55%),linear-gradient(90deg,var(--dark) 0,var(--dark) 42%,rgba(38,36,33,0) 50%)}
+.kb-img{position:absolute;inset:0 0 0 34%;width:66%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%);mask-image:linear-gradient(90deg,transparent 0,#000 24%)}
+.kb::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(38,36,33,.84) 0,rgba(38,36,33,.62) 18%,rgba(38,36,33,.4) 32%,rgba(38,36,33,.18) 42%,rgba(38,36,33,0) 52%)}
+.kb-txt{text-shadow:0 1px 14px rgba(0,0,0,.35)}
+.kb-bg{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(22px) saturate(1.15);opacity:.95}
 .kb::after{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--accent);z-index:2}
 .kb-txt{position:absolute;z-index:2;left:0;top:0;bottom:0;width:44%;padding:clamp(18px,2.6vw,34px) clamp(22px,3.4vw,48px) clamp(18px,2.6vw,34px) max(clamp(22px,6vw,104px),calc(env(safe-area-inset-left,0px) + 18px));display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:clamp(4px,.7vw,8px)}
 .kb-logo{width:clamp(54px,5.4vw,74px);height:auto;margin-bottom:2px}
-.kb-tag{font-size:clamp(9.5px,.95vw,11.5px);font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
+.kb-tag{font-size:clamp(9.5px,.95vw,11.5px);font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
 .kb-h{font-family:var(--serif);font-weight:600;font-size:clamp(22px,3.4vw,54px);line-height:1.02;color:#fff}
 .kb-h em{font-style:italic;font-weight:500;color:var(--accent)}
 .kb-big{display:flex;align-items:baseline;gap:8px;font-size:clamp(10px,1vw,13px);letter-spacing:.16em;text-transform:uppercase}
@@ -491,9 +493,9 @@ body.kc-lock{overflow:hidden}
  .kb-big b{font-size:22px}
  .kb-more{font-size:8px;letter-spacing:.1em;padding:5px 10px;margin-top:4px}
  .kb::after{width:4px}
- .kb-img{inset:0 0 0 42%;width:58%}
- .kb[data-i="0"] .kb-img{object-position:22% 40%!important}
- .kb::before{background:linear-gradient(90deg,var(--dark) 0,var(--dark) 42%,rgba(38,36,33,0) 49%)}
+ .kb-img{inset:0 0 0 38%;width:62%}
+ .kb[data-i="0"] .kb-img{object-position:0% 40%!important}
+ .kb::before{background:linear-gradient(90deg,rgba(38,36,33,.86) 0,rgba(38,36,33,.66) 22%,rgba(38,36,33,.44) 38%,rgba(38,36,33,.18) 48%,rgba(38,36,33,0) 56%)}
  .kb-logo{display:none}
  .kc-nav{display:none}
  .kc-slide{grid-template-columns:1fr}
@@ -638,6 +640,7 @@ body.kc-lock{overflow:hidden}
 <div class="wrap">
 <div class="kc-view"><div class="kc-track" id="kc-track">
 <button type="button" class="kb" data-i="0" data-until="2027-02-28T21:00:00Z" aria-haspopup="dialog">
+<img class="kb-bg" src="img/kampanya-subat.jpg" alt="" aria-hidden="true" loading="lazy">
 <img class="kb-img" src="img/kampanya-subat.jpg" alt="" loading="lazy" style="object-position:70% 40%">
 <span class="kb-txt">
 <img class="kb-logo" src="img/siete-lara-b430.png" width="251" height="149" alt="" loading="lazy">
@@ -648,6 +651,7 @@ body.kc-lock{overflow:hidden}
 </span>
 </button>
 <button type="button" class="kb" data-i="1" data-until="2027-02-28T21:00:00Z" aria-haspopup="dialog">
+<img class="kb-bg" src="img/kampanya-kadoil-foto.jpg" alt="" aria-hidden="true" loading="lazy">
 <img class="kb-img" src="img/kampanya-kadoil-foto.jpg" alt="" loading="lazy" style="object-position:60% 45%">
 <span class="kb-txt">
 <img class="kb-logo" src="img/siete-lara-b430.png" width="251" height="149" alt="" loading="lazy">
@@ -658,6 +662,7 @@ body.kc-lock{overflow:hidden}
 </span>
 </button>
 <button type="button" class="kb" data-i="2" data-until="2027-03-14T21:00:00Z" aria-haspopup="dialog">
+<img class="kb-bg" src="img/kampanya-ramazan.jpg" alt="" aria-hidden="true" loading="lazy">
 <img class="kb-img" src="img/kampanya-ramazan.jpg" alt="" loading="lazy" style="object-position:40% 55%">
 <span class="kb-txt">
 <img class="kb-logo" src="img/siete-lara-b430.png" width="251" height="149" alt="" loading="lazy">
