@@ -68,6 +68,14 @@ details p{color:var(--muted);margin-top:8px}
 .ftr .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
 @media (max-width:760px){.hero,.cols{grid-template-columns:1fr}.hero img{order:-1;aspect-ratio:4/3}.gal{grid-template-columns:1fr 1fr}}
 </style>
+<!-- Google tag (Google Ads) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18626647006"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','AW-18626647006');
+// Dönüşüm: WhatsApp veya telefon tıklaması
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/^tel:|wa\.me|api\.whatsapp|\/whatsapp/.test(h)){gtag('event','conversion',{'send_to':'AW-18626647006/mLSHCOr9l8kdEN6n8LFF','value':1.0,'currency':'TRY','transport_type':'beacon'});}},true);
+</script>
 </head>
 <body>
 <header class="hdr"><div class="wrap"><a href="/" aria-label="Siete Hotel Lara ana sayfa"><img src="img/siete-lara.png" alt="Siete Hotel Lara" width="251" height="149"></a><a class="back" href="/">Otel sayfası</a></div></header>
