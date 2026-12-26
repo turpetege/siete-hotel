@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f7f3ed">
+<title>Siete Hotel Lara · Personel Kayıt</title>
+<link rel="icon" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#f7f3ed;--paper:#fdfbf7;--ink:#2b2926;--muted:#6c675f;--line:#e3dcd1;--accent:#e59a3f;--accent-ink:#9a5a17;--dark:#262421;--ok:#3f7d4e;--err:#b5452f;
+--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:"Jost",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);font-size:16px;-webkit-text-size-adjust:100%}
+body{min-height:100vh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.wrap{max-width:560px;margin:0 auto;padding:18px 16px 60px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 14px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.top img{height:46px;width:auto;display:block}
+.top .who{font-size:13px;color:var(--muted);text-align:right;line-height:1.35}
+.top .who b{display:block;color:var(--ink);font-weight:500;font-size:15px}
+.linkbtn{background:none;border:0;color:var(--accent-ink);font:inherit;font-size:13px;padding:2px 0;text-decoration:underline;cursor:pointer}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-ink);margin:0 0 4px}
+h1{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.1;margin:0 0 6px}
+p.lead{color:var(--muted);margin:0 0 20px;font-size:14.5px;line-height:1.5}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 16px;margin-bottom:16px;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+/* PIN ekranı */
+.pin-screen{text-align:center;padding-top:6vh}
+.pin-screen img{height:92px;margin:0 auto 18px;display:block}
+.pin-dots{display:flex;justify-content:center;gap:12px;margin:18px 0 8px}
+.pin-dots span{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--muted);transition:.15s}
+.pin-dots span.on{background:var(--dark);border-color:var(--dark)}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:290px;margin:18px auto 0}
+.keypad button{height:62px;border-radius:14px;border:1px solid var(--line);background:var(--paper);font:500 24px var(--sans);color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.keypad button:active{background:#efe8dc}
+.keypad .muted{font-size:15px;color:var(--muted)}
+.keypad .go{background:var(--dark);color:#fff;border-color:var(--dark);font-size:16px}
+/* Tür seçimi */
+.types{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:16px}
+.types button{padding:13px 8px;border-radius:12px;border:1px solid var(--line);background:var(--paper);font:500 15px var(--sans);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.types button .ic{font-size:17px}
+.types button.on{background:var(--dark);border-color:var(--dark);color:#fff}
+.types button:last-child:nth-child(odd){grid-column:1/-1}
+/* Form */
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:5px}
+.field label .req{color:var(--accent-ink)}
+.field input,.field select{width:100%;height:48px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:0 12px;font:16px var(--sans);color:var(--ink);appearance:none;-webkit-appearance:none}
+.field select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 21px,calc(100% - 13px) 21px;background-size:5px 5px;background-repeat:no-repeat;padding-right:32px}
+.field input:focus,.field select:focus{outline:2px solid rgba(229,154,63,.45);border-color:var(--accent)}
+.field .hint{font-size:12px;color:var(--muted);margin-top:4px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row2 .field{margin-bottom:14px}
+.sub{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-ink);margin:6px 0 10px;padding-top:12px;border-top:1px dashed var(--line)}
+.calc{background:var(--ivory);border-radius:10px;padding:10px 12px;font-size:14px;margin:-2px 0 14px;color:var(--ink)}
+.calc:empty{display:none}
+.btn{width:100%;height:52px;border-radius:12px;border:0;background:var(--accent);color:var(--dark);font:500 17px var(--sans);cursor:pointer}
+.btn:disabled{opacity:.55}
+.btn.dark{background:var(--dark);color:#fff}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.msg{border-radius:10px;padding:11px 12px;font-size:14px;margin:0 0 14px;display:none;line-height:1.4}
+.msg.err{display:block;background:#f8e6e1;color:var(--err)}
+.msg.ok{display:block;background:#e5f0e7;color:var(--ok)}
+.today h2{font-family:var(--serif);font-weight:600;font-size:21px;margin:0 0 10px}
+.today ul{list-style:none;margin:0;padding:0}
+.today li{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.today li:first-child{border-top:0}
+.today .t{color:var(--muted);min-width:42px}
+.today .d{flex:1;min-width:0}
+.today .d small{display:block;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.today .a{white-space:nowrap;font-weight:500}
+.today .empty{color:var(--muted);font-size:14px}
+/* Onay penceresi */
+.sheet{position:fixed;inset:0;background:rgba(38,36,33,.45);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.sheet.open{display:flex}
+.sheet .box{background:var(--paper);width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom))}
+.sheet h3{font-family:var(--serif);font-size:24px;margin:0 0 12px;font-weight:600}
+.sheet dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 18px;font-size:15px}
+.sheet dt{color:var(--muted)}
+.sheet dd{margin:0;font-weight:500;word-break:break-word}
+.sheet .btns{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+.demo{background:#fff4e3;border:1px dashed var(--accent);color:var(--accent-ink);font-size:13px;border-radius:10px;padding:8px 12px;margin-bottom:14px;text-align:center}
+.foot{text-align:center;font-size:12px;color:var(--muted);margin-top:26px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- PIN EKRANI -->
+  <section id="ekranPin" class="pin-screen" hidden>
+    <img src="../img/siete-lara.png" alt="Siete Lara" width="155" height="92">
+    <p class="eyebrow">Personel</p>
+    <h1>Günlük kayıt</h1>
+    <p class="lead">Kendi PIN'inizi girin.</p>
+    <div id="demoPin" class="demo" hidden>Önizleme: deneme PIN'i 1234</div>
+    <div class="pin-dots" id="pinDots"></div>
+    <div id="pinMsg" class="msg"></div>
+    <div class="keypad" id="keypad"></div>
+  </section>
+
+  <!-- KAYIT EKRANI -->
+  <section id="ekranKayit" hidden>
+    <div class="top">
+      <img src="../img/siete-lara.png" alt="Siete Lara" width="77" height="46">
+      <div class="who">Giriş yapan<b id="kimAd">—</b><button class="linkbtn" id="cikisBtn" type="button">Çıkış yap</button></div>
+    </div>
+    <div id="demoKayit" class="demo" hidden>Önizleme: kayıtlar hiçbir yere gönderilmez</div>
+
+    <p class="eyebrow">Yeni kayıt</p>
+    <h1>Ne girmek istiyorsunuz?</h1>
+    <div class="types" id="types"></div>
+
+    <form class="card" id="form" novalidate autocomplete="off">
+      <div id="alanlar"></div>
+      <div id="formMsg" class="msg"></div>
+      <button class="btn" type="submit" id="kaydetBtn">Kaydet</button>
+    </form>
+
+    <div class="card today">
+      <h2>Bugün girdiklerim</h2>
+      <ul id="bugunListe"><li class="empty">Henüz kayıt yok.</li></ul>
+    </div>
+    <p class="foot">Yanlış girilen bir kaydı düzeltmek için yöneticinize haber verin.</p>
+  </section>
+
+  <section id="ekranHata" hidden>
+    <div class="card"><h1>Sayfa henüz bağlanmadı</h1><p class="lead">Kayıt servisi ayarlanınca bu sayfa çalışacak.</p></div>
+  </section>
+</div>
+
+<!-- ONAY -->
+<div class="sheet" id="onay" role="dialog" aria-modal="true" aria-labelledby="onayBaslik">
+  <div class="box">
+    <h3 id="onayBaslik">Bilgiler doğru mu?</h3>
+    <dl id="onayListe"></dl>
+    <div class="btns">
+      <button class="btn ghost" type="button" id="duzeltBtn">Düzelt</button>
+      <button class="btn dark" type="button" id="onaylaBtn">Evet, kaydet</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== AYAR: Apps Script web uygulamasının adresi (…/exec) buraya yazılır ===== */
+var SERVIS_URL = 'https://script.google.com/macros/s/AKfycbwCtTWw6Ux6aFfkhrqe64RLEdoQMUYU_OjNDWCCZ54QSp1_07tVG5vGYe2bEt_aAZx21g/exec';
+/* ============================================================================ */
+
+(function(){
+'use strict';
+var DEMO = !SERVIS_URL && /[?&]onizleme(=|&|$)/.test(location.search);
+var OTURUM_ANAHTAR = 'siete_kayit_oturum';
+var oturum = null, L = null, secilenTur = null, bekleyen = null, mesgul = false;
+
+var IKON = {'Konaklama':'🛏️','Ekstra':'☕','Kasa girişi':'⬇️','Kasa çıkışı':'⬆️','Tahsilat':'🏥'};
+var UYRUKLAR = ['TUR','GBR','DEU','RUS','UKR','USA','NLD','KAZ','AZE','POL','IRL','FRA','ITA','SWE','NOR','DNK','BEL','AUT','CHE','ISR','IRN','GEO','BLR','ROU','BGR','SRB','ESP','CAN','AUS'];
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function bugunStr(eklenecek){var d=new Date();d.setDate(d.getDate()+(eklenecek||0));var tz=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul',year:'numeric',month:'2-digit',day:'2-digit'});return tz.format(d)}
+function sayi(x){if(x===''||x==null)return NaN;var s=String(x).replace(/\s|₺/g,'');if(s.indexOf(',')>-1)s=s.replace(/\./g,'').replace(',','.');return Number(s)}
+function tl(n){return isNaN(n)?'':n.toLocaleString('tr-TR',{maximumFractionDigits:2})+' ₺'}
+function trTarih(s){if(!s)return'';var p=s.split('-');return p[2]+'.'+p[1]+'.'+p[0]}
+function geceSay(a,b){if(!a||!b)return 0;return Math.round((Date.parse(b)-Date.parse(a))/864e5)}
+function kayitNo(){return (crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2))}
+
+/* ---------- Sunucu ---------- */
+function istek(govde){
+  if(DEMO) return demoIstek(govde);
+  return fetch(SERVIS_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(govde),redirect:'follow'})
+    .then(function(r){return r.json()})
+    .catch(function(){return {ok:false,hata:'Bağlantı kurulamadı. İnterneti kontrol edip tekrar deneyin.'}});
+}
+
+/* ---------- Oturum ---------- */
+function oturumKaydet(o){oturum=o;try{localStorage.setItem(OTURUM_ANAHTAR,JSON.stringify(o))}catch(e){}}
+function oturumSil(){oturum=null;try{localStorage.removeItem(OTURUM_ANAHTAR)}catch(e){}}
+function oturumOku(){try{var o=JSON.parse(localStorage.getItem(OTURUM_ANAHTAR)||'null');if(o&&o.bitis>Date.now())return o}catch(e){}return null}
+
+function goster(ekran){['ekranPin','ekranKayit','ekranHata'].forEach(function(id){$(id).hidden=(id!==ekran)})}
+
+/* ---------- PIN ---------- */
+var pin='';
+function pinCiz(){var h='';for(var i=0;i<Math.max(4,pin.length);i++)h+='<span class="'+(i<pin.length?'on':'')+'"></span>';$('pinDots').innerHTML=h}
+function keypadKur(){
+  var tuslar=['1','2','3','4','5','6','7','8','9','sil','0','gir'];
+  $('keypad').innerHTML=tuslar.map(function(t){
+    if(t==='sil')return '<button type="button" class="muted" data-k="sil" aria-label="Sil">Sil</button>';
+    if(t==='gir')return '<button type="button" class="go" data-k="gir">Giriş</button>';
+    return '<button type="button" data-k="'+t+'">'+t+'</button>';
+  }).join('');
+  $('keypad').addEventListener('click',function(e){var b=e.target.closest('button');if(!b||mesgul)return;tus(b.getAttribute('data-k'))});
+  document.addEventListener('keydown',function(e){if($('ekranPin').hidden||mesgul)return;if(/^\d$/.test(e.key))tus(e.key);else if(e.key==='Backspace')tus('sil');else if(e.key==='Enter')tus('gir')});
+}
+function tus(k){
+  var m=$('pinMsg');m.className='msg';
+  if(k==='sil'){pin=pin.slice(0,-1)}
+  else if(k==='gir'){pinGonder();return}
+  else if(pin.length<8){pin+=k}
+  pinCiz();
+}
+function pinGonder(){
+  if(pin.length<4){var m=$('pinMsg');m.textContent='PIN en az 4 haneli.';m.className='msg err';return}
+  mesgul=true;
+  istek({islem:'giris',pin:pin}).then(function(r){
+    mesgul=false;pin='';pinCiz();
+    if(!r.ok){var m=$('pinMsg');m.textContent=r.hata||'Giriş yapılamadı.';m.className='msg err';return}
+    oturumKaydet({token:r.token,ad:r.ad,bitis:r.bitis});L=r.listeler;kayitEkraniAc([]);
+  });
+}
+
+/* ---------- Kayıt ekranı ---------- */
+function kayitEkraniAc(bugun){
+  $('kimAd').textContent=oturum.ad;
+  goster('ekranKayit');
+  turleriCiz();
+  if(!secilenTur)turSec(L.tur[0]);
+  bugunCiz(bugun||[]);
+}
+function turleriCiz(){
+  $('types').innerHTML=L.tur.map(function(t){return '<button type="button" data-t="'+esc(t)+'" class="'+(t===secilenTur?'on':'')+'"><span class="ic" aria-hidden="true">'+(IKON[t]||'•')+'</span>'+esc(t)+'</button>'}).join('');
+}
+$('types').addEventListener('click',function(e){var b=e.target.closest('button');if(b)turSec(b.getAttribute('data-t'))});
+
+function secenek(liste,bos,haric){return '<option value="">'+esc(bos||'Seçin')+'</option>'+liste.filter(function(x){return !haric||haric.indexOf(x)<0}).map(function(x){return '<option>'+esc(x)+'</option>'}).join('')}
+function alan(ad,etiket,html,zorunlu,ipucu){return '<div class="field" data-alan="'+ad+'"><label for="f_'+ad+'">'+esc(etiket)+(zorunlu?' <span class="req">*</span>':'')+'</label>'+html+(ipucu?'<div class="hint">'+esc(ipucu)+'</div>':'')+'</div>'}
+function giris(ad,tip,ph,extra){return '<input id="f_'+ad+'" name="'+ad+'" type="'+(tip||'text')+'" placeholder="'+esc(ph||'')+'" '+(extra||'')+'>'}
+function para(ad,ph){return giris(ad,'text',ph||'0','inputmode="decimal"')}
+function secim(ad,liste,bos,haric){return '<select id="f_'+ad+'" name="'+ad+'">'+secenek(liste,bos,haric)+'</select>'}
+function dovizSatiri(etiket){return '<div class="row2">'+alan('dovizMiktar',etiket||'Döviz miktarı',para('dovizMiktar'))+alan('doviz','Döviz cinsi',secim('doviz',L.doviz,'—'))+'</div>'}
+
+function turSec(t){
+  secilenTur=t;turleriCiz();
+  var h='', tarihEt='Tarih';
+  if(t==='Konaklama'){
+    h+='<div class="row2">'+alan('tarih','Giriş tarihi',giris('tarih','date'),true)+alan('cikis','Çıkış tarihi',giris('cikis','date'),true)+'</div>';
+    h+='<div class="row2">'+alan('oda','Oda no',giris('oda','text','örn. 205','inputmode="numeric"'),true)+alan('odaTipi','Oda tipi',secim('odaTipi',L.odaTipi),true)+'</div>';
+    h+=alan('aciklama','Misafir adı soyadı',giris('aciklama','text','Birden çok kişiyse / ile ayırın'),true);
+    h+='<div class="row2">'+alan('tutar','Gecelik fiyat ₺',para('tutar'),true)+alan('kimden','Kimden',secim('kimden',L.kimden),true)+'</div>';
+    h+='<div class="calc" id="hesap"></div>';
+    h+='<div class="row2">'+alan('odeme','Ödeme',secim('odeme',L.odeme),true)+alan('uyruk','Uyruk',giris('uyruk','text','örn. GBR','list="uyrukListe" autocapitalize="characters"'))+'</div>';
+    h+='<datalist id="uyrukListe">'+UYRUKLAR.map(function(u){return '<option value="'+u+'">'}).join('')+'</datalist>';
+    h+='<p class="sub">Misafirden bugün elden alınan para (varsa)</p>';
+    h+=alan('kasaya','Kasaya giren ₺',para('kasaya'));
+    h+=dovizSatiri('Kasaya giren döviz');
+  } else if(t==='Ekstra'){
+    h+='<div class="row2">'+alan('tarih','Tarih',giris('tarih','date'),true)+alan('oda','Oda no',giris('oda','text','yoksa boş','inputmode="numeric"'))+'</div>';
+    h+=alan('aciklama','Ne için',giris('aciklama','text','örn. Kafe — 2 kahve, tost'),true);
+    h+='<div class="row2">'+alan('tutar','Tutar ₺',para('tutar'),true)+alan('odeme','Ödeme',secim('odeme',L.odeme.filter(function(x){return x!=='Acente'})),true)+'</div>';
+    h+='<p class="hint" style="margin:-4px 0 14px;font-size:12px;color:var(--muted)">Nakit ödenen ekstra kasaya kendiliğinden eklenir.</p>';
+  } else if(t==='Kasa girişi'||t==='Kasa çıkışı'){
+    var giren=t==='Kasa girişi';
+    h+=alan('tarih','Tarih',giris('tarih','date'),true);
+    h+=alan('aciklama','Açıklama',giris('aciklama','text',giren?'örn. 105 Kürşat Bey kalan ödeme':'örn. Market alışverişi, personel avans'),true);
+    h+=alan('kasaya',giren?'Kasaya giren ₺':'Kasadan çıkan ₺',para('kasaya'),false,'TL ya da döviz, en az biri');
+    h+=dovizSatiri(giren?'Kasaya giren döviz':'Kasadan çıkan döviz');
+  } else if(t==='Tahsilat'){
+    h+=alan('tarih','Tarih',giris('tarih','date'),true);
+    h+=alan('kimden','Parayı gönderen klinik / acente',secim('kimden',L.kimden,null,['Walk-in']),true);
+    h+='<div class="row2">'+alan('tutar','Tutar ₺',para('tutar'),true,'Dövizse TL karşılığı')+alan('odeme','Ödeme',secim('odeme',L.odeme.filter(function(x){return x!=='Acente'})),true)+'</div>';
+    h+=dovizSatiri('Döviz geldiyse miktarı');
+    h+=alan('aciklama','Not',giris('aciklama','text','isteğe bağlı'));
+  }
+  $('alanlar').innerHTML=h;
+  var f=$('form');
+  if(f.tarih)f.tarih.value=sonTarih||bugunStr(0);
+  if(f.cikis)f.cikis.value=bugunStr(1);
+  mesaj('formMsg','');
+  hesapla();
+}
+var sonTarih=null;
+
+function hesapla(){
+  var f=$('form'),el=$('hesap');if(!el)return;
+  var g=geceSay(f.tarih.value,f.cikis.value),fiyat=sayi(f.tutar.value);
+  if(g>0&&!isNaN(fiyat)&&fiyat>0)el.textContent=g+' gece × '+tl(fiyat)+' = '+tl(g*fiyat);
+  else if(g>0)el.textContent=g+' gece';
+  else el.textContent='';
+}
+$('form').addEventListener('input',hesapla);
+
+function mesaj(id,metin,tur){var m=$(id);m.textContent=metin||'';m.className='msg'+(metin?' '+(tur||'err'):'')}
+
+function topla(){
+  var f=$('form'),k={tur:secilenTur};
+  ['tarih','cikis','oda','aciklama','tutar','odeme','odaTipi','kimden','uyruk','kasaya','dovizMiktar','doviz'].forEach(function(a){if(f[a])k[a]=String(f[a].value||'').trim()});
+  return k;
+}
+function denetle(k){
+  function poz(x){var n=sayi(x);return !isNaN(n)&&n>0}
+  function gecerli(x){return x===''||x==null||(!isNaN(sayi(x))&&sayi(x)>=0)}
+  if(!k.tarih)return['tarih','Tarih eksik.'];
+  if(!gecerli(k.tutar)||!gecerli(k.kasaya)||!gecerli(k.dovizMiktar))return['tutar','Tutarı sadece rakamla yazın (örn. 3500 ya da 3.500,50).'];
+  if(k.dovizMiktar&&!k.doviz)return['doviz','Döviz cinsini seçin.'];
+  if(k.tur==='Konaklama'){
+    if(!k.cikis)return['cikis','Çıkış tarihi eksik.'];
+    if(geceSay(k.tarih,k.cikis)<=0)return['cikis','Çıkış tarihi girişten sonra olmalı.'];
+    if(!k.oda)return['oda','Oda numarası eksik.'];
+    if(!k.odaTipi)return['odaTipi','Oda tipini seçin.'];
+    if(!k.aciklama)return['aciklama','Misafir adı eksik.'];
+    if(!poz(k.tutar))return['tutar','Gecelik fiyat eksik.'];
+    if(!k.kimden)return['kimden','Kimden (Walk-in ya da acente) seçin.'];
+    if(!k.odeme)return['odeme','Ödeme şeklini seçin.'];
+    if(k.odeme==='Acente'&&k.kimden==='Walk-in')return['odeme','Walk-in misafirde Ödeme "Acente" olamaz.'];
+  } else if(k.tur==='Ekstra'){
+    if(!k.aciklama)return['aciklama','Ne için (açıklama) eksik.'];
+    if(!poz(k.tutar))return['tutar','Tutar eksik.'];
+    if(!k.odeme)return['odeme','Ödeme şeklini seçin.'];
+  } else if(k.tur==='Kasa girişi'||k.tur==='Kasa çıkışı'){
+    if(!k.aciklama)return['aciklama','Açıklama eksik.'];
+    if(!poz(k.kasaya)&&!poz(k.dovizMiktar))return['kasaya','TL ya da döviz tutarı yazın.'];
+  } else if(k.tur==='Tahsilat'){
+    if(!k.kimden)return['kimden','Parayı gönderen klinik/acenteyi seçin.'];
+    if(!poz(k.tutar))return['tutar','Tutar ₺ eksik.'];
+    if(!k.odeme)return['odeme','Ödeme şeklini seçin.'];
+  }
+  return null;
+}
+
+$('form').addEventListener('submit',function(e){
+  e.preventDefault();if(mesgul)return;
+  var k=topla(),sorun=denetle(k);
+  if(sorun){mesaj('formMsg',sorun[1]);var el=$('f_'+sorun[0]);if(el)el.focus();return}
+  mesaj('formMsg','');
+  bekleyen=k;bekleyen.kayitNo=kayitNo();
+  onayGoster(k);
+});
+
+function onayGoster(k){
+  var s=[['Tür',k.tur],['Tarih',trTarih(k.tarih)]];
+  if(k.tur==='Konaklama'){var g=geceSay(k.tarih,k.cikis);s.push(['Çıkış',trTarih(k.cikis)+' ('+g+' gece)'],['Oda',k.oda+' · '+k.odaTipi],['Misafir',k.aciklama],['Gecelik',tl(sayi(k.tutar))],['Toplam',tl(g*sayi(k.tutar))],['Kimden',k.kimden],['Ödeme',k.odeme]);if(k.uyruk)s.push(['Uyruk',k.uyruk.toUpperCase()])}
+  else if(k.tur==='Ekstra'){if(k.oda)s.push(['Oda',k.oda]);s.push(['Ne için',k.aciklama],['Tutar',tl(sayi(k.tutar))],['Ödeme',k.odeme])}
+  else if(k.tur==='Tahsilat'){s.push(['Kimden',k.kimden],['Tutar',tl(sayi(k.tutar))],['Ödeme',k.odeme]);if(k.aciklama)s.push(['Not',k.aciklama])}
+  else{s.push(['Açıklama',k.aciklama])}
+  if(k.tur!=='Ekstra'&&k.tur!=='Tahsilat'&&k.kasaya)s.push([k.tur==='Kasa çıkışı'?'Kasadan çıkan':'Kasaya giren',tl(sayi(k.kasaya))]);
+  if(k.dovizMiktar)s.push([k.tur==='Kasa çıkışı'?'Çıkan döviz':'Döviz',sayi(k.dovizMiktar).toLocaleString('tr-TR')+' '+k.doviz]);
+  $('onayListe').innerHTML=s.map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>'}).join('');
+  $('onay').classList.add('open');$('onaylaBtn').focus();
+}
+$('duzeltBtn').addEventListener('click',function(){$('onay').classList.remove('open')});
+$('onay').addEventListener('click',function(e){if(e.target===$('onay'))$('onay').classList.remove('open')});
+$('onaylaBtn').addEventListener('click',function(){
+  if(mesgul||!bekleyen)return;mesgul=true;$('onaylaBtn').disabled=true;$('onaylaBtn').textContent='Kaydediliyor…';
+  istek({islem:'kaydet',token:oturum.token,kayit:bekleyen}).then(function(r){
+    mesgul=false;$('onaylaBtn').disabled=false;$('onaylaBtn').textContent='Evet, kaydet';$('onay').classList.remove('open');
+    if(!r.ok){if(r.oturumBitti){oturumSil();pinEkrani(r.hata);return}mesaj('formMsg',r.hata||'Kaydedilemedi.');return}
+    sonTarih=bekleyen.tarih;bekleyen=null;
+    turSec(secilenTur);
+    mesaj('formMsg',(r.tekrar?'Bu kayıt zaten alınmıştı.':'Kayıt alındı. Teşekkürler!'),'ok');
+    bugunCiz(r.bugun||[]);
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+function bugunCiz(liste){
+  if(!liste.length){$('bugunListe').innerHTML='<li class="empty">Henüz kayıt yok.</li>';return}
+  $('bugunListe').innerHTML=liste.map(function(x){
+    var tutar=x.tutar!==''&&x.tutar!=null?tl(Number(x.tutar)):'';if(x.doviz)tutar=tutar?tutar+' + '+x.doviz:x.doviz;
+    return '<li><span class="t">'+esc(x.saat)+'</span><span class="d">'+esc(x.tur)+(x.oda?' · '+esc(x.oda):'')+'<small>'+esc(x.aciklama)+'</small></span><span class="a">'+esc(tutar)+'</span></li>';
+  }).join('');
+}
+
+function pinEkrani(not){goster('ekranPin');pin='';pinCiz();if(not)mesaj('pinMsg',not)}
+
+$('cikisBtn').addEventListener('click',function(){var t=oturum&&oturum.token;oturumSil();secilenTur=null;istek({islem:'cikis',token:t});pinEkrani()});
+
+/* ---------- Başlangıç ---------- */
+keypadKur();pinCiz();
+if(DEMO){$('demoPin').hidden=false;$('demoKayit').hidden=false}
+if(!SERVIS_URL&&!DEMO){goster('ekranHata')}
+else{
+  var o=oturumOku();
+  if(o){oturum=o;goster('ekranKayit');$('kimAd').textContent=o.ad;
+    istek({islem:'oturum',token:o.token}).then(function(r){if(!r.ok){oturumSil();pinEkrani(r.oturumBitti?'Oturum kapandı, PIN ile tekrar girin.':r.hata);return}L=r.listeler;kayitEkraniAc(r.bugun)});
+  } else pinEkrani();
+}
+
+/* ---------- Önizleme (sunucusuz deneme) ---------- */
+function demoIstek(g){
+  var DL={kimden:['Walk-in','Beyaz Ada','Smile Dental','Op. Dr. Bahadır Akkoç','Myradental','Expedia','Tatil Budur','Booking','Tatilsepeti','Diğer'],odeme:['Nakit','Kart','Havale','Döviz','Acente'],odaTipi:['Promo','Double','Twin','Kısmi Deniz Manzaralı','Junior Suit','Jakuzili Suit','Ekonomik'],doviz:['USD','GBP','EUR'],tur:['Konaklama','Ekstra','Kasa girişi','Kasa çıkışı','Tahsilat']};
+  window.__demoKayitlar=window.__demoKayitlar||[];
+  return new Promise(function(res){setTimeout(function(){
+    if(g.islem==='giris'){res(g.pin==='1234'?{ok:true,token:'demo',ad:'Deneme Personel',bitis:Date.now()+36e5,listeler:DL}:{ok:false,hata:'PIN yanlış.'});return}
+    if(g.islem==='oturum'){res({ok:true,ad:'Deneme Personel',listeler:DL,bugun:window.__demoKayitlar});return}
+    if(g.islem==='kaydet'){var k=g.kayit,n=new Date();window.__demoKayitlar.unshift({saat:('0'+n.getHours()).slice(-2)+':'+('0'+n.getMinutes()).slice(-2),tur:k.tur,oda:k.oda||'',aciklama:k.aciklama||k.kimden||'',tutar:k.tutar?sayi(k.tutar):(k.kasaya?sayi(k.kasaya):''),doviz:k.dovizMiktar?k.dovizMiktar+' '+k.doviz:''});res({ok:true,bugun:window.__demoKayitlar});return}
+    res({ok:true});
+  },350)});
+}
+})();
+</script>
+</body>
+</html>
