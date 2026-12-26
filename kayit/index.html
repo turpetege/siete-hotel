@@ -239,7 +239,8 @@ function turSec(t){
     h+='<div class="row2">'+alan('tarih','Giriş tarihi',giris('tarih','date'),true)+alan('cikis','Çıkış tarihi',giris('cikis','date'),true)+'</div>';
     h+='<div class="row2">'+alan('oda','Oda no',giris('oda','text','örn. 205','inputmode="numeric"'),true)+alan('odaTipi','Oda tipi',secim('odaTipi',L.odaTipi),true)+'</div>';
     h+=alan('aciklama','Misafir adı soyadı',giris('aciklama','text','Birden çok kişiyse / ile ayırın'),true);
-    h+='<div class="row2">'+alan('tutar','Gecelik fiyat ₺',para('tutar'),true)+alan('kimden','Kimden',secim('kimden',L.kimden),true)+'</div>';
+    h+='<div class="row2">'+alan('kisiSayisi','Kişi sayısı',secim('kisiSayisi',['1','2','3','4','5','6','7','8'],'Seçin'),true)+alan('kimden','Kimden',secim('kimden',L.kimden),true)+'</div>';
+    h+=alan('tutar','Gecelik fiyat ₺',para('tutar'),true);
     h+='<div class="calc" id="hesap"></div>';
     h+='<div class="row2">'+alan('odeme','Ödeme',secim('odeme',L.odeme),true)+alan('uyruk','Uyruk',giris('uyruk','text','örn. GBR','list="uyrukListe" autocapitalize="characters"'))+'</div>';
     h+='<datalist id="uyrukListe">'+UYRUKLAR.map(function(u){return '<option value="'+u+'">'}).join('')+'</datalist>';
@@ -286,7 +287,7 @@ function mesaj(id,metin,tur){var m=$(id);m.textContent=metin||'';m.className='ms
 
 function topla(){
   var f=$('form'),k={tur:secilenTur};
-  ['tarih','cikis','oda','aciklama','tutar','odeme','odaTipi','kimden','uyruk','kasaya','dovizMiktar','doviz'].forEach(function(a){if(f[a])k[a]=String(f[a].value||'').trim()});
+  ['tarih','cikis','oda','aciklama','kisiSayisi','tutar','odeme','odaTipi','kimden','uyruk','kasaya','dovizMiktar','doviz'].forEach(function(a){if(f[a])k[a]=String(f[a].value||'').trim()});
   return k;
 }
 function denetle(k){
@@ -301,6 +302,7 @@ function denetle(k){
     if(!k.oda)return['oda','Oda numarası eksik.'];
     if(!k.odaTipi)return['odaTipi','Oda tipini seçin.'];
     if(!k.aciklama)return['aciklama','Misafir adı eksik.'];
+    if(!k.kisiSayisi)return['kisiSayisi','Kişi sayısını seçin.'];
     if(!poz(k.tutar))return['tutar','Gecelik fiyat eksik.'];
     if(!k.kimden)return['kimden','Kimden (Walk-in ya da acente) seçin.'];
     if(!k.odeme)return['odeme','Ödeme şeklini seçin.'];
@@ -331,7 +333,7 @@ $('form').addEventListener('submit',function(e){
 
 function onayGoster(k){
   var s=[['Tür',k.tur],['Tarih',trTarih(k.tarih)]];
-  if(k.tur==='Konaklama'){var g=geceSay(k.tarih,k.cikis);s.push(['Çıkış',trTarih(k.cikis)+' ('+g+' gece)'],['Oda',k.oda+' · '+k.odaTipi],['Misafir',k.aciklama],['Gecelik',tl(sayi(k.tutar))],['Toplam',tl(g*sayi(k.tutar))],['Kimden',k.kimden],['Ödeme',k.odeme]);if(k.uyruk)s.push(['Uyruk',k.uyruk.toUpperCase()])}
+  if(k.tur==='Konaklama'){var g=geceSay(k.tarih,k.cikis);s.push(['Çıkış',trTarih(k.cikis)+' ('+g+' gece)'],['Oda',k.oda+' · '+k.odaTipi],['Misafir',k.aciklama+' ('+k.kisiSayisi+' kişi)'],['Gecelik',tl(sayi(k.tutar))],['Toplam',tl(g*sayi(k.tutar))],['Kimden',k.kimden],['Ödeme',k.odeme]);if(k.uyruk)s.push(['Uyruk',k.uyruk.toUpperCase()])}
   else if(k.tur==='Ekstra'){if(k.oda)s.push(['Oda',k.oda]);s.push(['Ne için',k.aciklama],['Tutar',tl(sayi(k.tutar))],['Ödeme',k.odeme])}
   else if(k.tur==='Tahsilat'){s.push(['Kimden',k.kimden],['Tutar',tl(sayi(k.tutar))],['Ödeme',k.odeme]);if(k.aciklama)s.push(['Not',k.aciklama])}
   else{s.push(['Açıklama',k.aciklama])}
