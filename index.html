@@ -110,9 +110,26 @@ h1 em,h2 em{font-style:normal;font-weight:600}
 .book-err{grid-column:1/-1;padding:12px 22px;color:#a3281e;font-weight:400;font-size:14.5px;border-top:1px solid var(--line)}
 .book-done{grid-column:1/-1;padding:22px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 .book-alt{font-size:14px;color:var(--muted)}
+.book-more{grid-column:1/-1;border-top:1px solid var(--line);padding:20px 22px 24px;display:flex;flex-direction:column;gap:14px}
+.bm-lead{font-size:15px;color:var(--ink);max-width:70ch}
+.bm-grid,.bm-ag{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line)}
+.bm-ag{grid-template-columns:repeat(2,minmax(0,1fr))}
+.book-more .bf{padding:14px 18px;border-bottom:0}
+.bm-grid .bf:nth-child(3),.bm-ag .bf:last-child{border-right:0}
+.bm-grid .bf-n{grid-column:1/-1;border-top:1px solid var(--line);border-right:0}
+.book-more .bf input,.book-more .bf select,.book-more .bf textarea{font:inherit;font-family:var(--serif);font-size:18px;color:var(--ink);background:transparent;border:0;padding:2px 0;width:100%;min-width:0;cursor:text}
+.book-more .bf select{cursor:pointer}
+.book-more .bf textarea{resize:vertical;min-height:52px}
+.bm-chk{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;cursor:pointer;max-width:80ch}
+.bm-chk input{width:18px;height:18px;margin-top:3px;accent-color:var(--accent-ink);flex:none}
+.bm-hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.bm-send{align-self:flex-start;min-width:240px}
+.bm-send[disabled]{opacity:.6;cursor:wait}
+.bm-wa{font-size:14px;color:var(--muted)}
 .book-msg{white-space:pre-wrap;font:13px/1.55 ui-monospace,Menlo,monospace;background:var(--ivory);padding:14px 16px;width:100%;overflow-x:auto}
 @media (max-width:980px){.book{grid-template-columns:1fr 1fr}.bf{border-bottom:1px solid var(--line)}.bf:nth-child(2n){border-right:0}.bf-w{grid-column:1/-1;border-right:0}.book-go{grid-column:1/-1;min-height:60px}}
-@media (max-width:640px){.book-wrap{margin-top:-48px}.bf{padding:14px 16px}.bf input,.bf select{font-size:19px}}
+@media (max-width:980px){.bm-grid,.bm-ag{grid-template-columns:1fr}.book-more .bf{border-right:0!important;border-bottom:1px solid var(--line)}.book-more .bf:last-child{border-bottom:0}.bm-grid .bf-n{border-top:0}}
+@media (max-width:640px){.book-more{padding:16px}.bm-send{width:100%}.book-wrap{margin-top:-48px}.bf{padding:14px 16px}.bf input,.bf select{font-size:19px}}
 
 /* sections */
 section{padding-block:clamp(80px,11vw,150px)}
@@ -576,11 +593,34 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       <div class="bf"><label for="b-out">Çıkış</label><input id="b-out" type="date" required></div>
       <div class="bf bf-s"><label for="b-ad">Yetişkin</label><select id="b-ad"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
       <div class="bf bf-s"><label for="b-ch">Çocuk</label><select id="b-ch"><option selected>0</option><option>1</option><option>2</option><option>3</option></select></div>
-      <div class="bf bf-w"><label for="b-room">Oda</label><select id="b-room"><option>Fark etmez</option><option>Jakuzili Suit</option><option>Junior Suit</option><option>Standart Çift Kişilik</option><option>Deniz Tarafı Çift Kişilik</option><option>İki Tek Yataklı Oda</option><option>Promo Oda</option></select></div>
+      <div class="bf bf-w"><label for="b-room">Oda</label><select id="b-room"><option value="Fark etmez">Fark etmez</option><option value="Jakuzili Suit">Jakuzili Suit</option><option value="Junior Suit">Junior Suit</option><option value="Standart Çift Kişilik">Standart Çift Kişilik</option><option value="Deniz Tarafı Çift Kişilik">Deniz Tarafı Çift Kişilik</option><option value="İki Tek Yataklı Oda">İki Tek Yataklı Oda</option><option value="Promo Oda">Promo Oda</option></select></div>
       <button type="submit" class="btn btn-dark book-go">Müsaitlik sor</button>
       <p class="book-err" id="b-err" hidden></p>
+      <div class="book-more" id="b-more" hidden>
+        <p class="bm-lead" data-en="One last step: leave your details and our reception will reply with availability and rates." data-ru="Последний шаг: оставьте свои данные, и наша стойка регистрации ответит вам о наличии мест и ценах.">Son adım: bilgilerinizi bırakın, resepsiyonumuz müsaitlik ve fiyat bilgisiyle size dönsün.</p>
+        <div class="bm-grid">
+          <div class="bf"><label for="b-name" data-en="Full name" data-ru="Имя и фамилия">Ad soyad</label><input id="b-name" autocomplete="name" maxlength="80" required></div>
+          <div class="bf"><label for="b-tel" data-en="Phone (WhatsApp)" data-ru="Телефон (WhatsApp)">Telefon (WhatsApp)</label><input id="b-tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" required></div>
+          <div class="bf"><label for="b-mail" data-en="E-mail (optional)" data-ru="E-mail (необязательно)">E-posta (isteğe bağlı)</label><input id="b-mail" type="email" autocomplete="email" maxlength="100"></div>
+          <div class="bf bf-n"><label for="b-note" data-en="Note (optional)" data-ru="Комментарий (необязательно)">Not (isteğe bağlı)</label><textarea id="b-note" rows="2" maxlength="1000"></textarea></div>
+        </div>
+        <label class="bm-chk"><input type="checkbox" id="b-ag"><span data-en="I am booking through an agency or clinic" data-ru="Я бронирую через агентство или клинику">Acente veya klinik aracılığıyla geliyorum</span></label>
+        <div class="bm-ag" id="b-agbox" hidden>
+          <div class="bf"><label for="b-agsel" data-en="Agency / clinic" data-ru="Агентство / клиника">Acente / klinik</label><select id="b-agsel"><option value="" data-en="Choose" data-ru="Выберите">Seçin</option><option value="Beyaz Ada">Beyaz Ada</option><option value="Smile Dental">Smile Dental</option><option value="Op. Dr. Bahadır Akkoç">Op. Dr. Bahadır Akkoç</option><option value="Myra Dental">Myra Dental</option><option value="DentaFly">DentaFly</option><option value="Diğer" data-en="Other" data-ru="Другое">Diğer</option></select></div>
+          <div class="bf" id="b-agdbox" hidden><label for="b-agd" data-en="Agency name" data-ru="Название агентства">Acente adı</label><input id="b-agd" maxlength="80"></div>
+        </div>
+        <label class="bm-chk"><input type="checkbox" id="b-kv"><span><span data-en="I have read the" data-ru="Я ознакомился(-ась) с">Aydınlatma metnini</span> <button type="button" class="text-btn" id="b-kvkk" data-en="privacy notice" data-ru="уведомлением о конфиденциальности">(KVKK)</button> <span data-en="and consent to my request being processed on Google's infrastructure, which may include servers abroad, so that you can reply to me." data-ru="и даю согласие на обработку моего запроса, в том числе на серверах Google за рубежом, чтобы мне ответили.">okudum; talebimin yanıtlanması için yurt dışındaki sunucular dahil Google altyapısında işlenmesine açık rıza veriyorum.</span></span></label>
+        <input class="bm-hp" id="b-web" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" class="btn btn-dark bm-send" id="b-send" data-en="Send request" data-ru="Отправить запрос">Talebi gönder</button>
+        <p class="bm-wa"><span data-en="Prefer WhatsApp?" data-ru="Удобнее WhatsApp?">WhatsApp'tan yazmayı mı tercih edersiniz?</span> <button type="button" class="text-btn" id="b-wa-alt" data-en="Send via WhatsApp" data-ru="Отправить в WhatsApp">WhatsApp ile gönder</button></p>
+      </div>
+      <div class="book-done" id="b-ok" hidden>
+        <p><strong data-en="Your request has been received." data-ru="Ваш запрос получен.">Talebiniz alındı.</strong> <span data-en="This is not a confirmed booking yet: our reception will check availability and reply with rates by phone, WhatsApp or e-mail." data-ru="Это ещё не подтверждённое бронирование: наша стойка регистрации проверит наличие мест и ответит с ценами по телефону, в WhatsApp или по e-mail.">Bu henüz kesinleşmiş bir rezervasyon değil; resepsiyonumuz müsaitliği kontrol edip fiyat bilgisiyle telefon, WhatsApp veya e-posta ile size dönecek.</span></p>
+        <p class="book-alt"><span data-en="Request no." data-ru="Номер запроса">Talep no</span> <b id="b-no"></b></p>
+        <p class="book-alt"><span data-en="For a faster reply you can also message us on WhatsApp." data-ru="Для более быстрого ответа можно также написать нам в WhatsApp.">Daha hızlı yanıt için WhatsApp'tan da yazabilirsiniz.</span> <button type="button" class="text-btn" id="b-wa-ok" data-en="Send via WhatsApp" data-ru="Отправить в WhatsApp">WhatsApp ile gönder</button></p>
+      </div>
       <div class="book-done" id="b-done" hidden>
-        <p><strong>WhatsApp açılıyor.</strong> Açılmazsa aşağıdaki düğmeye dokunun; resepsiyonumuz müsaitlik ve fiyat bilgisiyle size dönecek.</p>
+        <p id="b-done-lead"><strong>WhatsApp açılıyor.</strong> Açılmazsa aşağıdaki düğmeye dokunun; resepsiyonumuz müsaitlik ve fiyat bilgisiyle size dönecek.</p>
         <a class="btn btn-dark" id="b-wa" href="#" target="_blank" rel="noopener">WhatsApp ile gönder</a>
         <p class="book-alt">WhatsApp açılmazsa mesajı kopyalayıp <span id="b-num"></span> numarasına gönderin ya da +90 242 323 42 42 numaralı telefondan bize ulaşın. <button type="button" class="text-btn" id="b-copy">Mesajı kopyala</button></p>
         <pre class="book-msg" id="b-msg"></pre>
@@ -1151,11 +1191,11 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <dt>MERSİS No</dt><dd>0001183157900001</dd>
 </dl>
 <h3>2. Hangi kişisel verileri işliyoruz?</h3>
-<p>Bu web sitesinde üyelik, çerez veya ziyaretçi takip aracı bulunmamaktadır. Sitedeki isteğe bağlı misafir anketini doldurduğunuzda ve bizimle telefon, e-posta veya WhatsApp üzerinden iletişime geçtiğinizde şu veriler işlenebilir:</p>
+<p data-en="This website has no membership, cookies or visitor tracking; we do not collect personal data while you browse. When you fill in the booking request form or the optional guest survey, or contact us by phone, email or WhatsApp, the following data may be processed:" data-ru="На этом сайте нет регистрации, файлов cookie и отслеживания посетителей; при просмотре сайта мы не собираем персональные данные. Когда вы заполняете форму запроса бронирования или необязательный опрос гостей либо связываетесь с нами по телефону, электронной почте или в WhatsApp, могут обрабатываться следующие данные:">Bu web sitesinde üyelik, çerez veya ziyaretçi takip aracı bulunmamaktadır. Sitedeki rezervasyon talep formunu veya isteğe bağlı misafir anketini doldurduğunuzda ve bizimle telefon, e-posta veya WhatsApp üzerinden iletişime geçtiğinizde şu veriler işlenebilir:</p>
 <ul>
 <li>Kimlik bilgisi: ad, soyad</li>
 <li>İletişim bilgisi: telefon numarası, e-posta adresi</li>
-<li>Talep bilgisi: rezervasyon, teklif, şikâyet veya bilgi talebinizin içeriği</li><li data-en="Stay and feedback details (survey): room number, check-in and check-out dates, your ratings and comments; optionally your name and contact details" data-ru="Сведения о проживании и оценке (опрос): номер комнаты, даты заезда и выезда, ваши оценки и комментарии; по желанию имя и контактные данные">Konaklama ve değerlendirme bilgisi (anket): oda numarası, giriş-çıkış tarihleri, puanlarınız ve yorumlarınız; isteğe bağlı olarak ad soyad ve iletişim bilginiz</li>
+<li data-en="Request: the content of your booking, quote, complaint or information request (in the booking request form: dates, number of guests, room preference, your note and, if any, the agency or clinic that referred you)" data-ru="Запрос: содержание вашего бронирования, запроса цены, жалобы или запроса информации (в форме запроса бронирования: даты, количество гостей, выбор номера, ваш комментарий и, если есть, направившее вас агентство или клиника)">Talep bilgisi: rezervasyon, teklif, şikâyet veya bilgi talebinizin içeriği (rezervasyon talep formunda: giriş-çıkış tarihleri, kişi sayısı, oda tercihi, notunuz ve varsa sizi yönlendiren acente veya klinik)</li><li data-en="Stay and feedback details (survey): room number, check-in and check-out dates, your ratings and comments; optionally your name and contact details" data-ru="Сведения о проживании и оценке (опрос): номер комнаты, даты заезда и выезда, ваши оценки и комментарии; по желанию имя и контактные данные">Konaklama ve değerlendirme bilgisi (anket): oda numarası, giriş-çıkış tarihleri, puanlarınız ve yorumlarınız; isteğe bağlı olarak ad soyad ve iletişim bilginiz</li>
 </ul>
 <h3>3. Hangi amaçlarla işliyoruz?</h3>
 <ul>
@@ -1165,9 +1205,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <li>Yasal yükümlülüklerimizi yerine getirmek</li>
 </ul>
 <h3>4. Toplama yöntemi ve hukuki sebep</h3>
-<p>Kişisel verileriniz, bizimle kendi isteğinizle iletişime geçtiğinizde telefon, e-posta ve mesajlaşma uygulamaları aracılığıyla otomatik olmayan yollarla toplanır. Misafir anketi yanıtları, anketi kendi isteğinizle gönderdiğinizde elektronik ortamda otomatik yollarla toplanır ve açık rızanıza dayanılarak işlenir. Verileriniz KVKK madde 5/2 uyarınca bir sözleşmenin kurulması veya ifasıyla doğrudan ilgili olması (c), hukuki yükümlülüğümüzün yerine getirilmesi (ç) ve temel hak ve özgürlüklerinize zarar vermemek kaydıyla meşru menfaatimiz (f) hukuki sebeplerine dayanılarak işlenir.</p>
+<p data-en="Your data is collected non-automatically by phone, email and messaging apps when you contact us of your own will. Booking request form and guest survey answers are collected electronically when you send the form of your own will; survey answers are processed on the basis of your explicit consent. Your data is processed under KVKK Article 5/2 on the grounds of entering into or performing a contract (c), fulfilling our legal obligations (ç) and our legitimate interest, provided it does not harm your fundamental rights (f)." data-ru="Ваши данные собираются неавтоматизированным способом по телефону, электронной почте и в мессенджерах, когда вы обращаетесь к нам по собственной воле. Данные формы запроса бронирования и ответы на опрос гостей собираются в электронном виде, когда вы сами отправляете форму; ответы на опрос обрабатываются на основании вашего явного согласия. Ваши данные обрабатываются на основании статьи 5/2 KVKK: заключение или исполнение договора (c), выполнение наших юридических обязательств (ç) и наш законный интерес при условии, что он не нарушает ваши основные права (f).">Kişisel verileriniz, bizimle kendi isteğinizle iletişime geçtiğinizde telefon, e-posta ve mesajlaşma uygulamaları aracılığıyla otomatik olmayan yollarla toplanır. Rezervasyon talep formu ve misafir anketi yanıtları, formu kendi isteğinizle gönderdiğinizde elektronik ortamda otomatik yollarla toplanır. Misafir anketi yanıtları açık rızanıza dayanılarak işlenir. Verileriniz KVKK madde 5/2 uyarınca bir sözleşmenin kurulması veya ifasıyla doğrudan ilgili olması (c), hukuki yükümlülüğümüzün yerine getirilmesi (ç) ve temel hak ve özgürlüklerinize zarar vermemek kaydıyla meşru menfaatimiz (f) hukuki sebeplerine dayanılarak işlenir.</p>
 <h3>5. Kimlere aktarıyoruz?</h3>
-<p>Kişisel verileriniz, yukarıdaki amaçlarla sınırlı olarak ve gerektiği ölçüde; yasal zorunluluk halinde yetkili kamu kurum ve kuruluşlarına, hizmet aldığımız muhasebe, hukuk ve bilgi teknolojileri tedarikçilerine aktarılabilir. Misafir anketi yanıtları, Google LLC tarafından sağlanan Google Formlar ve E-Tablolar altyapısında saklanır; bu altyapının sunucuları yurt dışında bulunabileceğinden bu aktarım, anket sırasında verdiğiniz açık rızaya (KVKK madde 9) dayanır. Bunun dışında verileriniz yurt dışına aktarılmaz.</p>
+<p data-en="Limited to the purposes above and only as needed, your data may be shared with authorised public bodies where legally required, and with our accounting, legal and IT service providers. Guest survey answers are stored on Google LLC's Google Forms and Sheets infrastructure, and booking request form details on Google LLC's Apps Script, Sheets and email infrastructure; as its servers may be located abroad, this transfer relies on the explicit consent you give when sending the form (KVKK Article 9). Otherwise your data is not transferred abroad." data-ru="В пределах указанных целей и только при необходимости ваши данные могут передаваться уполномоченным государственным органам, если этого требует закон, а также нашим поставщикам бухгалтерских, юридических и ИТ-услуг. Ответы на опрос гостей хранятся в инфраструктуре Google Forms и Google Sheets компании Google LLC, а данные формы запроса бронирования — в инфраструктуре Apps Script, Google Sheets и электронной почты Google LLC; поскольку серверы могут находиться за рубежом, эта передача основана на явном согласии, которое вы даёте при отправке формы (статья 9 KVKK). В остальных случаях ваши данные за рубеж не передаются.">Kişisel verileriniz, yukarıdaki amaçlarla sınırlı olarak ve gerektiği ölçüde; yasal zorunluluk halinde yetkili kamu kurum ve kuruluşlarına, hizmet aldığımız muhasebe, hukuk ve bilgi teknolojileri tedarikçilerine aktarılabilir. Misafir anketi yanıtları Google LLC tarafından sağlanan Google Formlar ve E-Tablolar altyapısında, rezervasyon talep formuyla gönderdiğiniz bilgiler ise Google LLC'nin Apps Script, E-Tablolar ve e-posta altyapısında saklanır; bu altyapının sunucuları yurt dışında bulunabileceğinden bu aktarım, formu gönderirken verdiğiniz açık rızaya (KVKK madde 9) dayanır. Bunun dışında verileriniz yurt dışına aktarılmaz.</p>
 <h3>6. Haklarınız</h3>
 <p>KVKK madde 11 uyarınca veri sorumlusuna başvurarak:</p>
 <ul>
@@ -1205,25 +1245,82 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   bin.addEventListener('change',function(){if(bin.value){var n=new Date(bin.value);n.setDate(n.getDate()+1);bout.min=iso(n);if(!bout.value||bout.value<=bin.value)bout.value=iso(n);}});
   var err=$('#b-err'),done=$('#b-done'),wa=$('#b-wa'),msg=$('#b-msg'),num=$('#b-num');
   var tr=function(v){var p=v.split('-');return p[2]+'.'+p[1]+'.'+p[0]};
+  /* Site rezervasyon talebi: e-posta servisine gider (adres sunucuda). Servis yoksa WhatsApp'a düşer. */
+  var REZ_URL='https://script.google.com/macros/s/AKfycbypB3ppEJ2jYWG_cqF8VHmuZuKjFOyThyDMlgyAVvIKOEOLwV9l5GMs3hy3UCBFt7B4BQ/exec';
+  var more=$('#b-more'),ok=$('#b-ok'),go=$('.book-go'),send=$('#b-send'),ag=$('#b-ag'),agbox=$('#b-agbox'),agsel=$('#b-agsel'),agdbox=$('#b-agdbox'),acilis=0;
+  var L=function(){var l=document.documentElement.lang;return l==='ru'?'ru':l==='tr'?'tr':'en'};
+  var T={
+    tarih:{tr:'Lütfen geçerli bir giriş ve çıkış tarihi seçin.',en:'Please choose valid check-in and check-out dates.',ru:'Пожалуйста, выберите корректные даты заезда и выезда.'},
+    ad:{tr:'Lütfen adınızı ve soyadınızı yazın.',en:'Please enter your full name.',ru:'Пожалуйста, укажите имя и фамилию.'},
+    tel:{tr:'Lütfen geçerli bir telefon numarası yazın.',en:'Please enter a valid phone number.',ru:'Пожалуйста, укажите корректный номер телефона.'},
+    eposta:{tr:'E-posta adresi geçerli görünmüyor.',en:'The e-mail address does not look valid.',ru:'Адрес e-mail указан неверно.'},
+    acente:{tr:'Lütfen acenteyi veya kliniği seçin.',en:'Please choose your agency or clinic.',ru:'Пожалуйста, выберите агентство или клинику.'},
+    kvkk:{tr:'Göndermek için aydınlatma metni onayını işaretleyin.',en:'Please tick the privacy notice box to send.',ru:'Отметьте согласие с уведомлением о конфиденциальности.'},
+    kisi:{tr:'Kişi sayısını kontrol edin.',en:'Please check the number of guests.',ru:'Проверьте количество гостей.'},
+    cok:{tr:'Kısa sürede çok fazla talep geldi. Lütfen biraz sonra tekrar deneyin ya da WhatsApp ile gönderin.',en:'Too many requests in a short time. Please try again shortly or send via WhatsApp.',ru:'Слишком много запросов. Попробуйте чуть позже или отправьте через WhatsApp.'},
+    hata:{tr:'Talebiniz şu an iletilemedi. Lütfen aşağıdan WhatsApp ile gönderin ya da +90 242 323 42 42 numarasını arayın.',en:'We could not send your request right now. Please send it via WhatsApp below or call +90 242 323 42 42.',ru:'Сейчас не удалось отправить запрос. Отправьте его через WhatsApp ниже или позвоните по номеру +90 242 323 42 42.'},
+    gonder:{tr:'Gönderiliyor…',en:'Sending…',ru:'Отправка…'}
+  };
+  var hataGoster=function(k){err.textContent=(T[k]||T.hata)[L()];err.hidden=false;};
+  ag.addEventListener('change',function(){agbox.hidden=!ag.checked;if(ag.checked)agsel.focus();});
+  agsel.addEventListener('change',function(){agdbox.hidden=agsel.value!=='Diğer';if(!agdbox.hidden)$('#b-agd').focus();});
+  $('#b-kvkk').addEventListener('click',function(){$('#kvkk-open').click()});
+  var tarihOk=function(){return bin.value&&bout.value&&bout.value>bin.value};
+  var acenteYazi=function(){if(!ag.checked||!agsel.value)return '';return agsel.value==='Diğer'?($('#b-agd').value.trim()||agsel.value):agsel.value};
+  function waMesaj(){
+    var EN_=L()!=='tr',g=Math.round((new Date(bout.value)-new Date(bin.value))/864e5);
+    var rm=$('#b-room'),rv=rm.options[rm.selectedIndex].text;
+    var m=EN_?('Hello, I would like to check availability at Siete Hotel Lara.\n\nCheck-in: '+tr(bin.value)+'\nCheck-out: '+tr(bout.value)+' ('+g+(g>1?' nights':' night')+')\nAdults: '+$('#b-ad').value+'\nChildren: '+$('#b-ch').value+'\nRoom: '+rv):('Merhaba, Siete Hotel Lara için müsaitlik sormak istiyorum.\n\nGiriş: '+tr(bin.value)+'\nÇıkış: '+tr(bout.value)+' ('+g+' gece)\nYetişkin: '+$('#b-ad').value+'\nÇocuk: '+$('#b-ch').value+'\nOda: '+rv);
+    var ad=$('#b-name').value.trim(),a=acenteYazi();
+    if(ad)m+=(EN_?'\nName: ':'\nAd soyad: ')+ad;
+    if(a)m+=(EN_?'\nAgency / clinic: ':'\nAcente / klinik: ')+a;
+    return m;
+  }
+  function waAc(otomatik){
+    if(!tarihOk()){hataGoster('tarih');return;}
+    var m=waMesaj();msg.textContent=m;
+    wa.href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(m);num.textContent='0 (541) 325 42 42';
+    $('#b-done-lead').hidden=!otomatik;done.hidden=false;
+    if(otomatik)wa.click();
+  }
+  $('#b-wa-alt').addEventListener('click',function(){err.hidden=true;waAc(true);});
+  $('#b-wa-ok').addEventListener('click',function(){waAc(true);});
   f.addEventListener('submit',function(e){
     e.preventDefault();
-    var EN_=document.documentElement.lang!=='tr';if(!bin.value||!bout.value||bout.value<=bin.value){err.textContent=EN_?'Please choose valid check-in and check-out dates.':'Lütfen geçerli bir giriş ve çıkış tarihi seçin.';err.hidden=false;done.hidden=true;return;}
+    if(!tarihOk()){hataGoster('tarih');return;}
     err.hidden=true;
-    var g=Math.round((new Date(bout.value)-new Date(bin.value))/864e5);
-    var rm=$('#b-room'),rv=rm.options[rm.selectedIndex].text;var m=EN_?('Hello, I would like to check availability at Siete Hotel Lara.\n\nCheck-in: '+tr(bin.value)+'\nCheck-out: '+tr(bout.value)+' ('+g+(g>1?' nights':' night')+')\nAdults: '+$('#b-ad').value+'\nChildren: '+$('#b-ch').value+'\nRoom: '+rv):('Merhaba, Siete Hotel Lara için müsaitlik sormak istiyorum.\n\nGiriş: '+tr(bin.value)+'\nÇıkış: '+tr(bout.value)+' ('+g+' gece)\nYetişkin: '+$('#b-ad').value+'\nÇocuk: '+$('#b-ch').value+'\nOda: '+rv);
-    msg.textContent=m;
-    wa.href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(m);num.textContent='0 (541) 325 42 42';
-    done.hidden=false;
-    wa.click();
+    if(!REZ_URL){waAc(true);return;}
+    if(more.hidden){more.hidden=false;ok.hidden=true;done.hidden=true;go.hidden=true;acilis=Date.now();$('#b-name').focus();return;}
+    var v={islem:'talep',giris:bin.value,cikis:bout.value,yetiskin:$('#b-ad').value,cocuk:$('#b-ch').value,oda:$('#b-room').value,
+      ad:$('#b-name').value.trim(),telefon:$('#b-tel').value.trim(),eposta:$('#b-mail').value.trim(),not:$('#b-note').value.trim(),
+      acenteden:ag.checked,acente:ag.checked?agsel.value:'',acenteDiger:ag.checked&&agsel.value==='Diğer'?$('#b-agd').value.trim():'',
+      kvkk:$('#b-kv').checked,dil:L(),web:$('#b-web').value,sure:Date.now()-acilis};
+    var rak=v.telefon.replace(/\D/g,'');
+    if(v.ad.length<2){hataGoster('ad');$('#b-name').focus();return;}
+    if(rak.length<7||rak.length>15){hataGoster('tel');$('#b-tel').focus();return;}
+    if(v.eposta&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.eposta)){hataGoster('eposta');$('#b-mail').focus();return;}
+    if(v.acenteden&&(!v.acente||(v.acente==='Diğer'&&!v.acenteDiger))){hataGoster('acente');agsel.focus();return;}
+    if(!v.kvkk){hataGoster('kvkk');$('#b-kv').focus();return;}
+    var sn=send.firstChild,etiket=sn.nodeValue;send.disabled=true;sn.nodeValue=T.gonder[L()];
+    fetch(REZ_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(v),redirect:'follow'})
+      .then(function(r){return r.json()})
+      .then(function(c){
+        send.disabled=false;sn.nodeValue=etiket;
+        if(c&&c.ok){more.hidden=true;$('#b-no').textContent=c.no||'';ok.hidden=false;go.hidden=false;
+          try{if(window.gtag)gtag('event','conversion',{'send_to':'AW-18626647006/mLSHCOr9l8kdEN6n8LFF','value':1.0,'currency':'TRY'});}catch(x){}
+          ok.scrollIntoView({behavior:'smooth',block:'center'});return;}
+        if(c&&T[c.hata]&&c.hata!=='hata'&&c.hata!=='gonder'){hataGoster(c.hata);if(c.hata==='cok')waAc(false);return;}
+        hataGoster('hata');waAc(false);
+      })
+      .catch(function(){send.disabled=false;sn.nodeValue=etiket;hataGoster('hata');waAc(false);});
   });
   $('#b-copy').addEventListener('click',function(){
     var b=this;function sel(){var r=document.createRange();r.selectNodeContents(msg);var s=getSelection();s.removeAllRanges();s.addRange(r);}
     try{navigator.clipboard.writeText(msg.textContent).then(function(){var o=b.textContent;b.textContent=document.documentElement.lang!=='tr'?'Copied':'Kopyalandı';setTimeout(function(){b.textContent=o},1600)},sel);}catch(x){sel();}
   });
   $$('[data-room]').forEach(function(b){
-    var m='Merhaba, Siete Hotel Lara\'da '+b.getAttribute('data-room')+' için müsaitlik ve fiyat bilgisi almak istiyorum.';
-    var a=document.createElement('a');a.className=b.className;a.innerHTML=b.innerHTML;a.href='https://wa.me/'+WHATSAPP+'?text='+encodeURIComponent(m);a.target='_blank';a.rel='noopener';a.setAttribute('data-room-wa',b.getAttribute('data-room'));
-    b.parentNode.replaceChild(a,b);
+    b.addEventListener('click',function(){var r=$('#b-room');r.value=b.getAttribute('data-room');
+      document.getElementById('rezervasyon').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){bin.focus();},500);});
   });
 
   /* room sliders */
@@ -1295,7 +1392,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     var mb=document.querySelector('.m-book');if(mb)mb.href='https://wa.me/'+WA+'?text='+encodeURIComponent(en?'Hello, I would like to make a reservation at Siete Hotel Lara.':'Merhaba, Siete Hotel Lara için rezervasyon yapmak istiyorum.');
     var tel=document.querySelector('.hdr-tel');
     Array.prototype.forEach.call(document.querySelectorAll('.lang button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===l?'true':'false')});
-    var dn=document.getElementById('b-done');if(dn)dn.hidden=true;
+    var dn=document.getElementById('b-done');if(dn)dn.hidden=true;var bo=document.getElementById('b-ok');if(bo)bo.hidden=true;
   }
   var saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
   var nl=navigator.language||'tr';var start=saved||(/^tr\b/i.test(nl)?'tr':/^(ru|uk|be|kk)\b/i.test(nl)?'ru':'en');
