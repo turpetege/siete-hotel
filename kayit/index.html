@@ -299,6 +299,7 @@ function mesaj(id,metin,tur){var m=$(id);m.textContent=metin||'';m.className='ms
 function topla(){
   var f=$('form'),k={tur:secilenTur};
   ['tarih','cikis','oda','aciklama','kisiSayisi','tutar','odeme','odaTipi','kimden','uyruk','kasaya','dovizMiktar','doviz'].forEach(function(a){if(f[a])k[a]=String(f[a].value||'').trim()});
+  ['tutar','kasaya','dovizMiktar'].forEach(function(a){if(k[a]&&/^\d{1,3}(\.\d{3})+$/.test(k[a].replace(/\s|₺/g,'')))k[a]=k[a].replace(/\s|₺|\./g,'')});
   return k;
 }
 function denetle(k){
