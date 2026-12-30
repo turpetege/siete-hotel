@@ -558,6 +558,8 @@ gtag('js',new Date());gtag('config','AW-18626647006');
 // Dönüşüm: WhatsApp veya telefon tıklaması
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/^tel:|wa\.me|api\.whatsapp|\/whatsapp/.test(h)){gtag('event','conversion',{'send_to':'AW-18626647006/mLSHCOr9l8kdEN6n8LFF','value':1.0,'currency':'TRY','transport_type':'beacon'});}},true);
 </script>
+<style>.fy-bekle .room .room-price b{visibility:hidden}</style>
+<script>/* günlük oda fiyatı yüklenene kadar eski fiyat görünmesin (en çok 3,5 sn) */document.documentElement.classList.add('fy-bekle');setTimeout(function(){document.documentElement.classList.remove('fy-bekle')},3500);</script>
 </head>
 <body>
 <header class="hdr" id="hdr">
@@ -1558,6 +1560,24 @@ if(src)sessionStorage.setItem(K,src);else src=sessionStorage.getItem(K);}catch(e
 if(!src)return;
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me/"]');if(!a)return;
 try{var url=new URL(a.href),t=url.searchParams.get('text')||'';if(t.indexOf('Kod:')<0){a.href=url.origin+url.pathname+'?text='+encodeURIComponent((t?t+' ':'')+'(Kod: '+src+')');}}catch(err){}},true);
+})();
+</script>
+<script>
+/* Günlük oda fiyatı: Siete fiyat önerisinden (Apps Script). Okunamazsa sayfadaki yazılı fiyatlar kalır. En az 2.700 ₺. */
+(function(){
+  var U='https://script.google.com/macros/s/AKfycbwCtTWw6Ux6aFfkhrqe64RLEdoQMUYU_OjNDWCCZ54QSp1_07tVG5vGYe2bEt_aAZx21g/exec?islem=siteFiyat',K='siete-site-fiyat',R=document.documentElement,TABAN=2700;
+  var odalar=[].slice.call(document.querySelectorAll('.room')).map(function(r){var a=r.querySelector('[data-room]'),b=r.querySelector('.room-price b');return a&&b?{ad:a.getAttribute('data-room'),b:b,orj:b.textContent}:null}).filter(Boolean);
+  function bitir(){R.classList.remove('fy-bekle')}
+  if(!odalar.length){bitir();return}
+  function tl(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' \u20ba'}
+  function yaz(d){if(!d||!d.ok||!d.odalar)return false;var ok=false;odalar.forEach(function(o){var v=Number(d.odalar[o.ad]);if(v>=TABAN&&v<100000){o.b.textContent=tl(v);ok=true}});return ok}
+  function geriAl(){odalar.forEach(function(o){o.b.textContent=o.orj})}
+  try{var c=JSON.parse(localStorage.getItem(K)||'null');if(c&&Date.now()-c.t<3*864e5&&yaz(c.d))bitir()}catch(e){}
+  fetch(U).then(function(r){return r.json()}).then(function(d){
+    if(d&&d.ok){if(yaz(d)){try{localStorage.setItem(K,JSON.stringify({t:Date.now(),d:d}))}catch(e){}}}
+    else if(d&&d.kapali){geriAl();try{localStorage.removeItem(K)}catch(e){}}
+    bitir();
+  }).catch(bitir);
 })();
 </script>
 </body>
