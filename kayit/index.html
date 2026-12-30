@@ -73,6 +73,9 @@ p.lead{color:var(--muted);margin:0 0 20px;font-size:14.5px;line-height:1.5}
 .today .d small{display:block;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .today .a{white-space:nowrap;font-weight:500}
 .today .empty{color:var(--muted);font-size:14px}
+.gunsonu h2{font-family:var(--serif);font-weight:600;font-size:21px;margin:0 0 6px}
+.gunsonu p{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 14px}
+.sheet p.note{color:var(--muted);font-size:14px;line-height:1.5;margin:-4px 0 16px}
 /* Onay penceresi */
 .sheet{position:fixed;inset:0;background:rgba(38,36,33,.45);display:none;align-items:flex-end;justify-content:center;z-index:20}
 .sheet.open{display:flex}
@@ -124,6 +127,13 @@ p.lead{color:var(--muted);margin:0 0 20px;font-size:14.5px;line-height:1.5}
       <h2>Bugün girdiklerim</h2>
       <ul id="bugunListe"><li class="empty">Henüz kayıt yok.</li></ul>
     </div>
+    <div class="card gunsonu" id="gunSonuKart" hidden>
+      <h2>Gün sonu</h2>
+      <p>Bir günün bütün kayıtlarını girdiyseniz girişi tamamlayın. O günün raporu ortaklara e-postayla gider.</p>
+      <div class="field"><label for="gsTarih">Hangi günün girişi bitti?</label><select id="gsTarih"></select></div>
+      <div id="gsMsg" class="msg"></div>
+      <button class="btn dark" type="button" id="gsBtn">Girişi tamamladım</button>
+    </div>
     <p class="foot">Yanlış girilen bir kaydı düzeltmek için yöneticinize haber verin.</p>
   </section>
 
@@ -140,6 +150,19 @@ p.lead{color:var(--muted);margin:0 0 20px;font-size:14.5px;line-height:1.5}
     <div class="btns">
       <button class="btn ghost" type="button" id="duzeltBtn">Düzelt</button>
       <button class="btn dark" type="button" id="onaylaBtn">Evet, kaydet</button>
+    </div>
+  </div>
+</div>
+
+<!-- GÜN SONU ONAY -->
+<div class="sheet" id="gsOnay" role="dialog" aria-modal="true" aria-labelledby="gsBaslik">
+  <div class="box">
+    <h3 id="gsBaslik">Girişi tamamlıyor musunuz?</h3>
+    <dl id="gsListe"></dl>
+    <p class="note" id="gsNot"></p>
+    <div class="btns">
+      <button class="btn ghost" type="button" id="gsVazgec">Vazgeç</button>
+      <button class="btn dark" type="button" id="gsOnayla">Evet, tamamla</button>
     </div>
   </div>
 </div>
@@ -220,6 +243,7 @@ function kayitEkraniAc(bugun){
   turleriCiz();
   if(!secilenTur)turSec(L.tur[0]);
   bugunCiz(bugun||[]);
+  gunSonuKartCiz();
 }
 function turListesi(){return L.tur.concat(L.ozellik&&L.ozellik.erkenCikis&&L.tur.indexOf(ERKEN)<0?[ERKEN]:[])}
 function turleriCiz(){
@@ -409,6 +433,47 @@ function bugunCiz(liste){
   }).join('');
 }
 
+/* ---------- Gün sonu: girişi tamamla → rapor ortaklara ---------- */
+var gsBekleyen=null;
+function gunSonuKartCiz(){
+  var on=!!(L&&L.ozellik&&L.ozellik.gunTamamla);$('gunSonuKart').hidden=!on;if(!on)return;
+  var eski=$('gsTarih').value;
+  $('gsTarih').innerHTML=[[-1,'Dün'],[0,'Bugün'],[-2,'2 gün önce'],[-3,'3 gün önce']].map(function(x){var g=bugunStr(x[0]);return '<option value="'+g+'">'+x[1]+' · '+trTarih(g)+'</option>'}).join('');
+  if(eski)$('gsTarih').value=eski;if(!$('gsTarih').value)$('gsTarih').selectedIndex=0;
+}
+$('gsBtn').addEventListener('click',function(){
+  if(mesgul)return;var t=$('gsTarih').value;mesaj('gsMsg','');
+  mesgul=true;$('gsBtn').disabled=true;$('gsBtn').textContent='Kontrol ediliyor…';
+  istek({islem:'gunBilgi',token:oturum.token,tarih:t}).then(function(r){
+    mesgul=false;$('gsBtn').disabled=false;$('gsBtn').textContent='Girişi tamamladım';
+    if(!r.ok){if(r.oturumBitti){oturumSil();pinEkrani(r.hata);return}mesaj('gsMsg',r.hata||'Bilgi alınamadı.');return}
+    gsBekleyen={tarih:t,tekrar:!!r.tamam};
+    var s=[['Gün',trTarih(t)],['Girilen kayıt',String(r.sayi)]];
+    if(r.girenler&&r.girenler.length)s.push(['Giren',r.girenler.map(function(x){return x[0]+' ('+x[1]+')'}).join(', ')]);
+    $('gsListe').innerHTML=s.map(function(x){return '<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>'}).join('');
+    if(r.tamam){
+      $('gsBaslik').textContent='Bu gün zaten tamamlanmış';
+      $('gsNot').textContent=(r.tamam.kim||'Biri')+(r.tamam.saat?' '+r.tamam.saat+' saatinde':'')+' tamamladı, rapor gitti. Sonradan kayıt eklediyseniz düzeltilmiş raporu gönderebilirsiniz.';
+      $('gsOnayla').textContent='Düzeltilmiş raporu gönder';
+    }else{
+      $('gsBaslik').textContent='Girişi tamamlıyor musunuz?';
+      $('gsNot').textContent=(r.sayi?'':'Bu güne hiç kayıt girilmemiş. ')+'Onaylayınca '+trTarih(t)+' raporu ortaklara e-postayla gider.';
+      $('gsOnayla').textContent='Evet, tamamla';
+    }
+    $('gsOnay').classList.add('open');$('gsOnayla').focus();
+  });
+});
+$('gsVazgec').addEventListener('click',function(){$('gsOnay').classList.remove('open')});
+$('gsOnay').addEventListener('click',function(e){if(e.target===$('gsOnay'))$('gsOnay').classList.remove('open')});
+$('gsOnayla').addEventListener('click',function(){
+  if(mesgul||!gsBekleyen)return;mesgul=true;var b=$('gsOnayla'),eskiYazi=b.textContent;b.disabled=true;b.textContent='Gönderiliyor…';
+  istek({islem:'gunTamamla',token:oturum.token,tarih:gsBekleyen.tarih,tekrar:gsBekleyen.tekrar}).then(function(r){
+    mesgul=false;b.disabled=false;b.textContent=eskiYazi;$('gsOnay').classList.remove('open');gsBekleyen=null;
+    if(!r.ok){if(r.oturumBitti){oturumSil();pinEkrani(r.hata);return}mesaj('gsMsg',r.hata||'Tamamlanamadı.');return}
+    mesaj('gsMsg',r.mesaj||'Giriş tamamlandı, rapor gönderildi.','ok');
+  });
+});
+
 function pinEkrani(not){goster('ekranPin');pin='';pinCiz();if(not)mesaj('pinMsg',not)}
 
 $('cikisBtn').addEventListener('click',function(){var t=oturum&&oturum.token;oturumSil();secilenTur=null;istek({islem:'cikis',token:t});pinEkrani()});
@@ -426,11 +491,13 @@ else{
 
 /* ---------- Önizleme (sunucusuz deneme) ---------- */
 function demoIstek(g){
-  var DL={kimden:['Walk-in','Beyaz Ada','Smile Dental','Op. Dr. Bahadır Akkoç','Myradental','Expedia','Tatil Budur','Booking','Tatilsepeti','Diğer'],odeme:['Nakit','Kart','Havale','Döviz','Acente'],odaTipi:['Promo','Double','Twin','Kısmi Deniz Manzaralı','Junior Suit','Jakuzili Suit','Ekonomik'],doviz:['USD','GBP','EUR'],tur:['Konaklama','Ekstra','Kasa girişi','Kasa çıkışı','Tahsilat'],ozellik:{erkenCikis:true}};
+  var DL={kimden:['Walk-in','Beyaz Ada','Smile Dental','Op. Dr. Bahadır Akkoç','Myradental','Expedia','Tatil Budur','Booking','Tatilsepeti','Diğer'],odeme:['Nakit','Kart','Havale','Döviz','Acente'],odaTipi:['Promo','Double','Twin','Kısmi Deniz Manzaralı','Junior Suit','Jakuzili Suit','Ekonomik'],doviz:['USD','GBP','EUR'],tur:['Konaklama','Ekstra','Kasa girişi','Kasa çıkışı','Tahsilat'],ozellik:{erkenCikis:true,gunTamamla:true}};
   window.__demoKayitlar=window.__demoKayitlar||[];
   return new Promise(function(res){setTimeout(function(){
     if(g.islem==='giris'){res(g.pin==='1234'?{ok:true,token:'demo',ad:'Deneme Personel',bitis:Date.now()+36e5,listeler:DL}:{ok:false,hata:'PIN yanlış.'});return}
     if(g.islem==='oturum'){res({ok:true,ad:'Deneme Personel',listeler:DL,bugun:window.__demoKayitlar});return}
+    if(g.islem==='gunBilgi'){window.__demoGun=window.__demoGun||{};var tm=window.__demoGun[g.tarih];res({ok:true,tarih:g.tarih,sayi:window.__demoKayitlar.length,girenler:window.__demoKayitlar.length?[['Deneme Personel',window.__demoKayitlar.length]]:[],tamam:tm||null});return}
+    if(g.islem==='gunTamamla'){window.__demoGun=window.__demoGun||{};window.__demoGun[g.tarih]={kim:'Deneme Personel',saat:'şimdi'};res({ok:true,mesaj:trTarih(g.tarih)+' girişi tamamlandı, rapor ortaklara gönderildi. (Önizleme: mail gitmez.)'});return}
     if(g.islem==='erkenBul'){
       if(String(g.oda).trim()!=='303'){res({ok:false,hata:String(g.oda).trim()+' numaralı odada '+trTarih(g.yeniCikis)+' tarihini kapsayan bir konaklama bulunamadı. (Önizlemede 303 yazın.)'});return}
       var gir=bugunStr(-2),eski=bugunStr(3),dg=geceSay(g.yeniCikis,eski);
