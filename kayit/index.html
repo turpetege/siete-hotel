@@ -266,6 +266,8 @@ function turSec(t){
     h+='<div class="row2">'+alan('oda','Oda no',giris('oda','text','örn. 205','inputmode="numeric"'),true)+alan('odaTipi','Oda tipi',secim('odaTipi',L.odaTipi),true)+'</div>';
     h+=alan('aciklama','Misafir adı soyadı',giris('aciklama','text','Birden çok kişiyse / ile ayırın'),true);
     h+='<div class="row2">'+alan('kisiSayisi','Kişi sayısı',secim('kisiSayisi',['1','2','3','4','5','6','7','8'],'Seçin'),true)+alan('kimden','Kimden',secim('kimden',L.kimden),true)+'</div>';
+    if(L.ozellik&&L.ozellik.rezNo){var PN=L.pansiyon||['Kahvaltı dahil','Sadece oda'];
+      h+='<div class="row2">'+alan('pansiyon','Pansiyon','<select id="f_pansiyon" name="pansiyon">'+PN.map(function(x,i){return '<option'+(i===0?' selected':'')+'>'+esc(x)+'</option>'}).join('')+'</select>',true)+alan('resNo','Rezervasyon no',giris('resNo','text','Elektraweb Res Id','inputmode="numeric" autocomplete="off"'))+'</div>';}
     h+=alan('tutar','Gecelik fiyat ₺',para('tutar'),true);
     h+='<div class="calc" id="hesap"></div>';
     h+='<div class="row2">'+alan('odeme','Ödeme',secim('odeme',L.odeme),true)+alan('uyruk','Uyruk',giris('uyruk','text','örn. GBR','list="uyrukListe" autocapitalize="characters"'))+'</div>';
@@ -322,7 +324,7 @@ function mesaj(id,metin,tur){var m=$(id);m.textContent=metin||'';m.className='ms
 
 function topla(){
   var f=$('form'),k={tur:secilenTur};
-  ['tarih','cikis','oda','aciklama','kisiSayisi','tutar','odeme','odaTipi','kimden','uyruk','kasaya','dovizMiktar','doviz'].forEach(function(a){if(f[a])k[a]=String(f[a].value||'').trim()});
+  ['tarih','cikis','oda','aciklama','kisiSayisi','tutar','odeme','odaTipi','kimden','uyruk','kasaya','dovizMiktar','doviz','pansiyon','resNo'].forEach(function(a){if(f[a])k[a]=String(f[a].value||'').trim()});
   ['tutar','kasaya','dovizMiktar'].forEach(function(a){if(k[a]&&/^\d{1,3}(\.\d{3})+$/.test(k[a].replace(/\s|₺/g,'')))k[a]=k[a].replace(/\s|₺|\./g,'')});
   return k;
 }
@@ -401,7 +403,7 @@ function onayGoster(k,b){
     return;
   }
   s.push(['Tarih',trTarih(k.tarih)]);
-  if(k.tur==='Konaklama'){var g=geceSay(k.tarih,k.cikis);s.push(['Çıkış',trTarih(k.cikis)+' ('+g+' gece)'],['Oda',k.oda+' · '+k.odaTipi],['Misafir',k.aciklama+' ('+k.kisiSayisi+' kişi)'],['Gecelik',tl(sayi(k.tutar))],['Toplam',tl(g*sayi(k.tutar))],['Kimden',k.kimden],['Ödeme',k.odeme]);if(k.uyruk)s.push(['Uyruk',k.uyruk.toUpperCase()])}
+  if(k.tur==='Konaklama'){var g=geceSay(k.tarih,k.cikis);s.push(['Çıkış',trTarih(k.cikis)+' ('+g+' gece)'],['Oda',k.oda+' · '+k.odaTipi],['Misafir',k.aciklama+' ('+k.kisiSayisi+' kişi)'],['Gecelik',tl(sayi(k.tutar))],['Toplam',tl(g*sayi(k.tutar))],['Kimden',k.kimden],['Ödeme',k.odeme]);if(k.pansiyon)s.push(['Pansiyon',k.pansiyon]);if(k.resNo)s.push(['Rezervasyon no',k.resNo]);if(k.uyruk)s.push(['Uyruk',k.uyruk.toUpperCase()])}
   else if(k.tur==='Ekstra'){if(k.oda)s.push(['Oda',k.oda]);s.push(['Ne için',k.aciklama],['Tutar',tl(sayi(k.tutar))],['Ödeme',k.odeme])}
   else if(k.tur==='Tahsilat'){s.push(['Kimden',k.kimden],['Tutar',tl(sayi(k.tutar))],['Ödeme',k.odeme]);if(k.aciklama)s.push(['Not',k.aciklama])}
   else{s.push(['Açıklama',k.aciklama])}
@@ -491,7 +493,7 @@ else{
 
 /* ---------- Önizleme (sunucusuz deneme) ---------- */
 function demoIstek(g){
-  var DL={kimden:['Walk-in','Beyaz Ada','Smile Dental','Op. Dr. Bahadır Akkoç','Myradental','Expedia','Tatil Budur','Booking','Tatilsepeti','Diğer'],odeme:['Nakit','Kart','Havale','Döviz','Acente'],odaTipi:['Promo','Double','Twin','Kısmi Deniz Manzaralı','Junior Suit','Jakuzili Suit','Ekonomik'],doviz:['USD','GBP','EUR'],tur:['Konaklama','Ekstra','Kasa girişi','Kasa çıkışı','Tahsilat'],ozellik:{erkenCikis:true,gunTamamla:true}};
+  var DL={kimden:['Walk-in','Beyaz Ada','Smile Dental','Op. Dr. Bahadır Akkoç','Myradental','Expedia','Tatil Budur','Booking','Tatilsepeti','Diğer'],odeme:['Nakit','Kart','Havale','Döviz','Acente'],odaTipi:['Promo','Double','Twin','Kısmi Deniz Manzaralı','Junior Suit','Jakuzili Suit','Ekonomik'],doviz:['USD','GBP','EUR'],tur:['Konaklama','Ekstra','Kasa girişi','Kasa çıkışı','Tahsilat'],pansiyon:['Kahvaltı dahil','Sadece oda','Yarım pansiyon','Tam pansiyon','Her şey dahil'],ozellik:{erkenCikis:true,gunTamamla:true,rezNo:true}};
   window.__demoKayitlar=window.__demoKayitlar||[];
   return new Promise(function(res){setTimeout(function(){
     if(g.islem==='giris'){res(g.pin==='1234'?{ok:true,token:'demo',ad:'Deneme Personel',bitis:Date.now()+36e5,listeler:DL}:{ok:false,hata:'PIN yanlış.'});return}
