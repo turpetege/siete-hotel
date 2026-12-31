@@ -657,7 +657,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <h3><span data-en="Welcome the New Year">Yeni yıla</span> <em data-en="at Siete">Siete'de merhaba</em></h3>
 <ul class="kmp-pl"><li><span data-en="Promo Room">Promo Oda</span><b>2.890 ₺</b></li><li><span data-en="Standard Room">Standart Oda</span><b>3.240 ₺</b></li><li><span data-en="Sea View">Deniz Manzaralı</span><b>4.040 ₺</b></li><li><span><span data-en="Junior Suite">Junior Suit</span> <small data-en="2 guests">2 kişi</small></span><b>5.390 ₺</b></li><li><span><span data-en="Junior Suite">Junior Suit</span> <small data-en="4 guests">4 kişi</small></span><b>7.190 ₺</b></li></ul>
 <p class="kmp-fn" data-en="Room rates for the night of 31 December. Breakfast, 2 drinks and treats included in all rooms. Limited availability.">31 Aralık gecesi oda fiyatlarıdır. Tüm odalarda kahvaltı, 2 içecek ve ikramlar dahildir. Yerler sınırlıdır.</p>
-<a class="btn btn-line" href="https://wa.me/905413254242?text=Merhaba%2C%20Siete%20Hotel%20Lara%27da%20y%C4%B1lba%C5%9F%C4%B1%20gecesi%20%2831%20Aral%C4%B1k%29%20i%C3%A7in%20rezervasyon%20yapmak%20istiyorum." target="_blank" rel="noopener" data-en="Book New Year's Eve">Yılbaşı rezervasyonu</a></article>
+<a class="btn btn-line" href="#rezervasyon" data-giris="2026-12-31" data-cikis="2027-01-01" data-en="Book New Year's Eve">Yılbaşı rezervasyonu</a></article>
 </div>
 <p class="kmp-more"><a href="/jakuzili-suit/" data-en="Jacuzzi Suite">Jakuzili Suit</a><a href="/serpme-kahvalti/" data-en="Turkish breakfast in Lara">Lara'da serpme kahvaltı</a><a href="/yilbasi/" data-en="New Year 2027 rates">Yılbaşı 2027 fiyatları</a></p>
 </div></section>
@@ -1324,6 +1324,11 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     b.addEventListener('click',function(){var r=$('#b-room');r.value=b.getAttribute('data-room');
       document.getElementById('rezervasyon').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){bin.focus();},500);});
   });
+  /* tarihli rezervasyon düğmeleri (ör. yılbaşı) ve /?giris=...&cikis=... bağlantıları formu o tarihlerle açar */
+  function tarihAyarla(g,c){if(!/^\d{4}-\d{2}-\d{2}$/.test(g||'')||g<bin.min)return false;bin.value=g;bin.dispatchEvent(new Event('change'));if(/^\d{4}-\d{2}-\d{2}$/.test(c||'')&&c>g)bout.value=c;return true;}
+  $$('[data-giris]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();tarihAyarla(a.getAttribute('data-giris'),a.getAttribute('data-cikis'));
+    document.getElementById('rezervasyon').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){bin.focus();},500);});});
+  try{var qs=new URLSearchParams(location.search);if(qs.get('giris'))tarihAyarla(qs.get('giris'),qs.get('cikis'));}catch(x){}
 
   /* room sliders */
   $$('.rg').forEach(function(rg){
