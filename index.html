@@ -559,6 +559,7 @@ gtag('js',new Date());gtag('config','AW-18626647006');
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/^tel:|wa\.me|api\.whatsapp|\/whatsapp/.test(h)){gtag('event','conversion',{'send_to':'AW-18626647006/mLSHCOr9l8kdEN6n8LFF','value':1.0,'currency':'TRY','transport_type':'beacon'});}},true);
 </script>
 <style>.fy-bekle .room .room-price b{visibility:hidden}</style>
+<style>.book-est{grid-column:1/-1;margin:0;padding:12px 22px;border-top:1px solid var(--line);border-left:3px solid var(--accent);background:rgba(168,132,63,.08);font-size:14.5px;line-height:1.45}.book-est .be-l{margin:0}.book-est .be-l b{white-space:nowrap}.book-est .be-n{margin:4px 0 0;font-size:12.5px;color:var(--muted)}</style>
 <script>/* günlük oda fiyatı yüklenene kadar eski fiyat görünmesin (en çok 3,5 sn) */document.documentElement.classList.add('fy-bekle');setTimeout(function(){document.documentElement.classList.remove('fy-bekle')},3500);</script>
 </head>
 <body>
@@ -598,6 +599,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       <div class="bf bf-w"><label for="b-room">Oda</label><select id="b-room"><option value="Fark etmez">Fark etmez</option><option value="Jakuzili Suit">Jakuzili Suit</option><option value="Junior Suit">Junior Suit</option><option value="Standart Çift Kişilik">Standart Çift Kişilik</option><option value="Deniz Tarafı Çift Kişilik">Deniz Tarafı Çift Kişilik</option><option value="İki Tek Yataklı Oda">İki Tek Yataklı Oda</option><option value="Promo Oda">Promo Oda</option></select></div>
       <button type="submit" class="btn btn-dark book-go">Müsaitlik sor</button>
       <p class="book-err" id="b-err" hidden></p>
+      <div class="book-est" id="b-est" hidden aria-live="polite"><p class="be-l" id="b-est-l"></p><p class="be-n" id="b-est-n"></p></div>
       <div class="book-more" id="b-more" hidden>
         <p class="bm-lead" data-en="One last step: leave your details and our reception will reply with availability and rates." data-ru="Последний шаг: оставьте свои данные, и наша стойка регистрации ответит вам о наличии мест и ценах.">Son adım: bilgilerinizi bırakın, resepsiyonumuz müsaitlik ve fiyat bilgisiyle size dönsün.</p>
         <div class="bm-grid">
@@ -1297,6 +1299,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       ad:$('#b-name').value.trim(),telefon:$('#b-tel').value.trim(),eposta:$('#b-mail').value.trim(),not:$('#b-note').value.trim(),
       acenteden:ag.checked,acente:ag.checked?agsel.value:'',acenteDiger:ag.checked&&agsel.value==='Diğer'?$('#b-agd').value.trim():'',
       kvkk:$('#b-kv').checked,dil:L(),web:$('#b-web').value,sure:Date.now()-acilis};
+    if(estTR&&estKey===estAnahtar())v.not=(v.not?v.not.slice(0,800)+'\n':'')+'[Sitede gösterilen tahmini fiyat: '+estTR+']';
     var rak=v.telefon.replace(/\D/g,'');
     if(v.ad.length<2){hataGoster('ad');$('#b-name').focus();return;}
     if(rak.length<7||rak.length>15){hataGoster('tel');$('#b-tel').focus();return;}
@@ -1333,9 +1336,41 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     if(o.not){var nt=$('#b-note');if(nt&&(!nt.value||nt.getAttribute('data-oto')===nt.value)){nt.value=String(o.not).slice(0,300);nt.setAttribute('data-oto',nt.value);}}
   }
   $$('[data-rez]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();
-    rezDoldur({giris:a.getAttribute('data-giris'),cikis:a.getAttribute('data-cikis'),oda:a.getAttribute('data-oda'),not:a.getAttribute('data-not')});
+    rezDoldur({giris:a.getAttribute('data-giris'),cikis:a.getAttribute('data-cikis'),oda:a.getAttribute('data-oda'),not:a.getAttribute('data-not')});if(typeof estIste==='function')setTimeout(estIste,0);
     document.getElementById('rezervasyon').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){bin.focus();},500);});});
   try{var qs=new URLSearchParams(location.search);if(qs.get('giris')||qs.get('oda')||qs.get('not'))rezDoldur({giris:qs.get('giris'),cikis:qs.get('cikis'),oda:qs.get('oda'),not:qs.get('not')});}catch(x){}
+  /* Seçilen tarihler için tahmini fiyat (Siete fiyat önerisinden; kesin fiyatı resepsiyon verir) */
+  var EST_URL='https://script.google.com/macros/s/AKfycbwCtTWw6Ux6aFfkhrqe64RLEdoQMUYU_OjNDWCCZ54QSp1_07tVG5vGYe2bEt_aAZx21g/exec?islem=tahmin';
+  var est=$('#b-est'),estL=$('#b-est-l'),estN=$('#b-est-n'),estT=null,estD=null,estKey='',estTR='';
+  function estAnahtar(){return bin.value+'|'+bout.value+'|'+$('#b-room').value}
+  function estSayi(n){var l=L();return Math.round(n).toLocaleString(l==='ru'?'ru-RU':l==='en'?'en-US':'tr-TR')+' \u20ba'}
+  function estYaz(){
+    if(!estD||estKey!==estAnahtar()){est.hidden=true;estTR='';return;}
+    var l=L(),d=estD,fe=$('#b-room').value==='Fark etmez',kisi=(+$('#b-ad').value)+(+$('#b-ch').value);
+    var tlTR=function(n){return Math.round(n).toLocaleString('tr-TR')+' \u20ba'};
+    var oda={'Promo Oda':{en:'Promo Room',ru:'Промо'},'Standart Çift Kişilik':{en:'Standard Double',ru:'Стандартный двухместный'},'Deniz Tarafı Çift Kişilik':{en:'Sea Side Double',ru:'Двухместный со стороны моря'},'İki Tek Yataklı Oda':{en:'Twin Room',ru:'Twin'},'Junior Suit':{en:'Junior Suite',ru:'Джуниор сюит'},'Jakuzili Suit':{en:'Jacuzzi Suite',ru:'Сюит с джакузи'}}[d.oda]||{en:d.oda,ru:d.oda};
+    var g=d.gece;
+    var L1={
+      tr:'Seçtiğiniz tarihler için tahmini fiyat'+(fe?' (Promo Oda\'dan başlayan)':'')+': gecelik ort. <b>'+estSayi(d.ort)+'</b> · '+g+' gece toplam <b>'+estSayi(d.toplam)+'</b> (2 kişi, kahvaltı dahil)',
+      en:'Estimated rate for your dates'+(fe?' (from '+oda.en+')':'')+': avg. <b>'+estSayi(d.ort)+'</b> per night · '+g+(g>1?' nights':' night')+' total <b>'+estSayi(d.toplam)+'</b> (2 guests, breakfast included)',
+      ru:'Ориентировочная цена на ваши даты'+(fe?' (от категории «'+oda.ru+'»)':'')+': в среднем <b>'+estSayi(d.ort)+'</b> за ночь · '+g+' ноч. всего <b>'+estSayi(d.toplam)+'</b> (2 гостя, завтрак включён)'};
+    var N1={tr:'Tahmini fiyattır, kesin fiyatı resepsiyon onaylar.',en:'This is an estimate; our reception confirms the final rate.',ru:'Цена ориентировочная, окончательную стоимость подтверждает стойка регистрации.'};
+    var N3={tr:' 3 ve üzeri kişi için fiyatı resepsiyon bildirir.',en:' For 3 or more guests, reception will quote the rate.',ru:' Для 3 и более гостей цену сообщит стойка регистрации.'};
+    estL.innerHTML=L1[l];estN.textContent=N1[l]+(kisi>2?N3[l]:'');est.hidden=false;
+    estTR=(fe?'Promo Oda\'dan başlayan, ':d.oda+', ')+g+' gece, gecelik ort. '+tlTR(d.ort)+', toplam '+tlTR(d.toplam)+' (2 kişi, kahvaltı dahil)';
+  }
+  function estIste(){
+    clearTimeout(estT);var k=estAnahtar();
+    if(!tarihOk()){estD=null;estYaz();return;}
+    if(estD&&estKey===k){estYaz();return;}
+    estT=setTimeout(function(){
+      var q='&giris='+bin.value+'&cikis='+bout.value+'&oda='+encodeURIComponent($('#b-room').value);
+      fetch(EST_URL+q).then(function(r){return r.json()}).then(function(d){if(k!==estAnahtar())return;estD=(d&&d.ok)?d:null;estKey=k;estYaz();}).catch(function(){estD=null;estYaz();});
+    },350);
+  }
+  [bin,bout,$('#b-room'),$('#b-ad'),$('#b-ch')].forEach(function(el){el.addEventListener('change',estIste);el.addEventListener('input',estIste);});
+  try{new MutationObserver(estYaz).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});}catch(x){}
+  setTimeout(estIste,600);
 
   /* room sliders */
   $$('.rg').forEach(function(rg){
