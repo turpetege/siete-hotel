@@ -589,6 +589,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 .br-k s{color:var(--muted)}
 .br-p .btn{padding:12px 18px;font-size:11.5px;letter-spacing:.18em}
 .br-alt{font-size:13px;color:var(--muted);margin:14px 0 0}
+.br-card.kapali .br-g,.br-card.kapali .br-i{opacity:.55}
+.br-tot.br-dolu{font-family:var(--sans);font-size:15px;font-weight:500;color:var(--accent-ink)}
+.br-p .btn[disabled]{background:var(--line);border-color:var(--line);color:var(--muted);cursor:not-allowed}
 @media (max-width:860px){.br-card{grid-template-columns:1fr}.br-tr{height:auto}.br-p{border-left:0;border-top:1px solid var(--line);flex-direction:row;flex-wrap:wrap;align-items:center;text-align:left}.br-p .btn{margin-left:auto}}
 @media (max-width:640px){.book-res{padding:14px 12px 18px}.br-i{padding:14px}.br-p{padding:14px}.br-p .btn{width:100%;margin:0}}
 </style>
@@ -1297,7 +1300,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     kisi:{tr:'Kişi sayısını kontrol edin.',en:'Please check the number of guests.',ru:'Проверьте количество гостей.'},
     cok:{tr:'Kısa sürede çok fazla talep geldi. Lütfen biraz sonra tekrar deneyin ya da WhatsApp ile gönderin.',en:'Too many requests in a short time. Please try again shortly or send via WhatsApp.',ru:'Слишком много запросов. Попробуйте чуть позже или отправьте через WhatsApp.'},
     hata:{tr:'Talebiniz şu an iletilemedi. Lütfen aşağıdan WhatsApp ile gönderin ya da +90 242 323 42 42 numarasını arayın.',en:'We could not send your request right now. Please send it via WhatsApp below or call +90 242 323 42 42.',ru:'Сейчас не удалось отправить запрос. Отправьте его через WhatsApp ниже или позвоните по номеру +90 242 323 42 42.'},
-    gonder:{tr:'Gönderiliyor…',en:'Sending…',ru:'Отправка…'}
+    gonder:{tr:'Gönderiliyor…',en:'Sending…',ru:'Отправка…'},
+    dolu:{tr:'Seçtiğiniz oda bu tarihlerde dolu. Lütfen başka bir oda ya da tarih seçin.',en:'The room you chose is fully booked on these dates. Please choose another room or dates.',ru:'Выбранный номер на эти даты занят. Пожалуйста, выберите другой номер или даты.'}
   };
   var hataGoster=function(k){err.textContent=(T[k]||T.hata)[L()];err.hidden=false;};
   ag.addEventListener('change',function(){agbox.hidden=!ag.checked;if(ag.checked)agsel.focus();});
@@ -1328,6 +1332,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     if(!tarihOk()){hataGoster('tarih');return;}
     err.hidden=true;
     if(!REZ_URL){waAc(true);return;}
+    if($('#b-room').value!=='Fark etmez'&&odaKapali($('#b-room').value)){hataGoster('dolu');$('#b-room').focus();return;}
     if(more.hidden){if(typeof odaListesi==='function'&&!resSecildi){odaListesi(true);return;}more.hidden=false;ok.hidden=true;done.hidden=true;go.hidden=true;acilis=Date.now();$('#b-name').focus();return;}
     var v={islem:'talep',giris:bin.value,cikis:bout.value,yetiskin:$('#b-ad').value,cocuk:$('#b-ch').value,oda:$('#b-room').value,
       ad:$('#b-name').value.trim(),telefon:$('#b-tel').value.trim(),eposta:$('#b-mail').value.trim(),not:$('#b-note').value.trim(),
@@ -1382,6 +1387,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   function estYaz(){
     if(!estD||estKey!==estAnahtar()){est.hidden=true;estTR='';return;}
     if(typeof res!=='undefined'&&!res.hidden&&!resSecildi){est.hidden=true;}
+    if(estD.kapali){estL.textContent=T.dolu[L()];estN.textContent='';est.hidden=false;estTR='';return;}
     var l=L(),d=estD,fe=$('#b-room').value==='Fark etmez',kisi=(+$('#b-ad').value)+(+$('#b-ch').value);
     var tlTR=function(n){return Math.round(n).toLocaleString('tr-TR')+' \u20ba'};
     var oda={'Promo Oda':{en:'Promo Room',ru:'Промо'},'Standart Çift Kişilik':{en:'Standard Double',ru:'Стандартный двухместный'},'Deniz Tarafı Çift Kişilik':{en:'Sea Side Double',ru:'Двухместный со стороны моря'},'İki Tek Yataklı Oda':{en:'Twin Room',ru:'Twin'},'Junior Suit':{en:'Junior Suite',ru:'Джуниор сюит'},'Jakuzili Suit':{en:'Jacuzzi Suite',ru:'Сюит с джакузи'}}[d.oda]||{en:d.oda,ru:d.oda};
@@ -1431,6 +1437,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     sec:{tr:'Rezervasyon talebi',en:'Request booking',ru:'Запросить бронь'},
     secildi:{tr:'Seçildi',en:'Selected',ru:'Выбрано'},
     baska:{tr:'Başka oda seç',en:'Choose another room',ru:'Выбрать другой номер'},
+    doluT:{tr:'Bu tarihlerde dolu',en:'Fully booked on these dates',ru:'На эти даты занято'},
+    doluB:{tr:'Dolu',en:'Booked',ru:'Занято'},
     secT:{tr:'Seçtiğiniz oda',en:'Your room',ru:'Выбранный номер'},
     alt2:{tr:'Bir oda seçin; ardından iletişim bilgilerinizi bırakın. Ödeme alınmaz, talebiniz ücretsizdir.',en:'Choose a room, then leave your contact details. No payment is taken; your request is free.',ru:'Выберите номер и оставьте контактные данные. Оплата не взимается, запрос бесплатный.'}
   };
@@ -1442,8 +1450,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     var l=L(),g=Math.round((new Date(bout.value)-new Date(bin.value))/864e5),kisi=(+$('#b-ad').value)+(+$('#b-ch').value);
     var d=(resD&&resKey===resAnahtar())?resD:null;
     var sec=$('#b-room').value,sira=ODA_SIRA.slice();
-    if(d&&d.odalar)sira.sort(function(a,b){return ((d.odalar[a]||{}).toplam||1e12)-((d.odalar[b]||{}).toplam||1e12)});
-    if(sec&&sec!=='Fark etmez'&&sira.indexOf(sec)>-1){sira.splice(sira.indexOf(sec),1);sira.unshift(sec);}
+    if(d&&d.odalar)sira.sort(function(a,b){var A=d.odalar[a]||{},B=d.odalar[b]||{};return ((A.kapali?1e13:0)+(A.toplam||1e12))-((B.kapali?1e13:0)+(B.toplam||1e12))});
+    if(sec&&sec!=='Fark etmez'&&sira.indexOf(sec)>-1&&!odaKapali(sec)){sira.splice(sira.indexOf(sec),1);sira.unshift(sec);}
     if(resSecildi&&sira.indexOf(sec)>-1)sira=[sec];
     var h='<div class="br-h"><p class="br-t">'+(resSecildi?esc(resMetin('secT'))+' · '+g+' '+(l==='tr'?'gece':l==='ru'?'ноч.':(g>1?'nights':'night')):esc(RT.bas[l](g)))+' · '+tr(bin.value)+' – '+tr(bout.value)+'</p><p class="br-s">'+esc(resMetin('alt'))+'</p></div>';
     if(d&&d.sinirli)h+='<p class="br-not">'+esc(resMetin('sin'))+'</p>';
@@ -1456,13 +1464,15 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       var ds=($('.room-desc',a)||{}).textContent||'';
       var ft=$$('.room-feat li',a).slice(0,5).map(function(li){return '<li>'+esc(li.textContent)+'</li>'}).join('');
       var o=d&&d.odalar&&d.odalar[oda],fi;
-      if(o){var km=o.kampanya;fi='<div><p class="br-tot">'+estSayi(o.toplam)+'</p><p class="br-sub">'+esc(RT.top[l](g))+' · '+esc(resMetin('ort'))+' '+estSayi(o.ort)+'</p>'+(km?'<p class="br-k">'+RT.kmp[l](km.ucretsiz,estSayi(km.brut))+'</p>':'')+'</div>';}
+      var kp=!!(o&&o.kapali);
+      if(kp)fi='<div><p class="br-tot br-dolu">'+esc(resMetin('doluT'))+'</p></div>';
+      else if(o){var km=o.kampanya;fi='<div><p class="br-tot">'+estSayi(o.toplam)+'</p><p class="br-sub">'+esc(RT.top[l](g))+' · '+esc(resMetin('ort'))+' '+estSayi(o.ort)+'</p>'+(km?'<p class="br-k">'+RT.kmp[l](km.ucretsiz,estSayi(km.brut))+'</p>':'')+'</div>';}
       else fi='<div><p class="br-sub">'+esc(resMetin('yok'))+'</p></div>';
       var on=resSecildi&&sec===oda;
-      h+='<article class="br-card'+(on?' on':'')+'" data-oda="'+esc(oda)+'"><div class="br-g"><div class="br-tr">'+imgs.join('')+'</div>'+
+      h+='<article class="br-card'+(on?' on':'')+(kp?' kapali':'')+'" data-oda="'+esc(oda)+'"><div class="br-g"><div class="br-tr">'+imgs.join('')+'</div>'+
         (imgs.length>1?'<button type="button" class="br-nb p" data-d="-1" aria-label="‹"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="br-nb n" data-d="1" aria-label="›"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><span class="br-cnt"><b>1</b> / '+imgs.length+'</span>':'')+
         '</div><div class="br-i"><h4>'+esc(ad)+'</h4><p class="br-d">'+esc(ds)+'</p><ul class="br-f">'+ft+'</ul></div><div class="br-p">'+fi+
-        '<button type="button" class="btn btn-dark br-sec">'+esc(on?resMetin('secildi'):resMetin('sec'))+'</button></div></article>';
+        '<button type="button" class="btn btn-dark br-sec"'+(kp?' disabled aria-disabled="true"':'')+'>'+esc(kp?resMetin('doluB'):on?resMetin('secildi'):resMetin('sec'))+'</button></div></article>';
     });
     h+='</div>'+(resSecildi?'<p class="br-alt"><button type="button" class="text-btn br-baska">'+esc(resMetin('baska'))+'</button></p>':'<p class="br-alt">'+esc(resMetin('alt2'))+'</p>');
     res.innerHTML=h;
@@ -1472,28 +1482,41 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       function ix(){return Math.round(t.scrollLeft/(t.clientWidth||1));}
       if(cnt)t.addEventListener('scroll',function(){cnt.textContent=Math.min(n,ix()+1);},{passive:true});
       $$('.br-nb',c).forEach(function(b){b.addEventListener('click',function(){var i=(ix()+(+b.getAttribute('data-d'))+n)%n;t.scrollTo({left:i*t.clientWidth,behavior:'smooth'});});});
-      $('.br-sec',c).addEventListener('click',function(){odaSec(c.getAttribute('data-oda'));});
+      var sb=$('.br-sec',c);if(!sb.disabled)sb.addEventListener('click',function(){odaSec(c.getAttribute('data-oda'));});
     });
   }
   function resAnahtar(){return bin.value+'|'+bout.value}
+  function odaKapali(oda){var k=resAnahtar();if(resD&&resKey===k&&resD.odalar&&resD.odalar[oda]&&resD.odalar[oda].kapali)return true;return !!(estD&&estKey===estAnahtar()&&estD.oda===oda&&estD.kapali);}
+  function secenekleriAyarla(){
+    var k=resAnahtar(),d=(resD&&resKey===k)?resD:null;
+    [].forEach.call($('#b-room').options,function(op){var kp=!!(d&&d.odalar&&d.odalar[op.value]&&d.odalar[op.value].kapali);op.disabled=kp;if(kp)op.setAttribute('title',resMetin('doluT'));else op.removeAttribute('title');});
+    var sv=$('#b-room').value;if(sv!=='Fark etmez'&&odaKapali(sv)){hataGoster('dolu');}else if(!err.hidden&&err.textContent===T.dolu[L()]){err.hidden=true;}
+  }
+  function resGetir(cb){
+    var k=resAnahtar();if(!tarihOk()){if(cb)cb(null);return;}
+    if(resD&&resKey===k){if(cb)cb(resD);return;}
+    var bitti=false,yaz=function(dd){if(bitti||k!==resAnahtar())return;bitti=true;if(dd||!resD||resKey!==k){resD=dd;resKey=k;}secenekleriAyarla();if(cb)cb(dd);};
+    var tm=setTimeout(function(){yaz(null);},12000);
+    fetch(EST_URL+'&oda=hepsi&giris='+bin.value+'&cikis='+bout.value).then(function(r){return r.json()}).then(function(dd){clearTimeout(tm);yaz(dd&&dd.ok?dd:null);}).catch(function(){clearTimeout(tm);yaz(null);});
+  }
   function odaListesi(kaydir){
     if(!tarihOk()){hataGoster('tarih');return;}
     err.hidden=true;res.hidden=false;resSecildi=false;more.hidden=true;go.hidden=false;estYaz();
     var k=resAnahtar();
     if(resD&&resKey===k){resYaz();if(kaydir)res.scrollIntoView({behavior:'smooth',block:'start'});return;}
     res.innerHTML='<p class="br-load">'+esc(resMetin('yuk'))+'</p>';if(kaydir)res.scrollIntoView({behavior:'smooth',block:'start'});
-    clearTimeout(resT);
-    var bitti=false,yaz=function(dd){if(bitti||k!==resAnahtar())return;bitti=true;resD=dd;resKey=k;resYaz();};
-    resT=setTimeout(function(){yaz(null);},12000);
-    fetch(EST_URL+'&oda=hepsi&giris='+bin.value+'&cikis='+bout.value).then(function(r){return r.json()}).then(function(dd){clearTimeout(resT);yaz(dd&&dd.ok?dd:null);}).catch(function(){clearTimeout(resT);yaz(null);});
+    resGetir(function(){if(k===resAnahtar())resYaz();});
   }
   function odaSec(oda){
+    if(odaKapali(oda))return;
     var rs=$('#b-room');if([].some.call(rs.options,function(op){return op.value===oda}))rs.value=oda;
     resSecildi=true;resYaz();estIste();
     more.hidden=false;ok.hidden=true;done.hidden=true;go.hidden=true;acilis=Date.now();
     setTimeout(function(){res.scrollIntoView({behavior:'smooth',block:'start'});$('#b-name').focus({preventScroll:true});},60);
   }
-  [bin,bout,$('#b-ad'),$('#b-ch')].forEach(function(el){el.addEventListener('change',function(){if(!res.hidden){if(tarihOk())odaListesi(false);else{res.hidden=true;}}});});
+  [bin,bout,$('#b-ad'),$('#b-ch')].forEach(function(el){el.addEventListener('change',function(){if(!res.hidden){if(tarihOk())odaListesi(false);else{res.hidden=true;}}else if(tarihOk())resGetir();});});
+  $('#b-room').addEventListener('change',secenekleriAyarla);
+  setTimeout(function(){if(tarihOk())resGetir();},900);
   try{new MutationObserver(function(){setTimeout(resYaz,0)}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});}catch(x){}
 
   /* room sliders */
