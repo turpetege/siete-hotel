@@ -1430,6 +1430,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     yok:{tr:'Fiyatı resepsiyon bildirir',en:'Rate on request',ru:'Цена по запросу'},
     sec:{tr:'Rezervasyon talebi',en:'Request booking',ru:'Запросить бронь'},
     secildi:{tr:'Seçildi',en:'Selected',ru:'Выбрано'},
+    baska:{tr:'Başka oda seç',en:'Choose another room',ru:'Выбрать другой номер'},
+    secT:{tr:'Seçtiğiniz oda',en:'Your room',ru:'Выбранный номер'},
     alt2:{tr:'Bir oda seçin; ardından iletişim bilgilerinizi bırakın. Ödeme alınmaz, talebiniz ücretsizdir.',en:'Choose a room, then leave your contact details. No payment is taken; your request is free.',ru:'Выберите номер и оставьте контактные данные. Оплата не взимается, запрос бесплатный.'}
   };
   function resMetin(k){var v=RT[k][L()];return v;}
@@ -1442,7 +1444,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     var sec=$('#b-room').value,sira=ODA_SIRA.slice();
     if(d&&d.odalar)sira.sort(function(a,b){return ((d.odalar[a]||{}).toplam||1e12)-((d.odalar[b]||{}).toplam||1e12)});
     if(sec&&sec!=='Fark etmez'&&sira.indexOf(sec)>-1){sira.splice(sira.indexOf(sec),1);sira.unshift(sec);}
-    var h='<div class="br-h"><p class="br-t">'+esc(RT.bas[l](g))+' · '+tr(bin.value)+' – '+tr(bout.value)+'</p><p class="br-s">'+esc(resMetin('alt'))+'</p></div>';
+    if(resSecildi&&sira.indexOf(sec)>-1)sira=[sec];
+    var h='<div class="br-h"><p class="br-t">'+(resSecildi?esc(resMetin('secT'))+' · '+g+' '+(l==='tr'?'gece':l==='ru'?'ноч.':(g>1?'nights':'night')):esc(RT.bas[l](g)))+' · '+tr(bin.value)+' – '+tr(bout.value)+'</p><p class="br-s">'+esc(resMetin('alt'))+'</p></div>';
     if(d&&d.sinirli)h+='<p class="br-not">'+esc(resMetin('sin'))+'</p>';
     if(kisi>2)h+='<p class="br-not">'+esc(resMetin('k3'))+'</p>';
     h+='<div class="br-list">';
@@ -1461,8 +1464,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
         '</div><div class="br-i"><h4>'+esc(ad)+'</h4><p class="br-d">'+esc(ds)+'</p><ul class="br-f">'+ft+'</ul></div><div class="br-p">'+fi+
         '<button type="button" class="btn btn-dark br-sec">'+esc(on?resMetin('secildi'):resMetin('sec'))+'</button></div></article>';
     });
-    h+='</div><p class="br-alt">'+esc(resMetin('alt2'))+'</p>';
+    h+='</div>'+(resSecildi?'<p class="br-alt"><button type="button" class="text-btn br-baska">'+esc(resMetin('baska'))+'</button></p>':'<p class="br-alt">'+esc(resMetin('alt2'))+'</p>');
     res.innerHTML=h;
+    var bk=$('.br-baska',res);if(bk)bk.addEventListener('click',function(){odaListesi(true);});
     $$('.br-card',res).forEach(function(c){
       var t=$('.br-tr',c),cnt=$('.br-cnt b',c),n=$$('img',t).length;
       function ix(){return Math.round(t.scrollLeft/(t.clientWidth||1));}
@@ -1487,7 +1491,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     var rs=$('#b-room');if([].some.call(rs.options,function(op){return op.value===oda}))rs.value=oda;
     resSecildi=true;resYaz();estIste();
     more.hidden=false;ok.hidden=true;done.hidden=true;go.hidden=true;acilis=Date.now();
-    setTimeout(function(){more.scrollIntoView({behavior:'smooth',block:'start'});$('#b-name').focus({preventScroll:true});},60);
+    setTimeout(function(){res.scrollIntoView({behavior:'smooth',block:'start'});$('#b-name').focus({preventScroll:true});},60);
   }
   [bin,bout,$('#b-ad'),$('#b-ch')].forEach(function(el){el.addEventListener('change',function(){if(!res.hidden){if(tarihOk())odaListesi(false);else{res.hidden=true;}}});});
   try{new MutationObserver(function(){setTimeout(resYaz,0)}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});}catch(x){}
