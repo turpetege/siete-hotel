@@ -1300,6 +1300,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       acenteden:ag.checked,acente:ag.checked?agsel.value:'',acenteDiger:ag.checked&&agsel.value==='Diğer'?$('#b-agd').value.trim():'',
       kvkk:$('#b-kv').checked,dil:L(),web:$('#b-web').value,sure:Date.now()-acilis};
     if(estTR&&estKey===estAnahtar())v.not=(v.not?v.not.slice(0,800)+'\n':'')+'[Sitede gösterilen tahmini fiyat: '+estTR+']';
+    if(estD&&estTR&&estKey===estAnahtar()){var km0=estD.kampanya;v.tahmin={oda:estD.oda,gece:estD.gece,ort:estD.ort,toplam:estD.toplam,kampanya:km0?{ucretsiz:km0.ucretsiz,indirim:km0.indirim,brut:km0.brut}:null};}
     var rak=v.telefon.replace(/\D/g,'');
     if(v.ad.length<2){hataGoster('ad');$('#b-name').focus();return;}
     if(rak.length<7||rak.length>15){hataGoster('tel');$('#b-tel').focus();return;}
@@ -1356,8 +1357,13 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       ru:'Ориентировочная цена на ваши даты'+(fe?' (от категории «'+oda.ru+'»)':'')+': в среднем <b>'+estSayi(d.ort)+'</b> за ночь · '+g+' ноч. всего <b>'+estSayi(d.toplam)+'</b> (2 гостя, завтрак включён)'};
     var N1={tr:'Tahmini fiyattır, kesin fiyatı resepsiyon onaylar.',en:'This is an estimate; our reception confirms the final rate.',ru:'Цена ориентировочная, окончательную стоимость подтверждает стойка регистрации.'};
     var N3={tr:' 3 ve üzeri kişi için fiyatı resepsiyon bildirir.',en:' For 3 or more guests, reception will quote the rate.',ru:' Для 3 и более гостей цену сообщит стойка регистрации.'};
-    estL.innerHTML=L1[l];estN.textContent=N1[l]+(kisi>2?N3[l]:'');est.hidden=false;
-    estTR=(fe?'Promo Oda\'dan başlayan, ':d.oda+', ')+g+' gece, gecelik ort. '+tlTR(d.ort)+', toplam '+tlTR(d.toplam)+' (2 kişi, kahvaltı dahil)';
+    var km=d.kampanya,K1='';
+    if(km){var u=km.ucretsiz;K1={
+      tr:'Kış kampanyası (3 kal 2 öde): <b>'+u+' gece ücretsiz</b>, '+estSayi(km.indirim)+' indirim; kampanyasız toplam <s>'+estSayi(km.brut)+'</s>. Konaklama boyunca restoranımızda %25, Kadoil Gazi Bulvarı\'nda motorinde %10 indirim.',
+      en:'Winter offer (stay 3, pay 2): <b>'+u+(u>1?' nights':' night')+' free</b>, '+estSayi(km.indirim)+' off; without the offer <s>'+estSayi(km.brut)+'</s>. During your stay: 25% off at our restaurant and 10% off diesel at Kadoil Gazi Bulvarı.',
+      ru:'Зимняя акция (3 ночи по цене 2): <b>'+u+' ноч. бесплатно</b>, скидка '+estSayi(km.indirim)+'; без акции <s>'+estSayi(km.brut)+'</s>. Во время проживания: скидка 25% в нашем ресторане и 10% на дизель на Kadoil Gazi Bulvarı.'}[l];}
+    estL.innerHTML=L1[l]+(K1?'<br>'+K1:'');estN.textContent=N1[l]+(kisi>2?N3[l]:'');est.hidden=false;
+    estTR=(fe?'Promo Oda\'dan başlayan, ':d.oda+', ')+g+' gece, gecelik ort. '+tlTR(d.ort)+', toplam '+tlTR(d.toplam)+' (2 kişi, kahvaltı dahil)'+(km?'; Kış kampanyası 3 kal 2 öde uygulandı: '+km.ucretsiz+' gece ücretsiz (-'+tlTR(km.indirim)+'), kampanyasız toplam '+tlTR(km.brut):'');
   }
   function estIste(){
     clearTimeout(estT);var k=estAnahtar();
