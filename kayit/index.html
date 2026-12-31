@@ -133,6 +133,8 @@ p.lead{color:var(--muted);margin:0 0 20px;font-size:14.5px;line-height:1.5}
       <div class="field"><label for="gsTarih">Hangi günün girişi bitti?</label><select id="gsTarih"></select></div>
       <div id="gsMsg" class="msg"></div>
       <button class="btn dark" type="button" id="gsBtn">Girişi tamamladım</button>
+      <button class="btn ghost" type="button" id="gsBosBtn" style="margin-top:10px">Bu gün hareket yok</button>
+      <p class="foot" style="margin:8px 0 0;text-align:left">O gün hiç konaklama, ekstra ya da kasa hareketi olmadıysa “Bu gün hareket yok”a basın. Rapor yine ortaklara gider.</p>
     </div>
     <p class="foot">Yanlış girilen bir kaydı düzeltmek için yöneticinize haber verin.</p>
   </section>
@@ -443,17 +445,23 @@ function gunSonuKartCiz(){
   $('gsTarih').innerHTML=[[-1,'Dün'],[0,'Bugün'],[-2,'2 gün önce'],[-3,'3 gün önce']].map(function(x){var g=bugunStr(x[0]);return '<option value="'+g+'">'+x[1]+' · '+trTarih(g)+'</option>'}).join('');
   if(eski)$('gsTarih').value=eski;if(!$('gsTarih').value)$('gsTarih').selectedIndex=0;
 }
-$('gsBtn').addEventListener('click',function(){
-  if(mesgul)return;var t=$('gsTarih').value;mesaj('gsMsg','');
-  mesgul=true;$('gsBtn').disabled=true;$('gsBtn').textContent='Kontrol ediliyor…';
+function gsAc(bos){
+  if(mesgul)return;var t=$('gsTarih').value;mesaj('gsMsg','');var btn=$(bos?'gsBosBtn':'gsBtn'),yazi=btn.textContent;
+  mesgul=true;btn.disabled=true;btn.textContent='Kontrol ediliyor…';
   istek({islem:'gunBilgi',token:oturum.token,tarih:t}).then(function(r){
-    mesgul=false;$('gsBtn').disabled=false;$('gsBtn').textContent='Girişi tamamladım';
+    mesgul=false;btn.disabled=false;btn.textContent=yazi;
     if(!r.ok){if(r.oturumBitti){oturumSil();pinEkrani(r.hata);return}mesaj('gsMsg',r.hata||'Bilgi alınamadı.');return}
-    gsBekleyen={tarih:t,tekrar:!!r.tamam};
+    if(bos&&r.tamam){mesaj('gsMsg',trTarih(t)+' zaten tamamlanmış, rapor gitmiş.');return}
+    if(bos&&r.sayi){mesaj('gsMsg',trTarih(t)+' gününe '+r.sayi+' kayıt girilmiş. Bu gün için “Girişi tamamladım”a basın.');return}
+    gsBekleyen={tarih:t,tekrar:!!r.tamam,bos:!!bos};
     var s=[['Gün',trTarih(t)],['Girilen kayıt',String(r.sayi)]];
     if(r.girenler&&r.girenler.length)s.push(['Giren',r.girenler.map(function(x){return x[0]+' ('+x[1]+')'}).join(', ')]);
     $('gsListe').innerHTML=s.map(function(x){return '<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1])+'</dd>'}).join('');
-    if(r.tamam){
+    if(bos){
+      $('gsBaslik').textContent='Bu gün hareket yok mu?';
+      $('gsNot').textContent='Onaylayınca '+trTarih(t)+' “konaklama, ekstra ve kasa hareketi yok” olarak tamamlanır ve rapor ortaklara e-postayla gider.';
+      $('gsOnayla').textContent='Evet, hareket yok';
+    }else if(r.tamam){
       $('gsBaslik').textContent='Bu gün zaten tamamlanmış';
       $('gsNot').textContent=(r.tamam.kim||'Biri')+(r.tamam.saat?' '+r.tamam.saat+' saatinde':'')+' tamamladı, rapor gitti. Sonradan kayıt eklediyseniz düzeltilmiş raporu gönderebilirsiniz.';
       $('gsOnayla').textContent='Düzeltilmiş raporu gönder';
@@ -464,12 +472,14 @@ $('gsBtn').addEventListener('click',function(){
     }
     $('gsOnay').classList.add('open');$('gsOnayla').focus();
   });
-});
+}
+$('gsBtn').addEventListener('click',function(){gsAc(false)});
+$('gsBosBtn').addEventListener('click',function(){gsAc(true)});
 $('gsVazgec').addEventListener('click',function(){$('gsOnay').classList.remove('open')});
 $('gsOnay').addEventListener('click',function(e){if(e.target===$('gsOnay'))$('gsOnay').classList.remove('open')});
 $('gsOnayla').addEventListener('click',function(){
   if(mesgul||!gsBekleyen)return;mesgul=true;var b=$('gsOnayla'),eskiYazi=b.textContent;b.disabled=true;b.textContent='Gönderiliyor…';
-  istek({islem:'gunTamamla',token:oturum.token,tarih:gsBekleyen.tarih,tekrar:gsBekleyen.tekrar}).then(function(r){
+  istek({islem:'gunTamamla',token:oturum.token,tarih:gsBekleyen.tarih,tekrar:gsBekleyen.tekrar,bos:gsBekleyen.bos}).then(function(r){
     mesgul=false;b.disabled=false;b.textContent=eskiYazi;$('gsOnay').classList.remove('open');gsBekleyen=null;
     if(!r.ok){if(r.oturumBitti){oturumSil();pinEkrani(r.hata);return}mesaj('gsMsg',r.hata||'Tamamlanamadı.');return}
     mesaj('gsMsg',r.mesaj||'Giriş tamamlandı, rapor gönderildi.','ok');
@@ -499,7 +509,7 @@ function demoIstek(g){
     if(g.islem==='giris'){res(g.pin==='1234'?{ok:true,token:'demo',ad:'Deneme Personel',bitis:Date.now()+36e5,listeler:DL}:{ok:false,hata:'PIN yanlış.'});return}
     if(g.islem==='oturum'){res({ok:true,ad:'Deneme Personel',listeler:DL,bugun:window.__demoKayitlar});return}
     if(g.islem==='gunBilgi'){window.__demoGun=window.__demoGun||{};var tm=window.__demoGun[g.tarih];res({ok:true,tarih:g.tarih,sayi:window.__demoKayitlar.length,girenler:window.__demoKayitlar.length?[['Deneme Personel',window.__demoKayitlar.length]]:[],tamam:tm||null});return}
-    if(g.islem==='gunTamamla'){window.__demoGun=window.__demoGun||{};window.__demoGun[g.tarih]={kim:'Deneme Personel',saat:'şimdi'};res({ok:true,mesaj:trTarih(g.tarih)+' girişi tamamlandı, rapor ortaklara gönderildi. (Önizleme: mail gitmez.)'});return}
+    if(g.islem==='gunTamamla'){window.__demoGun=window.__demoGun||{};window.__demoGun[g.tarih]={kim:'Deneme Personel',saat:'şimdi'};res({ok:true,mesaj:trTarih(g.tarih)+(g.bos?' hareket yok olarak tamamlandı':' girişi tamamlandı')+', rapor ortaklara gönderildi. (Önizleme: mail gitmez.)'});return}
     if(g.islem==='erkenBul'){
       if(String(g.oda).trim()!=='303'){res({ok:false,hata:String(g.oda).trim()+' numaralı odada '+trTarih(g.yeniCikis)+' tarihini kapsayan bir konaklama bulunamadı. (Önizlemede 303 yazın.)'});return}
       var gir=bugunStr(-2),eski=bugunStr(3),dg=geceSay(g.yeniCikis,eski);
