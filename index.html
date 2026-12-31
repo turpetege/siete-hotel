@@ -1327,7 +1327,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   /* sitenin rezervasyon düğmeleri (kampanyalar, yılbaşı) ve /?giris=&cikis=&oda=&not= bağlantıları formu doldurup açar */
   function tarihAyarla(g,c){if(!/^\d{4}-\d{2}-\d{2}$/.test(g||'')||g<bin.min)return false;bin.value=g;bin.dispatchEvent(new Event('change'));if(/^\d{4}-\d{2}-\d{2}$/.test(c||'')&&c>g)bout.value=c;return true;}
   function rezDoldur(o){
-    if(o.giris)tarihAyarla(o.giris,o.cikis);
+    if(o.giris){if(tarihAyarla(o.giris,o.cikis))bin.setAttribute('data-oto',bin.value);}
+    else if(bin.value&&bin.getAttribute('data-oto')===bin.value){bin.value='';bout.value='';bin.removeAttribute('data-oto');}
     if(o.oda){var rs=$('#b-room');if([].some.call(rs.options,function(op){return op.value===o.oda}))rs.value=o.oda;}
     if(o.not){var nt=$('#b-note');if(nt&&(!nt.value||nt.getAttribute('data-oto')===nt.value)){nt.value=String(o.not).slice(0,300);nt.setAttribute('data-oto',nt.value);}}
   }
