@@ -158,33 +158,6 @@ section{padding-block:clamp(80px,11vw,150px)}
 @media (max-width:860px){.intro-grid{grid-template-columns:1fr}.amen{grid-template-columns:repeat(3,minmax(0,1fr))}.amen li:nth-child(3n){border-right:0}.amen li:nth-child(-n+3){border-bottom:1px solid var(--line)}}
 
 /* rooms */
-.rooms-sec{background:var(--paper)}
-.rooms{display:flex;flex-direction:column;gap:clamp(70px,9vw,130px)}
-.room{display:grid;grid-template-columns:7fr 5fr;gap:clamp(36px,6vw,90px);align-items:center}
-.room.rev{grid-template-columns:5fr 7fr}
-.room.rev .rg{order:2}
-.rg{position:relative;min-width:0;overflow:hidden;background:var(--line)}
-.rg-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:3/2;max-width:100%}
-.rg-track::-webkit-scrollbar{display:none}
-.rg-track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
-.rg-ui{position:absolute;right:0;bottom:0;display:flex;align-items:center;background:var(--paper)}
-.rg-btn{width:48px;height:48px;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
-.rg-btn svg{width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:1.3}
-.rg-btn:hover svg{stroke:var(--accent-ink)}
-.rg-count{font-size:12.5px;letter-spacing:.14em;color:var(--muted);min-width:52px;text-align:center;font-variant-numeric:tabular-nums}
-.rg-count b{color:var(--ink);font-weight:500}
-.room-text{min-width:0}
-.room-text h3{font-size:clamp(23px,2.3vw,30px);line-height:1.15;margin:12px 0 18px}
-.room-desc{color:var(--muted);max-width:44ch}
-.room-price{margin-top:18px;font-size:15px;color:var(--muted)}.room-price b{font-size:26px;font-weight:600;color:var(--accent);margin-right:6px;white-space:nowrap}.room-price small{display:block;font-size:12.5px;margin-top:4px;opacity:.8}
-.room-feat{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:9px 24px;margin:28px 0 34px;padding-top:24px;border-top:1px solid var(--line);font-size:14.5px}
-.room-feat li{display:flex;gap:10px;align-items:baseline}
-.room-feat li::before{content:"";flex:none;width:5px;height:5px;border-radius:50%;background:var(--accent);transform:translateY(-2px)}
-.room-more{max-width:640px;margin:clamp(70px,9vw,120px) auto 0;padding-top:48px;border-top:1px solid var(--line);text-align:center}
-.room-more h3{font-size:clamp(21px,2.1vw,27px);margin:12px 0 12px}
-.room-more p:not(.label){color:var(--muted);margin-bottom:24px}
-@media (max-width:860px){.room,.room.rev{grid-template-columns:1fr}.room.rev .rg{order:0}}
-@media (max-width:420px){.room-feat{grid-template-columns:1fr}}
 
 /* gastronomy */
 .gastro-grid{display:grid;grid-template-columns:6fr 5fr;gap:clamp(40px,7vw,110px);align-items:center}
@@ -558,7 +531,6 @@ gtag('js',new Date());gtag('config','AW-18626647006');
 // Dönüşüm: WhatsApp veya telefon tıklaması
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'';if(/^tel:|wa\.me|api\.whatsapp|\/whatsapp/.test(h)){gtag('event','conversion',{'send_to':'AW-18626647006/mLSHCOr9l8kdEN6n8LFF','value':1.0,'currency':'TRY','transport_type':'beacon'});}},true);
 </script>
-<style>.fy-bekle .room .room-price b{visibility:hidden}</style>
 <style>
 .book-res{scroll-margin-top:92px;grid-column:1/-1;border-top:1px solid var(--line);padding:18px 22px 22px;background:var(--paper)}
 .br-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;margin:0 0 12px}
@@ -603,7 +575,6 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 @media (max-width:640px){.book-res{padding:14px 12px 18px}.br-i{padding:14px}.br-p{padding:14px}.br-p .btn{width:100%;margin:0}}
 </style>
 <style>.book-est{grid-column:1/-1;margin:0;padding:12px 22px;border-top:1px solid var(--line);border-left:3px solid var(--accent);background:rgba(168,132,63,.08);font-size:14.5px;line-height:1.45}.book-est .be-l{margin:0}.book-est .be-l b{white-space:nowrap}.book-est .be-n{margin:4px 0 0;font-size:12.5px;color:var(--muted)}</style>
-<script>/* günlük oda fiyatı yüklenene kadar eski fiyat görünmesin (en çok 3,5 sn) */document.documentElement.classList.add('fy-bekle');setTimeout(function(){document.documentElement.classList.remove('fy-bekle')},3500);</script>
 </head>
 <body>
 <header class="hdr" id="hdr">
@@ -708,10 +679,11 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <p class="kmp-more"><a href="/jakuzili-suit/" data-en="Jacuzzi Suite">Jakuzili Suit</a><a href="/serpme-kahvalti/" data-en="Turkish breakfast in Lara">Lara'da serpme kahvaltı</a><a href="/yilbasi/" data-en="New Year 2027 rates">Yılbaşı 2027 fiyatları</a></p>
 </div></section>
 
-  <section class="ov" id="odalarimiz" aria-labelledby="ov-h">
+  <section class="ov" id="odalar" aria-labelledby="ov-h">
     <div class="wrap">
       <header class="ov-h"><p class="label" data-en="Rooms" data-ru="Номера">Odalarımız</p><h2 id="ov-h"><span data-en="Choose your room," data-ru="Выберите номер,">Odanızı seçin,</span> <em data-en="we'll take care of the rest" data-ru="остальное мы берём на себя">gerisini biz düşünelim</em></h2><p class="ov-s" id="ov-s"></p></header>
       <div class="br-list" id="ov-list" aria-live="polite"></div>
+      <div id="oda-veri" hidden><div data-oda-v="Jakuzili Suit"><i class="ri" data-src="img/siete-hotel-lara-jakuzili-suit-gul-yaprakli-yatak.jpg" data-alt="Jakuzili suit, gül yapraklı yatak"></i><i class="ri" data-src="img/siete-hotel-lara-jakuzili-suit-yatak-ve-jakuzi.jpg" data-alt="Jakuzili suit, yatak ve jakuzi"></i><i class="ri" data-src="img/siete-hotel-lara-jakuzili-suit-kopuklu-jakuzi.jpg" data-alt="Jakuzili suit, köpüklü jakuzi"></i><i class="ri" data-src="img/siete-hotel-lara-jakuzili-suit-oturma-alani-tv-ve-mini-bar.jpg" data-alt="Jakuzili suit, oturma alanı, TV ve mini bar"></i><i class="ri" data-src="img/siete-hotel-lara-jakuzili-suit-iki-kisilik-balkon.jpg" data-alt="Jakuzili suit, iki kişilik balkon"></i><i class="ri" data-src="img/siete-hotel-lara-jakuzili-suit-dusakabinli-banyo.jpg" data-alt="Jakuzili suit, duşakabinli banyo"></i><p class="room-desc">Otelin en ayrıcalıklı odası. Birinci katta, iki kişilik balkonu, jakuzisi ve ayrı oturma odasıyla uzun bir kaçamak için tasarlandı.</p><ul class="room-feat"><li>1. kat</li><li>İki kişilik balkon</li><li>Jakuzi</li><li>Ayrı oturma odası</li><li>Çift kişilik yatak</li><li>Duşakabin</li><li>TV</li><li>Mini buzdolabı</li><li>Çay-kahve seti</li><li>Klima</li></ul></div><div data-oda-v="Junior Suit"><i class="ri" data-src="img/siete-hotel-lara-junior-suit-yatak-ve-calisma-masasi.jpg" data-alt="Junior suit, yatak ve çalışma masası"></i><i class="ri" data-src="img/siete-hotel-lara-junior-suit-yatak-bolumu.jpg" data-alt="Junior suit, yatak bölümü"></i><i class="ri" data-src="img/siete-hotel-lara-junior-suit-sarap-ve-peynir-tabagi-ikrami.jpg" data-alt="Junior suit, şarap ve peynir tabağı ikramı"></i><i class="ri" data-src="img/siete-hotel-lara-junior-suit-deniz-ve-cadde-manzarali-balkon.jpg" data-alt="Junior suit, deniz ve cadde manzaralı balkon"></i><i class="ri" data-src="img/siete-hotel-lara-junior-suit-mermer-banyo.jpg" data-alt="Junior suit, mermer banyo"></i><p class="room-desc">Ayrı yatak bölümü ve çalışma alanıyla geniş, ferah bir süit. Hem tatil hem iş seyahati için rahat.</p><ul class="room-feat"><li>Çift kişilik yatak</li><li>Ayrı yatak bölümü</li><li>Balkon</li><li>Çalışma masası</li><li>TV</li><li>Mini buzdolabı</li><li>Çay-kahve seti</li><li>Klima</li><li>Duşakabin</li></ul></div><div data-oda-v="Standart Çift Kişilik"><i class="ri" data-src="img/siete-hotel-lara-standart-cift-kisilik-oda-yatak-ve-oturma-alani.jpg" data-alt="Standart çift kişilik oda, yatak ve oturma alanı"></i><i class="ri" data-src="img/siete-hotel-lara-standart-cift-kisilik-oda-yatak-oturma-koltugu-ve-balkon-kapisi.jpg" data-alt="Standart çift kişilik oda, yatak, oturma koltuğu ve balkon kapısı"></i><i class="ri" data-src="img/siete-hotel-lara-standart-cift-kisilik-oda-yataktan-balkona-bakis.jpg" data-alt="Standart çift kişilik oda, yataktan balkona bakış"></i><i class="ri" data-src="img/siete-hotel-lara-standart-cift-kisilik-oda-balkonu-agaclarin-arasindan-deniz-manzarasi.jpg" data-alt="Standart çift kişilik oda balkonu, ağaçların arasından deniz manzarası"></i><p class="room-desc">İkinci katta, deniz ve Lara Caddesi tarafına bakan, balkonlu ve hafif deniz manzaralı çift kişilik oda.</p><ul class="room-feat"><li>2. kat</li><li>Hafif deniz manzarası</li><li>Balkon</li><li>Çift kişilik yatak</li><li>Oturma koltuğu</li><li>Çalışma masası</li><li>TV</li><li>Mini buzdolabı</li><li>Çay-kahve seti</li><li>Klima</li><li>Duşakabin</li><li>Saç kurutma makinesi</li></ul></div><div data-oda-v="Deniz Tarafı Çift Kişilik"><i class="ri" data-src="img/siete-hotel-lara-deniz-tarafi-cift-kisilik-oda-yatak-ve-kanepe.jpg" data-alt="Deniz tarafı çift kişilik oda, yatak ve kanepe"></i><i class="ri" data-src="img/siete-hotel-lara-deniz-tarafi-cift-kisilik-oda-balkondan-deniz-manzarasi.jpg" data-alt="Deniz tarafı çift kişilik oda, balkondan deniz manzarası"></i><i class="ri" data-src="img/siete-hotel-lara-deniz-tarafi-cift-kisilik-oda-oturma-alani-ve-balkon-kapisi.jpg" data-alt="Deniz tarafı çift kişilik oda, oturma alanı ve balkon kapısı"></i><i class="ri" data-src="img/siete-hotel-lara-deniz-tarafi-cift-kisilik-oda-yatak-basi.jpg" data-alt="Deniz tarafı çift kişilik oda, yatak başı"></i><i class="ri" data-src="img/siete-hotel-lara-calisma-masasi-tv-ve-balkon.jpg" data-alt="Çalışma masası, TV ve balkon"></i><i class="ri" data-src="img/siete-hotel-lara-mermer-banyo-ve-dusakabin.jpg" data-alt="Mermer banyo ve duşakabin"></i><p class="room-desc">Deniz tarafına bakan, balkonlu ve oturma alanlı ferah çift kişilik oda. Gün ışığı alan geniş pencereleriyle aydınlık bir konaklama.</p><ul class="room-feat"><li>Deniz manzaralı balkon</li><li>Balkon</li><li>Çift kişilik yatak</li><li>Kanepe ve oturma alanı</li><li>Çalışma masası</li><li>TV</li><li>Mini buzdolabı</li><li>Klima</li><li>Telefon</li><li>Duşakabin</li></ul></div><div data-oda-v="İki Tek Yataklı Oda"><i class="ri" data-src="img/siete-hotel-lara-iki-tek-yatakli-oda.jpg" data-alt="İki tek yataklı oda"></i><i class="ri" data-src="img/siete-hotel-lara-iki-tek-yatakli-oda-yan-gorunum.jpg" data-alt="İki tek yataklı oda, yan görünüm"></i><i class="ri" data-src="img/siete-hotel-lara-iki-tek-yatakli-oda-tv-ve-cay-kahve-kosesi.jpg" data-alt="İki tek yataklı oda, TV ve çay-kahve köşesi"></i><i class="ri" data-src="img/siete-hotel-lara-iki-tek-yatakli-oda-banyosu-dusakabin.jpg" data-alt="İki tek yataklı oda banyosu, duşakabin"></i><p class="room-desc">İki ayrı tek kişilik yatağıyla arkadaşlar ve iş arkadaşları için düzenli, sakin bir oda.</p><ul class="room-feat"><li>İki tek kişilik yatak</li><li>Okuma lambası</li><li>TV</li><li>Çalışma masası</li><li>Çay-kahve seti</li><li>Klima</li><li>Telefon</li><li>Duşakabin</li></ul></div><div data-oda-v="Promo Oda"><i class="ri" data-src="img/siete-hotel-lara-promo-oda-cift-kisilik-yatak.jpg" data-alt="Promo oda, çift kişilik yatak"></i><i class="ri" data-src="img/siete-hotel-lara-promo-oda-calisma-masasi-tv-ve-cay-kahve-kosesi.jpg" data-alt="Promo oda, çalışma masası, TV ve çay-kahve köşesi"></i><i class="ri" data-src="img/siete-hotel-lara-promo-oda-aynadan-yatak-ve-oturma-kosesi.jpg" data-alt="Promo oda, aynadan yatak ve oturma köşesi"></i><i class="ri" data-src="img/siete-hotel-lara-promo-oda-giris-ve-gardirop.jpg" data-alt="Promo oda, giriş ve gardırop"></i><i class="ri" data-src="img/siete-hotel-lara-promo-oda-banyosu-dusakabin.jpg" data-alt="Promo oda banyosu, duşakabin"></i><p class="room-desc">Çift kişilik yatağı ve oturma köşesiyle konforlu, pratik bir oda.</p><ul class="room-feat"><li>Çift kişilik yatak</li><li>Oturma köşesi</li><li>Çalışma masası</li><li>TV</li><li>Mini buzdolabı</li><li>Çay-kahve seti</li><li>Klima</li><li>Telefon</li><li>Açık gardırop</li><li>Duşakabin</li></ul></div></div>
     </div>
   </section>
 
@@ -865,96 +837,6 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </div>
 </section>
 
-  <section class="rooms-sec" id="odalar">
-    <div class="wrap">
-      <header class="sec-h"><p class="label">Konaklama</p><h2>Odalar ve <em>Süitler</em></h2><p>Altı farklı oda tipi; hepsinde konfor, sessizlik ve özenli bir dokunuş.</p></header>
-      <div class="rooms"><article class="room">
-      <div class="rg" data-count="6">
-        <div class="rg-track" tabindex="0" aria-label="Jakuzili Suit fotoğrafları"><img src="img/siete-hotel-lara-jakuzili-suit-gul-yaprakli-yatak.jpg" alt="Jakuzili suit, gül yapraklı yatak" loading="lazy"><img src="img/siete-hotel-lara-jakuzili-suit-yatak-ve-jakuzi.jpg" alt="Jakuzili suit, yatak ve jakuzi" loading="lazy"><img src="img/siete-hotel-lara-jakuzili-suit-kopuklu-jakuzi.jpg" alt="Jakuzili suit, köpüklü jakuzi" loading="lazy"><img src="img/siete-hotel-lara-jakuzili-suit-oturma-alani-tv-ve-mini-bar.jpg" alt="Jakuzili suit, oturma alanı, TV ve mini bar" loading="lazy"><img src="img/siete-hotel-lara-jakuzili-suit-iki-kisilik-balkon.jpg" alt="Jakuzili suit, iki kişilik balkon" loading="lazy"><img src="img/siete-hotel-lara-jakuzili-suit-dusakabinli-banyo.jpg" alt="Jakuzili suit, duşakabinli banyo" loading="lazy"></div>
-        <div class="rg-ui"><button type="button" class="rg-btn" data-dir="-1" aria-label="Önceki fotoğraf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="rg-count"><b>1</b> / 6</span><button type="button" class="rg-btn" data-dir="1" aria-label="Sonraki fotoğraf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-      </div>
-      <div class="room-text">
-        <p class="label">Jacuzzi Suite</p>
-        <h3>Jakuzili Suit</h3>
-        <p class="room-desc">Otelin en ayrıcalıklı odası. Birinci katta, iki kişilik balkonu, jakuzisi ve ayrı oturma odasıyla uzun bir kaçamak için tasarlandı.</p>
-        <p class="room-price"><b>8.300 ₺</b> <span data-en="per night · 2 guests, breakfast included" data-ru="за ночь · 2 гостя, завтрак включён">gecelik · 2 kişi, kahvaltı dahil</span><small data-en="Direct booking rate. May vary by date." data-ru="Цена при прямом бронировании. Может меняться в зависимости от даты.">Doğrudan rezervasyon fiyatı. Tarihe göre değişebilir.</small></p>
-        <ul class="room-feat"><li>1. kat</li><li>İki kişilik balkon</li><li>Jakuzi</li><li>Ayrı oturma odası</li><li>Çift kişilik yatak</li><li>Duşakabin</li><li>TV</li><li>Mini buzdolabı</li><li>Çay-kahve seti</li><li>Klima</li></ul>
-        <button type="button" class="link-btn" data-room="Jakuzili Suit">Bu oda için müsaitlik sor <span aria-hidden="true">→</span></button>
-      </div>
-    </article>
-<article class="room rev">
-      <div class="rg" data-count="5">
-        <div class="rg-track" tabindex="0" aria-label="Junior Suit fotoğrafları"><img src="img/siete-hotel-lara-junior-suit-yatak-ve-calisma-masasi.jpg" alt="Junior suit, yatak ve çalışma masası" loading="lazy"><img src="img/siete-hotel-lara-junior-suit-yatak-bolumu.jpg" alt="Junior suit, yatak bölümü" loading="lazy"><img src="img/siete-hotel-lara-junior-suit-sarap-ve-peynir-tabagi-ikrami.jpg" alt="Junior suit, şarap ve peynir tabağı ikramı" loading="lazy"><img src="img/siete-hotel-lara-junior-suit-deniz-ve-cadde-manzarali-balkon.jpg" alt="Junior suit, deniz ve cadde manzaralı balkon" loading="lazy"><img src="img/siete-hotel-lara-junior-suit-mermer-banyo.jpg" alt="Junior suit, mermer banyo" loading="lazy"></div>
-        <div class="rg-ui"><button type="button" class="rg-btn" data-dir="-1" aria-label="Önceki fotoğraf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="rg-count"><b>1</b> / 5</span><button type="button" class="rg-btn" data-dir="1" aria-label="Sonraki fotoğraf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-      </div>
-      <div class="room-text">
-        <p class="label">Junior Suite</p>
-        <h3>Junior Suit</h3>
-        <p class="room-desc">Ayrı yatak bölümü ve çalışma alanıyla geniş, ferah bir süit. Hem tatil hem iş seyahati için rahat.</p>
-        <p class="room-price"><b>7.250 ₺</b> <span data-en="per night · 2 guests, breakfast included" data-ru="за ночь · 2 гостя, завтрак включён">gecelik · 2 kişi, kahvaltı dahil</span><small data-en="Direct booking rate. May vary by date." data-ru="Цена при прямом бронировании. Может меняться в зависимости от даты.">Doğrudan rezervasyon fiyatı. Tarihe göre değişebilir.</small></p>
-        <ul class="room-feat"><li>Çift kişilik yatak</li><li>Ayrı yatak bölümü</li><li>Balkon</li><li>Çalışma masası</li><li>TV</li><li>Mini buzdolabı</li><li>Çay-kahve seti</li><li>Klima</li><li>Duşakabin</li></ul>
-        <button type="button" class="link-btn" data-room="Junior Suit">Bu oda için müsaitlik sor <span aria-hidden="true">→</span></button>
-      </div>
-    </article>
-<article class="room">
-      <div class="rg" data-count="4">
-        <div class="rg-track" tabindex="0" aria-label="Standart Çift Kişilik fotoğrafları"><img src="img/siete-hotel-lara-standart-cift-kisilik-oda-yatak-ve-oturma-alani.jpg" alt="Standart çift kişilik oda, yatak ve oturma alanı" loading="lazy"><img src="img/siete-hotel-lara-standart-cift-kisilik-oda-yatak-oturma-koltugu-ve-balkon-kapisi.jpg" alt="Standart çift kişilik oda, yatak, oturma koltuğu ve balkon kapısı" loading="lazy"><img src="img/siete-hotel-lara-standart-cift-kisilik-oda-yataktan-balkona-bakis.jpg" alt="Standart çift kişilik oda, yataktan balkona bakış" loading="lazy"><img src="img/siete-hotel-lara-standart-cift-kisilik-oda-balkonu-agaclarin-arasindan-deniz-manzarasi.jpg" alt="Standart çift kişilik oda balkonu, ağaçların arasından deniz manzarası" loading="lazy"></div>
-        <div class="rg-ui"><button type="button" class="rg-btn" data-dir="-1" aria-label="Önceki fotoğraf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="rg-count"><b>1</b> / 4</span><button type="button" class="rg-btn" data-dir="1" aria-label="Sonraki fotoğraf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-      </div>
-      <div class="room-text">
-        <p class="label">Standard Double</p>
-        <h3>Standart Çift Kişilik</h3>
-        <p class="room-desc">İkinci katta, deniz ve Lara Caddesi tarafına bakan, balkonlu ve hafif deniz manzaralı çift kişilik oda.</p>
-        <p class="room-price"><b>5.100 ₺</b> <span data-en="per night · 2 guests, breakfast included" data-ru="за ночь · 2 гостя, завтрак включён">gecelik · 2 kişi, kahvaltı dahil</span><small data-en="Direct booking rate. May vary by date." data-ru="Цена при прямом бронировании. Может меняться в зависимости от даты.">Doğrudan rezervasyon fiyatı. Tarihe göre değişebilir.</small></p>
-        <ul class="room-feat"><li>2. kat</li><li>Hafif deniz manzarası</li><li>Balkon</li><li>Çift kişilik yatak</li><li>Oturma koltuğu</li><li>Çalışma masası</li><li>TV</li><li>Mini buzdolabı</li><li>Çay-kahve seti</li><li>Klima</li><li>Duşakabin</li><li>Saç kurutma makinesi</li></ul>
-        <button type="button" class="link-btn" data-room="Standart Çift Kişilik">Bu oda için müsaitlik sor <span aria-hidden="true">→</span></button>
-      </div>
-    </article>
-<article class="room rev">
-      <div class="rg" data-count="6">
-        <div class="rg-track" tabindex="0" aria-label="Deniz Tarafı Çift Kişilik fotoğrafları"><img src="img/siete-hotel-lara-deniz-tarafi-cift-kisilik-oda-yatak-ve-kanepe.jpg" alt="Deniz tarafı çift kişilik oda, yatak ve kanepe" loading="lazy"><img src="img/siete-hotel-lara-deniz-tarafi-cift-kisilik-oda-balkondan-deniz-manzarasi.jpg" alt="Deniz tarafı çift kişilik oda, balkondan deniz manzarası" loading="lazy"><img src="img/siete-hotel-lara-deniz-tarafi-cift-kisilik-oda-oturma-alani-ve-balkon-kapisi.jpg" alt="Deniz tarafı çift kişilik oda, oturma alanı ve balkon kapısı" loading="lazy"><img src="img/siete-hotel-lara-deniz-tarafi-cift-kisilik-oda-yatak-basi.jpg" alt="Deniz tarafı çift kişilik oda, yatak başı" loading="lazy"><img src="img/siete-hotel-lara-calisma-masasi-tv-ve-balkon.jpg" alt="Çalışma masası, TV ve balkon" loading="lazy"><img src="img/siete-hotel-lara-mermer-banyo-ve-dusakabin.jpg" alt="Mermer banyo ve duşakabin" loading="lazy"></div>
-        <div class="rg-ui"><button type="button" class="rg-btn" data-dir="-1" aria-label="Önceki fotoğraf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="rg-count"><b>1</b> / 6</span><button type="button" class="rg-btn" data-dir="1" aria-label="Sonraki fotoğraf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-      </div>
-      <div class="room-text">
-        <p class="label">Sea Side Double</p>
-        <h3>Deniz Tarafı Çift Kişilik</h3>
-        <p class="room-desc">Deniz tarafına bakan, balkonlu ve oturma alanlı ferah çift kişilik oda. Gün ışığı alan geniş pencereleriyle aydınlık bir konaklama.</p>
-        <p class="room-price"><b>5.900 ₺</b> <span data-en="per night · 2 guests, breakfast included" data-ru="за ночь · 2 гостя, завтрак включён">gecelik · 2 kişi, kahvaltı dahil</span><small data-en="Direct booking rate. May vary by date." data-ru="Цена при прямом бронировании. Может меняться в зависимости от даты.">Doğrudan rezervasyon fiyatı. Tarihe göre değişebilir.</small></p>
-        <ul class="room-feat"><li>Deniz manzaralı balkon</li><li>Balkon</li><li>Çift kişilik yatak</li><li>Kanepe ve oturma alanı</li><li>Çalışma masası</li><li>TV</li><li>Mini buzdolabı</li><li>Klima</li><li>Telefon</li><li>Duşakabin</li></ul>
-        <button type="button" class="link-btn" data-room="Deniz Tarafı Çift Kişilik">Bu oda için müsaitlik sor <span aria-hidden="true">→</span></button>
-      </div>
-    </article>
-<article class="room">
-      <div class="rg" data-count="4">
-        <div class="rg-track" tabindex="0" aria-label="İki Tek Yataklı Oda fotoğrafları"><img src="img/siete-hotel-lara-iki-tek-yatakli-oda.jpg" alt="İki tek yataklı oda" loading="lazy"><img src="img/siete-hotel-lara-iki-tek-yatakli-oda-yan-gorunum.jpg" alt="İki tek yataklı oda, yan görünüm" loading="lazy"><img src="img/siete-hotel-lara-iki-tek-yatakli-oda-tv-ve-cay-kahve-kosesi.jpg" alt="İki tek yataklı oda, TV ve çay-kahve köşesi" loading="lazy"><img src="img/siete-hotel-lara-iki-tek-yatakli-oda-banyosu-dusakabin.jpg" alt="İki tek yataklı oda banyosu, duşakabin" loading="lazy"></div>
-        <div class="rg-ui"><button type="button" class="rg-btn" data-dir="-1" aria-label="Önceki fotoğraf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="rg-count"><b>1</b> / 4</span><button type="button" class="rg-btn" data-dir="1" aria-label="Sonraki fotoğraf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-      </div>
-      <div class="room-text">
-        <p class="label">Twin Room</p>
-        <h3>İki Tek Yataklı Oda</h3>
-        <p class="room-desc">İki ayrı tek kişilik yatağıyla arkadaşlar ve iş arkadaşları için düzenli, sakin bir oda.</p>
-        <p class="room-price"><b>5.900 ₺</b> <span data-en="per night · 2 guests, breakfast included" data-ru="за ночь · 2 гостя, завтрак включён">gecelik · 2 kişi, kahvaltı dahil</span><small data-en="Direct booking rate. May vary by date." data-ru="Цена при прямом бронировании. Может меняться в зависимости от даты.">Doğrudan rezervasyon fiyatı. Tarihe göre değişebilir.</small></p>
-        <ul class="room-feat"><li>İki tek kişilik yatak</li><li>Okuma lambası</li><li>TV</li><li>Çalışma masası</li><li>Çay-kahve seti</li><li>Klima</li><li>Telefon</li><li>Duşakabin</li></ul>
-        <button type="button" class="link-btn" data-room="İki Tek Yataklı Oda">Bu oda için müsaitlik sor <span aria-hidden="true">→</span></button>
-      </div>
-    </article>
-<article class="room rev">
-      <div class="rg" data-count="5">
-        <div class="rg-track" tabindex="0" aria-label="Promo Oda fotoğrafları"><img src="img/siete-hotel-lara-promo-oda-cift-kisilik-yatak.jpg" alt="Promo oda, çift kişilik yatak" loading="lazy"><img src="img/siete-hotel-lara-promo-oda-calisma-masasi-tv-ve-cay-kahve-kosesi.jpg" alt="Promo oda, çalışma masası, TV ve çay-kahve köşesi" loading="lazy"><img src="img/siete-hotel-lara-promo-oda-aynadan-yatak-ve-oturma-kosesi.jpg" alt="Promo oda, aynadan yatak ve oturma köşesi" loading="lazy"><img src="img/siete-hotel-lara-promo-oda-giris-ve-gardirop.jpg" alt="Promo oda, giriş ve gardırop" loading="lazy"><img src="img/siete-hotel-lara-promo-oda-banyosu-dusakabin.jpg" alt="Promo oda banyosu, duşakabin" loading="lazy"></div>
-        <div class="rg-ui"><button type="button" class="rg-btn" data-dir="-1" aria-label="Önceki fotoğraf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="rg-count"><b>1</b> / 5</span><button type="button" class="rg-btn" data-dir="1" aria-label="Sonraki fotoğraf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-      </div>
-      <div class="room-text">
-        <p class="label">Promo Room</p>
-        <h3>Promo Oda</h3>
-        <p class="room-desc">Çift kişilik yatağı ve oturma köşesiyle konforlu, pratik bir oda.</p>
-        <p class="room-price"><b>4.750 ₺</b> <span data-en="per night · 2 guests, breakfast included" data-ru="за ночь · 2 гостя, завтрак включён">gecelik · 2 kişi, kahvaltı dahil</span><small data-en="Direct booking rate. May vary by date." data-ru="Цена при прямом бронировании. Может меняться в зависимости от даты.">Doğrudan rezervasyon fiyatı. Tarihe göre değişebilir.</small></p>
-        <ul class="room-feat"><li>Çift kişilik yatak</li><li>Oturma köşesi</li><li>Çalışma masası</li><li>TV</li><li>Mini buzdolabı</li><li>Çay-kahve seti</li><li>Klima</li><li>Telefon</li><li>Açık gardırop</li><li>Duşakabin</li></ul>
-        <button type="button" class="link-btn" data-room="Promo Oda">Bu oda için müsaitlik sor <span aria-hidden="true">→</span></button>
-      </div>
-    </article></div>
-      
-    </div>
-  </section>
 
   <section class="gastro" id="gastronomi">
     <div class="wrap gastro-grid">
@@ -1457,7 +1339,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     alt2:{tr:'Bir oda seçin; ardından iletişim bilgilerinizi bırakın. Ödeme alınmaz, talebiniz ücretsizdir.',en:'Choose a room, then leave your contact details. No payment is taken; your request is free.',ru:'Выберите номер и оставьте контактные данные. Оплата не взимается, запрос бесплатный.'}
   };
   function resMetin(k){var v=RT[k][L()];return v;}
-  function odaMakale(oda){var b=document.querySelector('#odalar [data-room="'+oda+'"]');return b?b.closest('article'):null;}
+  function odaMakale(oda){return document.querySelector('#oda-veri [data-oda-v="'+oda+'"]');}
+  function odaFoto(a){return $$('.ri',a).map(function(im){return '<img src="'+esc(im.getAttribute('data-src'))+'" alt="'+esc(im.getAttribute('data-alt')||'')+'" loading="lazy">'});}
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]});}
   function resYaz(){
     if(res.hidden)return;
@@ -1473,7 +1356,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     h+='<div class="br-list">';
     sira.forEach(function(oda){
       var a=odaMakale(oda);if(!a)return;
-      var imgs=$$('.rg-track img',a).map(function(im){return '<img src="'+esc(im.getAttribute('src'))+'" alt="'+esc(im.getAttribute('alt')||'')+'" loading="lazy">'});
+      var imgs=odaFoto(a);
       var ad=l==='tr'?oda:(ODA_AD[oda]||{})[l]||oda;
       var ds=($('.room-desc',a)||{}).textContent||'';
       var ft=$$('.room-feat li',a).slice(0,5).map(function(li){return '<li>'+esc(li.textContent)+'</li>'}).join('');
@@ -1551,7 +1434,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     var h='';
     sira.forEach(function(oda){
       var a=odaMakale(oda);if(!a)return;
-      var imgs=$$('.rg-track img',a).map(function(im){return '<img src="'+esc(im.getAttribute('src'))+'" alt="'+esc(im.getAttribute('alt')||'')+'" loading="lazy">'});
+      var imgs=odaFoto(a);
       var ad=l==='tr'?oda:(ODA_AD[oda]||{})[l]||oda;
       var ds=($('.room-desc',a)||{}).textContent||'',ft=$$('.room-feat li',a).slice(0,5).map(function(li){return '<li>'+esc(li.textContent)+'</li>'}).join('');
       var o=d&&d.odalar&&d.odalar[oda],kp=!!(o&&o.kapali),fi;
@@ -1586,15 +1469,6 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     try{new MutationObserver(function(){setTimeout(ovYaz,0)}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});}catch(x){}
   }
 
-  /* room sliders */
-  $$('.rg').forEach(function(rg){
-    var tr=$('.rg-track',rg),c=$('.rg-count b',rg),n=+rg.getAttribute('data-count');
-    function idx(){return Math.round(tr.scrollLeft/tr.clientWidth);}
-    tr.addEventListener('scroll',function(){c.textContent=Math.min(n,idx()+1);},{passive:true});
-    $$('.rg-btn',rg).forEach(function(b){b.addEventListener('click',function(){
-      var i=(idx()+(+b.getAttribute('data-dir'))+n)%n; tr.scrollTo({left:i*tr.clientWidth,behavior:'smooth'});
-    });});
-  });
 
   /* menu tabs */
   var tabs=$$('.mtab');
@@ -1821,24 +1695,6 @@ if(src)sessionStorage.setItem(K,src);else src=sessionStorage.getItem(K);}catch(e
 if(!src)return;
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me/"]');if(!a)return;
 try{var url=new URL(a.href),t=url.searchParams.get('text')||'';if(t.indexOf('Kod:')<0){a.href=url.origin+url.pathname+'?text='+encodeURIComponent((t?t+' ':'')+'(Kod: '+src+')');}}catch(err){}},true);
-})();
-</script>
-<script>
-/* Günlük oda fiyatı: Siete fiyat önerisinden (Apps Script). Okunamazsa sayfadaki yazılı fiyatlar kalır. En az 2.700 ₺. */
-(function(){
-  var U='https://script.google.com/macros/s/AKfycbwCtTWw6Ux6aFfkhrqe64RLEdoQMUYU_OjNDWCCZ54QSp1_07tVG5vGYe2bEt_aAZx21g/exec?islem=siteFiyat',K='siete-site-fiyat',R=document.documentElement,TABAN=2700;
-  var odalar=[].slice.call(document.querySelectorAll('.room')).map(function(r){var a=r.querySelector('[data-room]'),b=r.querySelector('.room-price b');return a&&b?{ad:a.getAttribute('data-room'),b:b,orj:b.textContent}:null}).filter(Boolean);
-  function bitir(){R.classList.remove('fy-bekle')}
-  if(!odalar.length){bitir();return}
-  function tl(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+' \u20ba'}
-  function yaz(d){if(!d||!d.ok||!d.odalar)return false;var ok=false;odalar.forEach(function(o){var v=Number(d.odalar[o.ad]);if(v>=TABAN&&v<100000){o.b.textContent=tl(v);ok=true}});return ok}
-  function geriAl(){odalar.forEach(function(o){o.b.textContent=o.orj})}
-  try{var c=JSON.parse(localStorage.getItem(K)||'null');if(c&&Date.now()-c.t<3*864e5&&yaz(c.d))bitir()}catch(e){}
-  fetch(U).then(function(r){return r.json()}).then(function(d){
-    if(d&&d.ok){if(yaz(d)){try{localStorage.setItem(K,JSON.stringify({t:Date.now(),d:d}))}catch(e){}}}
-    else if(d&&d.kapali){geriAl();try{localStorage.removeItem(K)}catch(e){}}
-    bitir();
-  }).catch(bitir);
 })();
 </script>
 </body>
