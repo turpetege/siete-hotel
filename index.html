@@ -590,6 +590,12 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 .br-p .btn{padding:12px 18px;font-size:11.5px;letter-spacing:.18em}
 .br-alt{font-size:13px;color:var(--muted);margin:14px 0 0}
 .br-card.kapali .br-g,.br-card.kapali .br-i{opacity:.55}
+.ov{padding:clamp(34px,5vw,64px) 0 clamp(44px,6vw,80px);border-top:1px solid var(--line)}
+.ov-h{text-align:center;max-width:680px;margin:0 auto clamp(22px,3vw,34px)}
+.ov-h h2{font-size:clamp(25px,3vw,38px);line-height:1.15;margin:12px 0 10px}
+.ov-s{color:var(--muted);font-size:14px;margin:0}
+.br-lbl{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+@media (max-width:640px){#ov-list .br-p .btn{width:100%;margin:0}}
 .br-tot.br-dolu{font-family:var(--sans);font-size:15px;font-weight:500;color:var(--accent-ink)}
 .br-p .btn[disabled]{background:var(--line);border-color:var(--line);color:var(--muted);cursor:not-allowed}
 @media (max-width:860px){.br-card{grid-template-columns:1fr}.br-tr{height:auto}.br-p{border-left:0;border-top:1px solid var(--line);flex-direction:row;flex-wrap:wrap;align-items:center;text-align:left}.br-p .btn{margin-left:auto}}
@@ -700,6 +706,13 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </div>
 <p class="kmp-more"><a href="/jakuzili-suit/" data-en="Jacuzzi Suite">Jakuzili Suit</a><a href="/serpme-kahvalti/" data-en="Turkish breakfast in Lara">Lara'da serpme kahvaltı</a><a href="/yilbasi/" data-en="New Year 2027 rates">Yılbaşı 2027 fiyatları</a></p>
 </div></section>
+
+  <section class="ov" id="odalarimiz" aria-labelledby="ov-h">
+    <div class="wrap">
+      <header class="ov-h"><p class="label" data-en="Rooms" data-ru="Номера">Odalarımız</p><h2 id="ov-h"><span data-en="Choose your room," data-ru="Выберите номер,">Odanızı seçin,</span> <em data-en="we'll take care of the rest" data-ru="остальное мы берём на себя">gerisini biz düşünelim</em></h2><p class="ov-s" id="ov-s"></p></header>
+      <div class="br-list" id="ov-list" aria-live="polite"></div>
+    </div>
+  </section>
 
   <section class="intro" id="otel">
     <div class="wrap intro-grid">
@@ -1518,6 +1531,59 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   $('#b-room').addEventListener('change',secenekleriAyarla);
   setTimeout(function(){if(tarihOk())resGetir();},900);
   try{new MutationObserver(function(){setTimeout(resYaz,0)}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});}catch(x){}
+
+  /* Ana sayfa "Odalarımız": tarih seçmeden görünen kalıcı oda kartları; bu gecenin fiyatı (oda=hepsi, bu gece → yarın), Satışa Kapalı odalar "dolu". */
+  var ov=$('#ov-list'),ovD=null,ovDurum='yuk';
+  var ovBugun=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Istanbul'});
+  var ovYarin=(function(){var p=ovBugun.split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]+1)).toISOString().slice(0,10);})();
+  var OT={
+    s:{tr:'Bu gecenin fiyatları · 2 kişi, kahvaltı dahil · Başka tarih için yukarıdan tarih seçin.',en:"Tonight's rates · 2 guests, breakfast included · For other dates, choose them above.",ru:'Цены на сегодня · 2 гостя, завтрак включён · Другие даты можно выбрать выше.'},
+    lbl:{tr:'Bu gece',en:'Tonight',ru:'Сегодня'},
+    sub:{tr:'gecelik · 2 kişi · kahvaltı dahil',en:'per night · 2 guests · breakfast incl.',ru:'за ночь · 2 гостя · завтрак включён'},
+    yuk:{tr:'Fiyat yükleniyor…',en:'Loading rate…',ru:'Загружаем цену…'},
+    dolu:{tr:'Bu gece dolu',en:'Booked tonight',ru:'Сегодня занято'}
+  };
+  function ovYaz(){
+    if(!ov)return;var l=L(),d=ovD,sira=ODA_SIRA.slice();
+    $('#ov-s').textContent=OT.s[l];
+    if(d&&d.odalar)sira.sort(function(a,b){var A=d.odalar[a]||{},B=d.odalar[b]||{};return ((A.kapali?1e13:0)+(A.toplam||1e12))-((B.kapali?1e13:0)+(B.toplam||1e12))});
+    var h='';
+    sira.forEach(function(oda){
+      var a=odaMakale(oda);if(!a)return;
+      var imgs=$$('.rg-track img',a).map(function(im){return '<img src="'+esc(im.getAttribute('src'))+'" alt="'+esc(im.getAttribute('alt')||'')+'" loading="lazy">'});
+      var ad=l==='tr'?oda:(ODA_AD[oda]||{})[l]||oda;
+      var ds=($('.room-desc',a)||{}).textContent||'',ft=$$('.room-feat li',a).slice(0,5).map(function(li){return '<li>'+esc(li.textContent)+'</li>'}).join('');
+      var o=d&&d.odalar&&d.odalar[oda],kp=!!(o&&o.kapali),fi;
+      if(kp)fi='<div><p class="br-lbl">'+esc(OT.lbl[l])+'</p><p class="br-tot br-dolu">'+esc(OT.dolu[l])+'</p></div>';
+      else if(o&&o.toplam)fi='<div><p class="br-lbl">'+esc(OT.lbl[l])+'</p><p class="br-tot">'+estSayi(o.toplam)+'</p><p class="br-sub">'+esc(OT.sub[l])+'</p></div>';
+      else fi='<div><p class="br-sub">'+esc(ovDurum==='yuk'?OT.yuk[l]:RT.yok[l])+'</p></div>';
+      h+='<article class="br-card'+(kp?' kapali':'')+'" data-oda="'+esc(oda)+'"><div class="br-g"><div class="br-tr">'+imgs.join('')+'</div>'+
+        (imgs.length>1?'<button type="button" class="br-nb p" data-d="-1" aria-label="‹"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="br-nb n" data-d="1" aria-label="›"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><span class="br-cnt"><b>1</b> / '+imgs.length+'</span>':'')+
+        '</div><div class="br-i"><h4>'+esc(ad)+'</h4><p class="br-d">'+esc(ds)+'</p><ul class="br-f">'+ft+'</ul></div><div class="br-p">'+fi+
+        '<button type="button" class="btn btn-dark br-sec"'+(kp?' disabled aria-disabled="true"':'')+'>'+esc(kp?RT.doluB[l]:RT.sec[l])+'</button></div></article>';
+    });
+    ov.innerHTML=h;
+    $$('.br-card',ov).forEach(function(c){
+      var t=$('.br-tr',c),cnt=$('.br-cnt b',c),n=$$('img',t).length;
+      function ix(){return Math.round(t.scrollLeft/(t.clientWidth||1));}
+      if(cnt)t.addEventListener('scroll',function(){cnt.textContent=Math.min(n,ix()+1);},{passive:true});
+      $$('.br-nb',c).forEach(function(b){b.addEventListener('click',function(){var i=(ix()+(+b.getAttribute('data-d'))+n)%n;t.scrollTo({left:i*t.clientWidth,behavior:'smooth'});});});
+      var sb=$('.br-sec',c);if(!sb.disabled)sb.addEventListener('click',function(){ovSec(c.getAttribute('data-oda'));});
+    });
+  }
+  function ovSec(oda){
+    if(!tarihOk())rezDoldur({giris:ovBugun,cikis:ovYarin,oda:oda});
+    else{var rs=$('#b-room');if([].some.call(rs.options,function(op){return op.value===oda}))rs.value=oda;}
+    estIste();err.hidden=true;res.hidden=false;more.hidden=true;resSecildi=false;
+    res.innerHTML='<p class="br-load">'+esc(resMetin('yuk'))+'</p>';
+    res.scrollIntoView({behavior:'smooth',block:'start'});
+    resGetir(function(){if(odaKapali(oda)){odaListesi(false);}else odaSec(oda);});
+  }
+  if(ov){ovYaz();
+    var ovTm=setTimeout(function(){if(ovDurum==='yuk'){ovDurum='yok';ovYaz();}},12000);
+    fetch(EST_URL+'&oda=hepsi&giris='+ovBugun+'&cikis='+ovYarin).then(function(r){return r.json()}).then(function(dd){clearTimeout(ovTm);ovD=dd&&dd.ok?dd:null;ovDurum=ovD?'ok':'yok';ovYaz();}).catch(function(){clearTimeout(ovTm);ovDurum='yok';ovYaz();});
+    try{new MutationObserver(function(){setTimeout(ovYaz,0)}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});}catch(x){}
+  }
 
   /* room sliders */
   $$('.rg').forEach(function(rg){
