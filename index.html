@@ -499,7 +499,7 @@ body.kc-lock{overflow:hidden}
 .menu-only .kc{display:none}
 .kmp{padding:clamp(56px,8vw,104px) 0;background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .kmp .sec-h{margin-bottom:clamp(32px,5vw,56px)}
-.kmp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.kmp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
 .kmp-card{background:var(--ivory);border:1px solid var(--line);padding:30px 26px 26px;display:flex;flex-direction:column;min-width:0}
 .kmp-card.main{border-color:var(--accent);box-shadow:inset 0 3px 0 var(--accent)}
 .kmp-tag{font-size:11px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--accent-ink)}
@@ -662,7 +662,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <h3><span data-en="Stay 3 nights,">3 gece kal,</span> <em data-en="pay for 2.">2 gece öde.</em></h3>
 <p data-en="Breakfast included. During your stay you also get:">Kahvaltı dahil. Konaklamanız boyunca ayrıca:</p>
 <ul><li><b data-en="25% off">%25 indirim</b> <span data-en="at our restaurant">restoranımızda</span></li><li><b data-en="10% off diesel">Motorinde %10 indirim</b> <span data-en="at Kadoil Gazi Bulvarı">Kadoil Gazi Bulvarı'nda</span></li></ul>
-<p class="kmp-fn" data-en="Valid December–February for stays of 3 nights or more. New Year's Eve (31 December) is excluded.">Aralık–Şubat döneminde 3 gece ve üzeri konaklamalarda geçerlidir. 31 Aralık gecesi hariçtir.</p>
+<p class="kmp-fn" data-en="Valid December–February for stays of 3 nights or more.">Aralık–Şubat döneminde 3 gece ve üzeri konaklamalarda geçerlidir.</p>
 <a class="btn btn-dark" href="#rezervasyon" data-rez data-not="Kampanya: Kış kampanyası (3 gece kal 2 gece öde)" data-en="Book now" data-ru="Забронировать">Hemen rezervasyon yap</a></article>
 <article class="kmp-card"><span class="kmp-tag" data-en="Open to outside guests">Dışarıdan misafirlere de açık</span>
 <h3><span data-en="Turkish breakfast">Serpme kahvaltı</span> <em data-en="by the pool">havuz başında</em></h3>
@@ -670,13 +670,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <p data-en="Cheeses, hot dishes, freshly baked pastries and unlimited tea.">Peynir çeşitleri, sıcak lezzetler, taze çıkmış hamur işleri ve sınırsız çay.</p>
 <p class="kmp-fn" data-en="By reservation only, maximum 12 guests.">Yalnızca rezervasyonla, en fazla 12 kişi kabul edilir.</p>
 <a class="btn btn-line" href="https://wa.me/905413254242?text=Merhaba%2C%20Siete%20Hotel%20Lara%20serpme%20kahvalt%C4%B1%20i%C3%A7in%20rezervasyon%20yapmak%20istiyorum." target="_blank" rel="noopener" data-en="Book breakfast">Kahvaltı rezervasyonu</a></article>
-<article class="kmp-card" data-until="2027-01-01T09:00:00Z"><span class="kmp-tag" data-en="31 December">31 Aralık</span>
-<h3><span data-en="Welcome the New Year">Yeni yıla</span> <em data-en="at Siete">Siete'de merhaba</em></h3>
-<ul class="kmp-pl"><li><span data-en="Promo Room">Promo Oda</span><b>2.890 ₺</b></li><li><span data-en="Standard Room">Standart Oda</span><b>3.240 ₺</b></li><li><span data-en="Sea View">Deniz Manzaralı</span><b>4.040 ₺</b></li><li><span><span data-en="Junior Suite">Junior Suit</span> <small data-en="2 guests">2 kişi</small></span><b>5.390 ₺</b></li><li><span><span data-en="Junior Suite">Junior Suit</span> <small data-en="4 guests">4 kişi</small></span><b>7.190 ₺</b></li></ul>
-<p class="kmp-fn" data-en="Room rates for the night of 31 December. Breakfast, 2 drinks and treats included in all rooms. Limited availability.">31 Aralık gecesi oda fiyatlarıdır. Tüm odalarda kahvaltı, 2 içecek ve ikramlar dahildir. Yerler sınırlıdır.</p>
-<a class="btn btn-line" href="#rezervasyon" data-rez data-giris="2026-12-31" data-cikis="2027-01-01" data-not="Yılbaşı paketi (31 Aralık)" data-en="Book New Year's Eve">Yılbaşı rezervasyonu</a></article>
 </div>
-<p class="kmp-more"><a href="/jakuzili-suit/" data-en="Jacuzzi Suite">Jakuzili Suit</a><a href="/serpme-kahvalti/" data-en="Turkish breakfast in Lara">Lara'da serpme kahvaltı</a><a href="/yilbasi/" data-en="New Year 2027 rates">Yılbaşı 2027 fiyatları</a></p>
+<p class="kmp-more"><a href="/jakuzili-suit/" data-en="Jacuzzi Suite">Jakuzili Suit</a><a href="/serpme-kahvalti/" data-en="Turkish breakfast in Lara">Lara'da serpme kahvaltı</a></p>
 </div></section>
 
   <section class="ov" id="odalar" aria-labelledby="ov-h">
@@ -818,7 +813,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <p class="kc-big kc-big-s"><b data-en="3 nights" data-ru="3 ночи">3 gece kal</b> <span data-en="pay for 2" data-ru="оплата за 2">2 gece öde</span></p>
 <ul class="kc-feat"><li><span data-en="Breakfast included" data-ru="Завтрак включён">Kahvaltı dahil</span></li><li><span data-en="10% off diesel at Kadoil Gazi Bulvarı" data-ru="Скидка 10% на дизель на Kadoil Gazi Bulvarı">Kadoil Gazi Bulvarı'nda motorinde %10 indirim</span></li><li><span data-en="Valid throughout your stay" data-ru="Действует всё время проживания">Konaklama boyunca geçerli</span></li></ul>
 <a class="kc-go" href="#rezervasyon" data-rez data-not="Kampanya: Kadoil – Siete (3 gece kal 2 gece öde, motorinde %10 indirim)" data-en="Book now" data-ru="Забронировать">Hemen rezervasyon yap</a>
-<p class="kc-fine" data-en="*Valid for stays of 3 nights or more from December to February. Excludes the night of 31 December." data-ru="*Действует при проживании от 3 ночей с декабря по февраль. Кроме ночи 31 декабря.">*Aralık – şubat döneminde 3 gece ve üzeri konaklamalarda geçerlidir. 31 Aralık gecesi hariçtir.</p>
+<p class="kc-fine" data-en="*Valid for stays of 3 nights or more from December to February." data-ru="*Действует при проживании от 3 ночей с декабря по февраль.">*Aralık – şubat döneminde 3 gece ve üzeri konaklamalarda geçerlidir.</p>
 </div>
 </article>
 <article class="kc-slide" data-i="2" data-until="2027-03-14T21:00:00Z">
@@ -1055,7 +1050,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 
 <div class="rzk" id="rzk" role="dialog" aria-label="Kampanya" aria-hidden="true" data-until="2027-02-28T21:00:00Z">
 <button type="button" class="rzp-x" aria-label="Kapat">×</button>
-<img src="img/kampanya-kadoil-siete.jpg?v=2" width="720" height="1147" loading="lazy" alt="Yolculuğunuz Kadoil'de başlar, Siete'de dinlenir. Siete'de 3 gece kal, 2 gece öde, kahvaltı dahil. Konaklama boyunca Kadoil Gazi Bulvarı'nda motorinde %10 indirim. Aralık–Şubat, 3 gece ve üzeri konaklamalarda, 31 Aralık gecesi hariç.">
+<img src="img/kampanya-kadoil-siete.jpg?v=2" width="720" height="1147" loading="lazy" alt="Yolculuğunuz Kadoil'de başlar, Siete'de dinlenir. Siete'de 3 gece kal, 2 gece öde, kahvaltı dahil. Konaklama boyunca Kadoil Gazi Bulvarı'nda motorinde %10 indirim. Aralık–Şubat, 3 gece ve üzeri konaklamalarda.">
 <a class="rzp-go" href="#rezervasyon" data-rez data-not="Kampanya: Kadoil – Siete (3 gece kal 2 gece öde, motorinde %10 indirim)" data-en="Book now" data-ru="Забронировать">Rezervasyon yap</a>
 </div>
 <div class="rzp" id="rzp" role="dialog" aria-labelledby="rzp-t" aria-hidden="true">
@@ -1263,7 +1258,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     b.addEventListener('click',function(){var r=$('#b-room');r.value=b.getAttribute('data-room');
       document.getElementById('rezervasyon').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){bin.focus();},500);});
   });
-  /* sitenin rezervasyon düğmeleri (kampanyalar, yılbaşı) ve /?giris=&cikis=&oda=&not= bağlantıları formu doldurup açar */
+  /* sitenin rezervasyon düğmeleri (kampanyalar) ve /?giris=&cikis=&oda=&not= bağlantıları formu doldurup açar */
   function tarihAyarla(g,c){if(!/^\d{4}-\d{2}-\d{2}$/.test(g||'')||g<bin.min)return false;bin.value=g;bin.dispatchEvent(new Event('change'));if(/^\d{4}-\d{2}-\d{2}$/.test(c||'')&&c>g)bout.value=c;return true;}
   function rezDoldur(o){
     if(o.giris){if(tarihAyarla(o.giris,o.cikis))bin.setAttribute('data-oto',bin.value);}
