@@ -423,9 +423,17 @@ body.adult .agegate{display:none}
 .rzp h3{font-family:var(--serif);font-weight:600;font-size:24px;line-height:1.2;margin:0 0 8px}
 .rzp p{color:var(--muted);font-size:14.5px;line-height:1.5;margin:0 0 18px}
 .rzp .rzp-go{display:block;width:100%;background:var(--dark);color:#fff;border:0;cursor:pointer;padding:15px 16px;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
-.rzk{position:fixed;left:50%;top:calc(50% - 36px);z-index:45;width:min(340px,calc(100vw - 72px),calc((100svh - 260px)*.628));transform:translate(-50%,-46%) scale(.96);opacity:0;pointer-events:none;background:var(--paper);box-shadow:0 18px 50px rgba(20,18,15,.35);transition:opacity .35s,transform .35s}
+.rzk{position:fixed;left:50%;top:50%;z-index:45;width:min(380px,calc(100vw - 32px));max-height:calc(100svh - 32px);overflow-y:auto;transform:translate(-50%,-46%) scale(.96);opacity:0;pointer-events:none;background:var(--paper);box-shadow:0 18px 50px rgba(20,18,15,.35);transition:opacity .35s,transform .35s}
 .rzk.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
-.rzk img{display:block;width:100%;height:auto;aspect-ratio:720/1147}
+.rzk-kart{background:#f7f2ec;padding:30px 22px 16px;text-align:center}
+.rzk-h{font-family:var(--serif);font-size:28px;font-weight:500;line-height:1.15;color:var(--ink);margin:0 0 14px}
+.rzk-h em{display:block;color:var(--accent-ink);font-style:italic;font-weight:600}
+.rzk-l{font-size:18px;line-height:1.4;color:var(--ink);margin:0 0 8px}
+.rzk-l b{font-weight:700}.rzk-l .rzk-v{color:var(--accent-ink)}
+.rzk-logo{display:block;width:72%;max-width:250px;height:auto;margin:14px auto 4px}
+.rzk-fn{font-size:13px;color:#4f4a43;margin:6px 0 0}
+.rzk-foto{display:block;width:100%;height:auto;aspect-ratio:720/647;max-height:30svh;object-fit:cover;object-position:center 35%}
+@media (max-width:640px){.rzk-kart{padding:28px 16px 14px}.rzk-h{font-size:24px}.rzk-l{font-size:16px}}
 .rzk .rzp-go{display:block;background:var(--dark);color:#fff;padding:14px 10px;text-align:center;font-size:11.5px;font-weight:600;letter-spacing:.1em;white-space:nowrap;text-transform:uppercase;text-decoration:none}
 .rzk .rzp-x{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);border:0;cursor:pointer;font-size:22px;line-height:1;color:#333}
 .menu-only .rzk{display:none}
@@ -1082,7 +1090,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 
 <div class="rzk" id="rzk" role="dialog" aria-label="Kampanya" aria-hidden="true" data-until="2027-02-28T21:00:00Z">
 <button type="button" class="rzp-x" aria-label="Kapat">×</button>
-<img src="img/kampanya-kadoil-siete.jpg?v=3" width="720" height="1147" loading="lazy" alt="Yolculuğunuz Kadoil'de başlar, Siete'de dinlenir. Siete'de 3 gece kal, 2 gece öde, kahvaltı dahil. Konaklama boyunca Kadoil Gazi Bulvarı'nda motorinde %10 indirim. Aralık–Şubat, 3 gece ve üzeri konaklamalarda.">
+<div class="rzk-kart"><p class="rzk-h"><span data-en="Your journey starts at Kadoil," data-ru="Путь начинается на Kadoil,">Yolculuğunuz Kadoil'de başlar,</span> <em data-en="and rests at Siete." data-ru="а отдых — в Siete.">Siete'de dinlenir.</em></p><p class="rzk-l"><span data-en="At Siete:" data-ru="В Siete:">Siete'de</span> <b data-en="stay 3 nights, pay for 2" data-ru="3 ночи по цене 2">3 gece kal, 2 gece öde</b> <span data-en="· breakfast included" data-ru="· завтрак включён">· kahvaltı dahil</span></p><p class="rzk-l"><span data-en="During your stay at Kadoil Gazi Bulvarı:" data-ru="Во время проживания на Kadoil Gazi Bulvarı:">Konaklama boyunca Kadoil Gazi Bulvarı'nda</span> <b class="rzk-v" data-en="10% off diesel" data-ru="скидка 10% на дизель">motorinde %10 indirim</b></p><img class="rzk-logo" src="img/kadoil-siete-logolar.png" width="320" height="86" alt="Kadoil Gazi Bulvarı · Siete Lara" loading="lazy"><p class="rzk-fn" data-en="*December–February · stays of 3 nights or more" data-ru="*Декабрь–февраль · при проживании от 3 ночей">*Aralık – Şubat · 3 gece ve üzeri konaklamalarda</p></div><img class="rzk-foto" src="img/kampanya-kadoil-siete-foto.jpg" width="720" height="647" alt="" loading="lazy">
 <a class="rzp-go" href="https://wa.me/905413254242?text=Merhaba%2C%20Kadoil%20%E2%80%93%20Siete%20kampanyas%C4%B1%20%283%20gece%20kal%202%20gece%20%C3%B6de%2C%20motorinde%20%2510%20indirim%29%20i%C3%A7in%20rezervasyon%20yapmak%20istiyorum." target="_blank" rel="noopener">WhatsApp'tan rezervasyon</a>
 </div>
 <div class="rzp" id="rzp" role="dialog" aria-labelledby="rzp-t" aria-hidden="true">
@@ -1441,7 +1449,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   var a=document.activeElement;if(a&&/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))return true;
   if(form){var r=form.getBoundingClientRect();if(r.bottom>0&&r.top<window.innerHeight)return true}
   return false}
- function ok(p){if(p.hidden)return false;if(p.id==='rzk'&&document.documentElement.lang!=='tr')return false;return true}
+ function ok(p){return !p.hidden}
  function pick(){for(var n=0;n<P.length;n++){var c=P[(k+n)%P.length];if(ok(c)){k=(k+n)%P.length;return c}}return null}
  function show(){t=null;var d=document.getElementById('b-done');if(d&&!d.hidden)return;
   if(window.scrollY<500||busy()){plan(3000);return}
