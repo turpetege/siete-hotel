@@ -180,7 +180,8 @@ var DEMO = !SERVIS_URL && /[?&]onizleme(=|&|$)/.test(location.search);
 var OTURUM_ANAHTAR = 'siete_kayit_oturum';
 var oturum = null, L = null, secilenTur = null, bekleyen = null, mesgul = false;
 
-var IKON = {'Konaklama':'🛏️','Ekstra':'☕','Kasa girişi':'⬇️','Kasa çıkışı':'⬆️','Tahsilat':'🏥','Erken çıkış':'🚪'};
+var IKON = {'Konaklama':'🛏️','Ekstra':'☕','Kasa girişi':'⬇️','Kasa çıkışı':'⬆️','Tahsilat':'🏥','Erken çıkış':'🚪','Uzatma':'➕'};
+var UZATMA = 'Uzatma', COMP = 'Ücretsiz (comp)', uzB = null;
 var ERKEN = 'Erken çıkış';
 var UYRUKLAR = ['TUR','GBR','DEU','RUS','UKR','USA','NLD','KAZ','AZE','POL','IRL','FRA','ITA','SWE','NOR','DNK','BEL','AUT','CHE','ISR','IRN','GEO','BLR','ROU','BGR','SRB','ESP','CAN','AUS'];
 
@@ -247,7 +248,7 @@ function kayitEkraniAc(bugun){
   bugunCiz(bugun||[]);
   gunSonuKartCiz();
 }
-function turListesi(){return L.tur.concat(L.ozellik&&L.ozellik.erkenCikis&&L.tur.indexOf(ERKEN)<0?[ERKEN]:[])}
+function turListesi(){return L.tur.concat(L.ozellik&&L.ozellik.uzatma&&L.tur.indexOf(UZATMA)<0?[UZATMA]:[]).concat(L.ozellik&&L.ozellik.erkenCikis&&L.tur.indexOf(ERKEN)<0?[ERKEN]:[])}
 function turleriCiz(){
   $('types').innerHTML=turListesi().map(function(t){return '<button type="button" data-t="'+esc(t)+'" class="'+(t===secilenTur?'on':'')+'"><span class="ic" aria-hidden="true">'+(IKON[t]||'•')+'</span>'+esc(t)+'</button>'}).join('');
 }
@@ -272,7 +273,7 @@ function turSec(t){
       h+='<div class="row2">'+alan('pansiyon','Pansiyon','<select id="f_pansiyon" name="pansiyon">'+PN.map(function(x,i){return '<option'+(i===0?' selected':'')+'>'+esc(x)+'</option>'}).join('')+'</select>',true)+alan('resNo','Rezervasyon no',giris('resNo','text','Elektraweb Res Id','inputmode="numeric" autocomplete="off"'))+'</div>';}
     h+=alan('tutar','Gecelik fiyat ₺',para('tutar'),true);
     h+='<div class="calc" id="hesap"></div>';
-    h+='<div class="row2">'+alan('odeme','Ödeme',secim('odeme',L.odeme),true)+alan('uyruk','Uyruk',giris('uyruk','text','örn. GBR','list="uyrukListe" autocapitalize="characters"'))+'</div>';
+    h+='<div class="row2">'+alan('odeme','Ödeme',secim('odeme',L.odeme),true,L.odeme.indexOf(COMP)>-1?'Ücretsiz odada "'+COMP+'" seçin, fiyat 0 olur':'')+alan('uyruk','Uyruk',giris('uyruk','text','örn. GBR','list="uyrukListe" autocapitalize="characters"'))+'</div>';
     h+='<datalist id="uyrukListe">'+UYRUKLAR.map(function(u){return '<option value="'+u+'">'}).join('')+'</datalist>';
     h+='<p class="sub">Misafirden bugün elden alınan para (varsa)</p>';
     h+=alan('kasaya','Kasaya giren ₺',para('kasaya'));
@@ -280,7 +281,7 @@ function turSec(t){
   } else if(t==='Ekstra'){
     h+='<div class="row2">'+alan('tarih','Tarih',giris('tarih','date'),true)+alan('oda','Oda no',giris('oda','text','yoksa boş','inputmode="numeric"'))+'</div>';
     h+=alan('aciklama','Ne için',giris('aciklama','text','örn. Kafe — 2 kahve, tost'),true);
-    h+='<div class="row2">'+alan('tutar','Tutar ₺',para('tutar'),true)+alan('odeme','Ödeme',secim('odeme',L.odeme.filter(function(x){return x!=='Acente'})),true)+'</div>';
+    h+='<div class="row2">'+alan('tutar','Tutar ₺',para('tutar'),true)+alan('odeme','Ödeme',secim('odeme',L.odeme.filter(function(x){return x!=='Acente'&&x!==COMP})),true)+'</div>';
     h+='<p class="hint" style="margin:-4px 0 14px;font-size:12px;color:var(--muted)">Nakit ödenen ekstra kasaya kendiliğinden eklenir.</p>';
   } else if(t==='Kasa girişi'||t==='Kasa çıkışı'){
     var giren=t==='Kasa girişi';
@@ -291,9 +292,12 @@ function turSec(t){
   } else if(t==='Tahsilat'){
     h+=alan('tarih','Tarih',giris('tarih','date'),true);
     h+=alan('kimden','Parayı gönderen klinik / acente',secim('kimden',L.kimden,null,['Walk-in']),true);
-    h+='<div class="row2">'+alan('tutar','Tutar ₺',para('tutar'),true,'Dövizse TL karşılığı')+alan('odeme','Ödeme',secim('odeme',L.odeme.filter(function(x){return x!=='Acente'})),true)+'</div>';
+    h+='<div class="row2">'+alan('tutar','Tutar ₺',para('tutar'),true,'Dövizse TL karşılığı')+alan('odeme','Ödeme',secim('odeme',L.odeme.filter(function(x){return x!=='Acente'&&x!==COMP})),true)+'</div>';
     h+=dovizSatiri('Döviz geldiyse miktarı');
     h+=alan('aciklama','Not',giris('aciklama','text','isteğe bağlı'));
+  } else if(t===UZATMA){
+    h+=alan('oda','Oda no',giris('oda','text','örn. 103','inputmode="numeric"'),true,'Sadece oda numarasını yazın, konaklamayı sistem bulur.');
+    h+='<div id="uzDetay"></div>';
   } else if(t===ERKEN){
     h+='<div class="row2">'+alan('oda','Oda no',giris('oda','text','örn. 303','inputmode="numeric"'),true)+alan('cikis','Yeni çıkış tarihi',giris('cikis','date'),true)+'</div>';
     h+='<p class="hint" style="margin:-4px 0 14px;font-size:12px;color:var(--muted)">Misafirin ayrıldığı gün. O geceden sonraki geceler konaklamadan düşer.</p>';
@@ -307,26 +311,42 @@ function turSec(t){
   var f=$('form');
   if(f.tarih)f.tarih.value=sonTarih||bugunStr(0);
   if(f.cikis)f.cikis.value=bugunStr(t===ERKEN?0:1);
-  $('kaydetBtn').textContent=t===ERKEN?'Konaklamayı bul':'Kaydet';
+  uzB=null;
+  $('kaydetBtn').textContent=(t===ERKEN||t===UZATMA)?'Konaklamayı bul':'Kaydet';
   mesaj('formMsg','');
   hesapla();
 }
 var sonTarih=null;
 
 function hesapla(){
-  var f=$('form'),el=$('hesap');if(!el||!f.tarih)return;
+  var f=$('form');
+  if(secilenTur===UZATMA&&uzB&&$('uzHesap')){var gs=Number(f.geceSayi.value)||0,fy=sayi(f.tutar.value),yc=gunEkleStr(uzB.eskiCikis,gs);$('uzHesap').textContent=gs?('Yeni çıkış '+trTarih(yc)+' · '+gs+' gece'+(f.odeme.value===COMP?' · ücretsiz (comp)':(!isNaN(fy)&&fy>0?' × '+tl(fy)+' = '+tl(gs*fy):''))):'';return}
+  var el=$('hesap');if(!el||!f.tarih)return;
   var g=geceSay(f.tarih.value,f.cikis.value),fiyat=sayi(f.tutar.value);
-  if(g>0&&!isNaN(fiyat)&&fiyat>0)el.textContent=g+' gece × '+tl(fiyat)+' = '+tl(g*fiyat);
+  if(g>0&&f.odeme&&f.odeme.value===COMP)el.textContent=g+' gece · ücretsiz (comp)';
+  else if(g>0&&!isNaN(fiyat)&&fiyat>0)el.textContent=g+' gece × '+tl(fiyat)+' = '+tl(g*fiyat);
   else if(g>0)el.textContent=g+' gece';
   else el.textContent='';
 }
 $('form').addEventListener('input',hesapla);
+$('form').addEventListener('change',function(e){var f=$('form');if(e.target.name==='odeme'&&e.target.value===COMP&&f.tutar){f.tutar.value='0';}if(e.target.name==='oda'&&secilenTur===UZATMA&&uzB){uzB=null;$('uzDetay').innerHTML='';$('kaydetBtn').textContent='Konaklamayı bul';}hesapla();});
+function gunEkleStr(g,n){var d=new Date(g+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)}
+function uzDetayCiz(b){
+  var h='<div class="calc" style="text-align:left;line-height:1.5"><b>'+esc(b.oda)+' · '+esc(b.misafir)+'</b><br>Giriş '+trTarih(b.giris)+' · şu anki çıkış '+trTarih(b.eskiCikis)+(b.kimden?'<br>'+esc(b.kimden)+(b.odeme?' · '+esc(b.odeme):''):'')+'</div>';
+  var gl=[];for(var i=1;i<=14;i++)gl.push(String(i));
+  h+='<div class="row2">'+alan('geceSayi','Kaç gece uzatılıyor','<select id="f_geceSayi" name="geceSayi">'+gl.map(function(x,i){return '<option'+(i===0?' selected':'')+'>'+x+'</option>'}).join('')+'</select>',true)+alan('tutar','Gecelik fiyat ₺',para('tutar'),true)+'</div>';
+  h+='<div class="calc" id="uzHesap"></div>';
+  h+=alan('odeme','Ödeme',secim('odeme',L.odeme),true);
+  h+=alan('kasaya','Kasaya giren ₺ (varsa)',para('kasaya'));
+  $('uzDetay').innerHTML=h;var f=$('form');f.tutar.value=b.odeme===COMP?'0':String(b.gecelik||'').replace('.',',');if(b.odeme&&L.odeme.indexOf(b.odeme)>-1)f.odeme.value=b.odeme;
+  $('kaydetBtn').textContent='Uzat';hesapla();
+}
 
 function mesaj(id,metin,tur){var m=$(id);m.textContent=metin||'';m.className='msg'+(metin?' '+(tur||'err'):'')}
 
 function topla(){
   var f=$('form'),k={tur:secilenTur};
-  ['tarih','cikis','oda','aciklama','kisiSayisi','tutar','odeme','odaTipi','kimden','uyruk','kasaya','dovizMiktar','doviz','pansiyon','resNo'].forEach(function(a){if(f[a])k[a]=String(f[a].value||'').trim()});
+  ['tarih','cikis','oda','aciklama','kisiSayisi','tutar','odeme','odaTipi','kimden','uyruk','kasaya','dovizMiktar','doviz','pansiyon','resNo','geceSayi'].forEach(function(a){if(f[a])k[a]=String(f[a].value||'').trim()});
   ['tutar','kasaya','dovizMiktar'].forEach(function(a){if(k[a]&&/^\d{1,3}(\.\d{3})+$/.test(k[a].replace(/\s|₺/g,'')))k[a]=k[a].replace(/\s|₺|\./g,'')});
   return k;
 }
@@ -340,6 +360,16 @@ function denetle(k){
     if(k.dovizMiktar&&!k.doviz)return['doviz','Döviz cinsini seçin.'];
     return null;
   }
+  if(k.tur===UZATMA){
+    if(!k.oda)return['oda','Oda numarası eksik.'];
+    if(!uzB)return null;
+    if(!k.geceSayi)return['geceSayi','Kaç gece uzatıldığını seçin.'];
+    if(!gecerli(k.tutar)||!gecerli(k.kasaya))return['tutar','Tutarı sadece rakamla yazın (örn. 3500 ya da 3.500,50).'];
+    if(!k.odeme)return['odeme','Ödeme şeklini seçin.'];
+    if(k.odeme===COMP){if(k.tutar&&sayi(k.tutar)!==0)return['tutar','Ücretsiz (comp) seçildiyse gecelik fiyat 0 olmalı.']}
+    else if(!poz(k.tutar))return['tutar','Gecelik fiyat eksik.'];
+    return null;
+  }
   if(!k.tarih)return['tarih','Tarih eksik.'];
   if(!gecerli(k.tutar)||!gecerli(k.kasaya)||!gecerli(k.dovizMiktar))return['tutar','Tutarı sadece rakamla yazın (örn. 3500 ya da 3.500,50).'];
   if(k.dovizMiktar&&!k.doviz)return['doviz','Döviz cinsini seçin.'];
@@ -350,9 +380,11 @@ function denetle(k){
     if(!k.odaTipi)return['odaTipi','Oda tipini seçin.'];
     if(!k.aciklama)return['aciklama','Misafir adı eksik.'];
     if(!k.kisiSayisi)return['kisiSayisi','Kişi sayısını seçin.'];
-    if(!poz(k.tutar))return['tutar','Gecelik fiyat eksik.'];
+    if(k.odeme!==COMP&&!poz(k.tutar))return['tutar','Gecelik fiyat eksik.'];
     if(!k.kimden)return['kimden','Kimden (Walk-in ya da acente) seçin.'];
     if(!k.odeme)return['odeme','Ödeme şeklini seçin.'];
+    if(k.odeme===COMP&&k.tutar&&sayi(k.tutar)!==0)return['tutar','Ücretsiz (comp) seçildiyse gecelik fiyat 0 olmalı.'];
+    if(k.odeme===COMP&&!/[–\-(:\/]/.test(k.aciklama))return['aciklama','Comp odada misafir adının yanına nedenini yazın (örn. Ali Yılmaz – klinik hediyesi).'];
     if(k.odeme==='Acente'&&k.kimden==='Walk-in')return['odeme','Walk-in misafirde Ödeme "Acente" olamaz.'];
   } else if(k.tur==='Ekstra'){
     if(!k.aciklama)return['aciklama','Ne için (açıklama) eksik.'];
@@ -374,6 +406,21 @@ $('form').addEventListener('submit',function(e){
   var k=topla(),sorun=denetle(k);
   if(sorun){mesaj('formMsg',sorun[1]);var el=$('f_'+sorun[0]);if(el)el.focus();return}
   mesaj('formMsg','');
+  if(k.tur===UZATMA&&!uzB){
+    mesgul=true;$('kaydetBtn').disabled=true;$('kaydetBtn').textContent='Aranıyor…';
+    istek({islem:'uzatmaBul',token:oturum.token,oda:k.oda}).then(function(r){
+      mesgul=false;$('kaydetBtn').disabled=false;$('kaydetBtn').textContent='Konaklamayı bul';
+      if(!r.ok){if(r.oturumBitti){oturumSil();pinEkrani(r.hata);return}mesaj('formMsg',r.hata||'Konaklama bulunamadı.');return}
+      uzB=r.bulunan;uzDetayCiz(uzB);
+    });
+    return;
+  }
+  if(k.tur===UZATMA){
+    if(k.odeme===COMP&&!k.tutar)k.tutar='0';
+    k.cikis=gunEkleStr(uzB.eskiCikis,Number(k.geceSayi));bekleyen=k;bekleyen.kayitNo=kayitNo();bekleyen.anahtar=uzB.anahtar;
+    onayGoster(k,uzB);return;
+  }
+  if(k.tur==='Konaklama'&&k.odeme===COMP&&!k.tutar)k.tutar='0';
   if(k.tur===ERKEN){
     mesgul=true;$('kaydetBtn').disabled=true;$('kaydetBtn').textContent='Aranıyor…';
     istek({islem:'erkenBul',token:oturum.token,oda:k.oda,yeniCikis:k.cikis}).then(function(r){
@@ -390,8 +437,18 @@ $('form').addEventListener('submit',function(e){
 
 function onayGoster(k,b){
   var s=[['Tür',k.tur]];
-  $('onayBaslik').textContent=k.tur===ERKEN?'Erken çıkış doğru mu?':'Bilgiler doğru mu?';
-  $('onaylaBtn').textContent=k.tur===ERKEN?'Evet, çıkışı kısalt':'Evet, kaydet';
+  $('onayBaslik').textContent=k.tur===ERKEN?'Erken çıkış doğru mu?':k.tur===UZATMA?'Uzatma doğru mu?':'Bilgiler doğru mu?';
+  $('onaylaBtn').textContent=k.tur===ERKEN?'Evet, çıkışı kısalt':k.tur===UZATMA?'Evet, uzat':'Evet, kaydet';
+  if(k.tur===UZATMA){
+    var gs=Number(k.geceSayi),fy=sayi(k.tutar);
+    s.push(['Oda',b.oda],['Misafir',b.misafir],['Şu anki çıkış',trTarih(b.eskiCikis)],['Yeni çıkış',trTarih(k.cikis)+' (+'+gs+' gece)'],
+      ['Gecelik',k.odeme===COMP?'Ücretsiz (comp)':tl(fy)],['Toplam',k.odeme===COMP?'0 ₺':tl(gs*fy)],['Ödeme',k.odeme]);
+    if(b.kimden)s.push(['Kimden',b.kimden]);
+    if(k.kasaya)s.push(['Kasaya giren',tl(sayi(k.kasaya))]);
+    $('onayListe').innerHTML=s.map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>'}).join('');
+    $('onay').classList.add('open');$('onaylaBtn').focus();
+    return;
+  }
   if(k.tur===ERKEN){
     s.push(['Oda',b.oda],['Misafir',b.misafir],['Giriş',trTarih(b.giris)],['Eski çıkış',trTarih(b.eskiCikis)],
       ['Yeni çıkış',trTarih(b.yeniCikis)+' ('+b.kalanGece+' gece kaldı)'],['Düşen',b.dusenGece+' gece × '+tl(Number(b.gecelik))],
@@ -419,11 +476,11 @@ $('onay').addEventListener('click',function(e){if(e.target===$('onay'))$('onay')
 $('onaylaBtn').addEventListener('click',function(){
   if(mesgul||!bekleyen)return;mesgul=true;$('onaylaBtn').disabled=true;$('onaylaBtn').textContent='Kaydediliyor…';
   istek({islem:'kaydet',token:oturum.token,kayit:bekleyen}).then(function(r){
-    mesgul=false;$('onaylaBtn').disabled=false;$('onaylaBtn').textContent=bekleyen&&bekleyen.tur===ERKEN?'Evet, çıkışı kısalt':'Evet, kaydet';$('onay').classList.remove('open');
+    mesgul=false;$('onaylaBtn').disabled=false;$('onaylaBtn').textContent=bekleyen&&bekleyen.tur===ERKEN?'Evet, çıkışı kısalt':bekleyen&&bekleyen.tur===UZATMA?'Evet, uzat':'Evet, kaydet';$('onay').classList.remove('open');
     if(!r.ok){if(r.oturumBitti){oturumSil();pinEkrani(r.hata);return}mesaj('formMsg',r.hata||'Kaydedilemedi.');return}
     if(bekleyen.tarih)sonTarih=bekleyen.tarih;bekleyen=null;
     turSec(secilenTur);
-    mesaj('formMsg',(r.tekrar?'Bu kayıt zaten alınmıştı.':(r.mesaj&&secilenTur===ERKEN?r.mesaj:'Kayıt alındı. Teşekkürler!')),'ok');
+    mesaj('formMsg',(r.tekrar?'Bu kayıt zaten alınmıştı.':(r.mesaj&&(secilenTur===ERKEN||secilenTur===UZATMA)?r.mesaj:'Kayıt alındı. Teşekkürler!')),'ok');
     bugunCiz(r.bugun||[]);
     window.scrollTo({top:0,behavior:'smooth'});
   });
@@ -503,7 +560,7 @@ else{
 
 /* ---------- Önizleme (sunucusuz deneme) ---------- */
 function demoIstek(g){
-  var DL={kimden:['Walk-in','Beyaz Ada','Smile Dental','Op. Dr. Bahadır Akkoç','Myradental','Expedia','Tatil Budur','Booking','Tatilsepeti','Diğer'],odeme:['Nakit','Kart','Havale','Döviz','Acente'],odaTipi:['Promo','Double','Twin','Kısmi Deniz Manzaralı','Junior Suit','Jakuzili Suit','Ekonomik'],doviz:['USD','GBP','EUR'],tur:['Konaklama','Ekstra','Kasa girişi','Kasa çıkışı','Tahsilat'],pansiyon:['Kahvaltı dahil','Sadece oda','Yarım pansiyon','Tam pansiyon','Her şey dahil'],ozellik:{erkenCikis:true,gunTamamla:true,rezNo:true}};
+  var DL={kimden:['Walk-in','Beyaz Ada','Smile Dental','Op. Dr. Bahadır Akkoç','Myradental','Expedia','Tatil Budur','Booking','Tatilsepeti','Diğer'],odeme:['Nakit','Kart','Havale','Döviz','Acente','Ücretsiz (comp)'],odaTipi:['Promo','Double','Twin','Kısmi Deniz Manzaralı','Junior Suit','Jakuzili Suit','Ekonomik'],doviz:['USD','GBP','EUR'],tur:['Konaklama','Ekstra','Kasa girişi','Kasa çıkışı','Tahsilat'],pansiyon:['Kahvaltı dahil','Sadece oda','Yarım pansiyon','Tam pansiyon','Her şey dahil'],ozellik:{erkenCikis:true,gunTamamla:true,rezNo:true,uzatma:true}};
   window.__demoKayitlar=window.__demoKayitlar||[];
   return new Promise(function(res){setTimeout(function(){
     if(g.islem==='giris'){res(g.pin==='1234'?{ok:true,token:'demo',ad:'Deneme Personel',bitis:Date.now()+36e5,listeler:DL}:{ok:false,hata:'PIN yanlış.'});return}
@@ -515,6 +572,7 @@ function demoIstek(g){
       var gir=bugunStr(-2),eski=bugunStr(3),dg=geceSay(g.yeniCikis,eski);
       if(dg<=0||geceSay(gir,g.yeniCikis)<=0){res({ok:false,hata:'Önizlemede 303 odası '+trTarih(gir)+' – '+trTarih(eski)+' arası dolu; bu aralıkta bir gün seçin.'});return}
       res({ok:true,bulunan:{oda:'303',misafir:'Ali Şen / Seher Şen',giris:gir,eskiCikis:eski,yeniCikis:g.yeniCikis,dusenGece:dg,kalanGece:geceSay(gir,g.yeniCikis),gecelik:4000,dusenTutar:dg*4000,kimden:'Smile Dental',odeme:'Acente',anahtar:'demo'}});return}
+    if(g.islem==='uzatmaBul'){res({ok:true,bulunan:{oda:g.oda,misafir:'Ali Şen',giris:bugunStr(-2),eskiCikis:bugunStr(0),gecelik:4000,odeme:'Kart',kimden:'Walk-in',anahtar:'demo'}});return}
     if(g.islem==='kaydet'&&g.kayit.tur==='Erken çıkış'){var n2=new Date(),dg2=geceSay(g.kayit.cikis,bugunStr(3));window.__demoKayitlar.unshift({saat:('0'+n2.getHours()).slice(-2)+':'+('0'+n2.getMinutes()).slice(-2),tur:'Erken çıkış',oda:'303',aciklama:'Ali Şen / Seher Şen · yeni çıkış '+trTarih(g.kayit.cikis)+' ('+dg2+' gece düştü)',tutar:'',doviz:''});res({ok:true,mesaj:'Erken çıkış kaydedildi. Konaklama '+dg2+' gece kısaldı.',bugun:window.__demoKayitlar});return}
     if(g.islem==='kaydet'){var k=g.kayit,n=new Date();window.__demoKayitlar.unshift({saat:('0'+n.getHours()).slice(-2)+':'+('0'+n.getMinutes()).slice(-2),tur:k.tur,oda:k.oda||'',aciklama:k.aciklama||k.kimden||'',tutar:k.tutar?sayi(k.tutar):(k.kasaya?sayi(k.kasaya):''),doviz:k.dovizMiktar?k.dovizMiktar+' '+k.doviz:''});res({ok:true,bugun:window.__demoKayitlar});return}
     res({ok:true});
